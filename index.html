@@ -1,0 +1,3976 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Narendra Indonesia — Katalog Mesin Pertanian &amp; Plastik Tambak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================================
+       FUNGSI PLACEHOLDER GAMBAR LOKAL (Dimuat di <head> agar siap sebelum <img>)
+       ===================================================================== -->
+  <script>
+    window.replaceWithFilePlaceholder = function (imgEl, filePath, mode = 'default', initials = '') {
+      try {
+        if (!imgEl || !imgEl.parentElement) return;
+        const parent = imgEl.parentElement;
+        const box = document.createElement('div');
+        box.className = 'file-placeholder';
+
+        if (mode === 'logo') {
+          box.classList.add('is-logo');
+          box.textContent = filePath;
+        } else if (mode === 'logo-dark') {
+          box.classList.add('is-logo', 'is-logo-dark');
+          box.textContent = filePath;
+        } else if (mode === 'avatar') {
+          box.classList.add('is-avatar');
+          const shortName = filePath.split('/').pop();
+          box.innerHTML = `${initials || 'IMG'}<span>${shortName}</span>`;
+        } else {
+          box.textContent = filePath;
+        }
+
+        imgEl.replaceWith(box);
+      } catch (err) {
+        console.error('Gagal membuat placeholder gambar:', err);
+      }
+    };
+  </script>
+
+  <!-- =====================================================================
+       STYLESHEET UTAMA — Palet Biru-Hijau Pertanian & Tambak, Sudut Tegas 2px
+       ===================================================================== -->
+  <style>
+    :root {
+      /* Palet Warna Utama */
+      --teal-deep: #1A4B56;                   /* Primary Blue: Footer, H1/H2, outline */
+      --green-agri: #6E9B14;                  /* Primary Green: CTA utama, Pesan WA, tab aktif */
+      --green-forest: #243B0B;                /* Dark Contrast: Hover tombol hijau */
+      --green-meadow: #688557;                /* Secondary Green: Mesin Pertanian */
+      --aqua-tambak: #4AB8C6;                 /* Secondary Blue: Plastik & Tambak, aksen */
+      --sage-soft: #EDF2E8;                   /* Soft Sage Tint: Trust Bar & Review */
+      --sage-border: rgba(171, 190, 153, 0.55);
+      --wheat-warm: #E0B87E;                  /* Warm Wheat / Gold: Bintang & highlight */
+      --lime-accent: #D5DC66;                 /* Highlight aksen terang */
+
+      /* Warna Netral */
+      --white: #FFFFFF;
+      --bg-mist: #F7FAF8;
+      --text-main: #1F2F33;
+      --text-muted: #5A6E73;
+      --border-light: #E2ECEA;
+
+      /* Warna Kanal Eksternal */
+      --wa-color: #25D366;
+      --ig-color: #E1306C;
+      --shopee-color: #EE4D2D;
+      --tiktok-color: #111111;
+
+      /* Sudut Kotak Tegas (2px) & Shadow */
+      --radius: 2px;
+      --shadow-sm: 0 2px 10px rgba(26, 75, 86, 0.06);
+      --shadow-md: 0 8px 24px rgba(26, 75, 86, 0.10);
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-mist);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==================== PLACEHOLDER FILE LOKAL OTOMATIS ==================== */
+    .file-placeholder {
+      width: 100%;
+      height: 100%;
+      background-color: #EBF1F0;
+      border: 1px dashed #B4C8C5;
+      border-radius: var(--radius);
+      color: var(--teal-deep);
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      word-break: break-all;
+    }
+
+    .file-placeholder.is-logo {
+      font-size: 0.54rem;
+      padding: 3px;
+      line-height: 1.15;
+    }
+
+    .file-placeholder.is-logo-dark {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+
+    .file-placeholder.is-avatar {
+      border-radius: 50%;
+      background-color: var(--teal-deep);
+      border: 2px solid var(--aqua-tambak);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px;
+    }
+
+    .file-placeholder.is-avatar span {
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 0.44rem;
+      opacity: 0.85;
+      margin-top: 1px;
+    }
+
+    .bg-file-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 3;
+      background-color: rgba(26, 75, 86, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #EBF4F5;
+      font-family: 'SFMono-Regular', Consolas, monospace;
+      font-size: 0.68rem;
+      padding: 3px 8px;
+      border-radius: var(--radius);
+      pointer-events: none;
+    }
+
+    /* ==================== TOMBOL GLOBAL (RADIUS 2px) ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--green-agri);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--green-forest);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-teal {
+      border: 1.5px solid var(--teal-deep);
+      color: var(--teal-deep);
+      background-color: var(--white);
+    }
+
+    .btn-outline-teal:hover {
+      background-color: var(--teal-deep);
+      color: var(--white);
+    }
+
+    .btn-shopee {
+      background-color: var(--shopee-color);
+      color: var(--white);
+    }
+
+    .btn-shopee:hover {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+
+    .btn-tiktok {
+      background-color: var(--tiktok-color);
+      color: var(--white);
+    }
+
+    .btn-tiktok:hover {
+      background-color: #2B2B2B;
+      transform: translateY(-1px);
+    }
+
+    /* ==================== 1. HEADER FLOATING CENTERED FIXED ==================== */
+    .site-header {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 1180px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      border: 1px solid rgba(26, 75, 86, 0.10);
+      box-shadow: 0 8px 24px rgba(26, 75, 86, 0.12);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      padding: 0 22px;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo-box {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--green-meadow);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 8px 2px;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--teal-deep);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 3px;
+      border-radius: var(--radius);
+      background-color: var(--green-agri);
+      transition: var(--transition);
+    }
+
+    .nav-link.active::after,
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .header-socials {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-mist);
+      color: var(--teal-deep);
+      border: 1px solid var(--border-light);
+      transition: var(--transition);
+    }
+
+    .social-icon-btn.wa:hover { background-color: var(--wa-color); color: var(--white); border-color: var(--wa-color); }
+    .social-icon-btn.ig:hover { background-color: var(--ig-color); color: var(--white); border-color: var(--ig-color); }
+    .social-icon-btn.shopee:hover { background-color: var(--shopee-color); color: var(--white); border-color: var(--shopee-color); }
+    .social-icon-btn.tiktok:hover { background-color: var(--tiktok-color); color: var(--white); border-color: var(--tiktok-color); }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      align-items: center;
+      justify-content: center;
+      color: var(--teal-deep);
+      background-color: var(--white);
+    }
+
+    .mobile-nav {
+      display: none;
+      background-color: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border-light);
+      border-radius: 0 0 var(--radius) var(--radius);
+      padding: 12px 18px 16px;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav .nav-link {
+      padding: 10px 12px;
+      border-radius: var(--radius);
+    }
+
+    .mobile-nav .nav-link.active {
+      background-color: var(--sage-soft);
+    }
+
+    .mobile-nav .nav-link::after {
+      display: none;
+    }
+
+    /* ==================== PAGE SWITCHING ==================== */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== SECTION HEADINGS ==================== */
+    .section-pad {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .section-header-inline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--aqua-tambak);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: var(--teal-deep);
+      line-height: 1.25;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 620px;
+      margin-top: 6px;
+    }
+
+    /* ==================== PAGE 1: BERANDA ==================== */
+    .hero-banner {
+      position: relative;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 140px 0 88px;
+      background-color: #243B0B;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.90) 0%,
+          rgba(255, 255, 255, 0.42) 28%,
+          rgba(26, 75, 86, 0.30) 65%,
+          rgba(20, 45, 30, 0.62) 100%
+        ),
+        url('images/banner-hero.jpg'),
+        linear-gradient(135deg, #E8F1F2 0%, #688557 52%, #1A4B56 100%);
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .hero-content-left {
+      position: relative;
+      max-width: 680px;
+      text-align: left;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+      text-shadow:
+        0 4px 24px rgba(20, 45, 30, 0.55),
+        0 0 24px rgba(255, 255, 255, 0.20);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.98rem, 1.55vw, 1.16rem);
+      font-weight: 500;
+      line-height: 1.6;
+      color: #FFFFFF;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 14px rgba(20, 45, 30, 0.62);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    .btn-hero-glass {
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 13px 24px;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(20, 45, 30, 0.35);
+    }
+
+    .btn-hero-glass:hover {
+      background-color: var(--green-agri);
+      border-color: var(--green-agri);
+      transform: translateY(-2px);
+    }
+
+    /* 2. Trust Bar */
+    .trust-bar {
+      background-color: var(--sage-soft);
+      border-bottom: 1px solid var(--sage-border);
+      padding: 26px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: var(--white);
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: rgba(74, 184, 198, 0.14);
+      color: var(--teal-deep);
+    }
+
+    .trust-item h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+    }
+
+    .trust-item p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* 3. Kategori Produk */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .category-card {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 32px;
+      color: var(--white);
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 225px;
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .category-card.mesin {
+      background-color: #243B0B;
+      background-image:
+        linear-gradient(135deg, rgba(36, 59, 11, 0.84) 0%, rgba(104, 133, 87, 0.76) 100%),
+        url('images/kategori-mesin.jpg');
+    }
+
+    .category-card.plastik {
+      background-color: #1A4B56;
+      background-image:
+        linear-gradient(135deg, rgba(26, 75, 86, 0.84) 0%, rgba(74, 184, 198, 0.74) 100%),
+        url('images/kategori-plastik.jpg');
+    }
+
+    .category-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: var(--radius);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .category-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .category-card p {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 440px;
+      margin-bottom: 20px;
+    }
+
+    .category-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--lime-accent);
+    }
+
+    /* 4. Produk Unggulan (Carousel Interaktif) */
+    .carousel-wrapper {
+      position: relative;
+      padding: 0 8px;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      padding: 6px 2px 14px;
+    }
+
+    .carousel-viewport:active {
+      cursor: grabbing;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 18px;
+      transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+      will-change: transform;
+    }
+
+    .carousel-track.is-dragging {
+      transition: none;
+    }
+
+    .carousel-slide {
+      flex: 0 0 calc((100% - 54px) / 4);
+      min-width: 0;
+    }
+
+    .carousel-arrow-btn {
+      position: absolute;
+      top: 34%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--border-light);
+      color: var(--teal-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(26, 75, 86, 0.18);
+      transition: var(--transition);
+    }
+
+    .carousel-arrow-btn.prev { left: -14px; }
+    .carousel-arrow-btn.next { right: -14px; }
+
+    .carousel-arrow-btn:hover {
+      background-color: var(--teal-deep);
+      color: var(--white);
+      border-color: var(--teal-deep);
+      transform: translateY(-50%) scale(1.04);
+    }
+
+    .carousel-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 7px;
+      border-radius: var(--radius);
+      background-color: var(--sage-border);
+      transition: var(--transition);
+    }
+
+    .carousel-dot.active {
+      width: 26px;
+      background-color: var(--green-agri);
+    }
+
+    /* Kartu Produk (Dipakai di Carousel & Katalog 5 Kolom) */
+    .product-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--aqua-tambak);
+    }
+
+    .product-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background-color: #EEF5F4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .badge-cat {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: var(--radius);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .badge-cat.mesin { background-color: var(--green-agri); }
+    .badge-cat.plastik { background-color: var(--aqua-tambak); }
+
+    .badge-brand {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 2;
+      padding: 3px 8px;
+      border-radius: var(--radius);
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+
+    .badge-brand.cva {
+      background-color: #EBF7F8;
+      color: var(--teal-deep);
+      border: 1px solid rgba(74, 184, 198, 0.5);
+    }
+
+    .product-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      line-height: 1.35;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.4em;
+    }
+
+    .product-spec-short {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-price {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--green-agri);
+      margin-top: auto;
+      margin-bottom: 12px;
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .product-actions .btn {
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* 5. Aktivitas Media Sosial (Instagram & TikTok) */
+    .ig-section {
+      background-color: var(--white);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .ig-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .ig-card {
+      background-color: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #E2ECE6;
+      box-shadow: 0 6px 20px rgba(26, 75, 86, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .ig-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(26, 75, 86, 0.12);
+      border-color: var(--aqua-tambak);
+    }
+
+    .ig-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: #EBF1F0;
+    }
+
+    .ig-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .ig-card:hover .ig-card-media img {
+      transform: scale(1.04);
+    }
+
+    .ig-card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(26, 75, 86, 0.9);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius);
+      letter-spacing: 0.02em;
+    }
+
+    .ig-card-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .ig-card-caption {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      line-height: 1.45;
+    }
+
+    .ig-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .ig-card-link {
+      font-weight: 700;
+      color: var(--green-agri);
+    }
+
+    .social-header-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ig-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--teal-deep);
+      color: var(--teal-deep);
+      background-color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .ig-pill-btn:hover {
+      background-color: var(--teal-deep);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* 6. Ulasan Pelanggan di Beranda — Vertical Auto-Scroll Marquee */
+    .home-reviews-section {
+      background-color: var(--sage-soft);
+      border-bottom: 1px solid var(--sage-border);
+    }
+
+    .v-review-viewport {
+      position: relative;
+      overflow: hidden;
+      height: 410px;
+      border-radius: var(--radius);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000000 10%,
+        #000000 90%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #000000 10%,
+        #000000 90%,
+        transparent 100%
+      );
+    }
+
+    .v-review-track {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 8px 2px;
+      will-change: transform;
+      animation: vReviewAutoScroll 48s linear infinite;
+    }
+
+    .v-review-viewport:hover .v-review-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes vReviewAutoScroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .v-review-slide {
+      flex-shrink: 0;
+    }
+
+    .review-card {
+      background-color: var(--white);
+      border: 1px solid rgba(26, 75, 86, 0.10);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(26, 75, 86, 0.06);
+      transition: var(--transition);
+    }
+
+    .review-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .review-meta {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .review-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--aqua-tambak);
+      background-color: var(--sage-soft);
+    }
+
+    .review-author {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+    }
+
+    .review-info {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .verified-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green-meadow);
+      background-color: var(--sage-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius);
+      white-space: nowrap;
+    }
+
+    .review-stars {
+      color: var(--wheat-warm);
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .review-quote {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-bottom: 0;
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    /* 7. Blok Tombol Cepat (CTA Banner) */
+    .cta-banner {
+      background: linear-gradient(135deg, #1A4B56 0%, #123740 100%);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-banner h3 {
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .cta-banner p {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 600px;
+    }
+
+    .cta-banner-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==================== PAGE 2: KATALOG PRODUK ==================== */
+    .page-header-strip {
+      position: relative;
+      background-color: #1A4B56;
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 132px 0 50px;
+    }
+
+    .page-header-strip.header-katalog {
+      background-image:
+        linear-gradient(135deg, rgba(26, 75, 86, 0.85) 0%, rgba(36, 95, 108, 0.72) 100%),
+        url('images/banner-katalog.jpg'),
+        linear-gradient(135deg, #1A4B56 0%, #245F6C 100%);
+    }
+
+    .page-header-strip.header-tentang {
+      background-image:
+        linear-gradient(135deg, rgba(26, 75, 86, 0.85) 0%, rgba(36, 95, 108, 0.72) 100%),
+        url('images/banner-tentang.jpg'),
+        linear-gradient(135deg, #1A4B56 0%, #245F6C 100%);
+    }
+
+    .page-header-strip h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(15, 36, 42, 0.45);
+    }
+
+    .page-header-strip p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 680px;
+      text-shadow: 0 1px 8px rgba(15, 36, 42, 0.4);
+    }
+
+    /* Bar Pencarian & Dropdown Kategori Katalog (Sudut Melengkung) */
+    .catalog-toolbar {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 380px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 44px;
+      border-radius: 24px;
+      border: 1.5px solid var(--border-light);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background-color: var(--bg-mist);
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--aqua-tambak);
+      background-color: var(--white);
+    }
+
+    .catalog-filter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 1 auto;
+    }
+
+    .catalog-filter-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      white-space: nowrap;
+    }
+
+    .catalog-select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      min-width: 260px;
+      padding: 11px 40px 11px 16px;
+      border-radius: 24px;
+      border: 1.5px solid var(--border-light);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--teal-deep);
+      background-color: var(--bg-mist);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231A4B56' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .catalog-select:focus {
+      outline: none;
+      border-color: var(--aqua-tambak);
+      background-color: var(--white);
+    }
+
+    .catalog-count {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      background-color: var(--white);
+      border: 1px dashed var(--sage-border);
+      border-radius: var(--radius);
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* ==================== PAGE 4: DETAIL PRODUK ==================== */
+    .detail-page-wrap {
+      padding: 118px 0 68px;
+    }
+
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb-links a:hover {
+      color: var(--green-agri);
+      text-decoration: underline;
+    }
+
+    .detail-layout {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .gallery-main {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background-color: #EEF5F4;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .gallery-thumb-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-mist);
+      transition: var(--transition);
+    }
+
+    .gallery-thumb-btn.active,
+    .gallery-thumb-btn:hover {
+      border-color: var(--green-agri);
+      background-color: var(--white);
+    }
+
+    .gallery-thumb-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    .gallery-thumb-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumb-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+    }
+
+    .detail-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .detail-badges .badge-cat,
+    .detail-badges .badge-brand {
+      position: static;
+    }
+
+    .detail-title {
+      font-size: clamp(1.45rem, 2.4vw, 2rem);
+      font-weight: 800;
+      color: var(--teal-deep);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .detail-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green-agri);
+      margin-bottom: 4px;
+    }
+
+    .detail-price-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .detail-desc {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 26px;
+      font-size: 0.88rem;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      padding: 11px 14px;
+      border: 1px solid var(--border-light);
+      text-align: left;
+    }
+
+    .spec-table th {
+      width: 38%;
+      background-color: var(--bg-mist);
+      color: var(--teal-deep);
+      font-weight: 700;
+    }
+
+    .detail-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-cta-main {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 0.96rem;
+    }
+
+    .detail-cta-market {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* ==================== PAGE 3: TENTANG KAMI & KONTAK ==================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .about-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-card p {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .doc-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .doc-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: #E8F1F2;
+    }
+
+    .doc-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .doc-caption {
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      text-align: center;
+    }
+
+    .reviews-section {
+      background-color: var(--sage-soft);
+      border-top: 1px solid var(--sage-border);
+      border-bottom: 1px solid var(--sage-border);
+    }
+
+    /* Ulasan Pelanggan di Halaman Tentang Kami — Horizontal Auto-Scroll Marquee */
+    .h-review-viewport {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 6px 0 12px;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000000 4%,
+        #000000 96%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000000 4%,
+        #000000 96%,
+        transparent 100%
+      );
+    }
+
+    .h-review-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: hReviewAutoScroll 55s linear infinite;
+    }
+
+    .h-review-viewport:hover .h-review-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes hReviewAutoScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .h-review-slide {
+      flex: 0 0 360px;
+      margin-right: 20px;
+      display: flex;
+    }
+
+    .h-review-slide .review-card {
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes highlightPulse {
+      0% { box-shadow: inset 0 0 0 0 rgba(110, 155, 20, 0.35); }
+      40% { box-shadow: inset 0 0 0 6px rgba(110, 155, 20, 0.35); }
+      100% { box-shadow: inset 0 0 0 0 rgba(110, 155, 20, 0); }
+    }
+
+    .highlight-pulse {
+      animation: highlightPulse 1.4s ease;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-mist);
+      transition: var(--transition);
+    }
+
+    .channel-item:hover {
+      border-color: var(--aqua-tambak);
+      background-color: var(--white);
+      transform: translateX(3px);
+    }
+
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .channel-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--white);
+    }
+
+    .channel-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-mist);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--aqua-tambak);
+      background-color: var(--white);
+    }
+
+    /* ==================== FOOTER GLOBAL (#1A4B56) ==================== */
+    .site-footer {
+      background-color: var(--teal-deep);
+      color: #EBF4F5;
+      padding: 56px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr 1.25fr;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .footer-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .footer-text {
+      font-size: 0.86rem;
+      color: rgba(235, 244, 245, 0.85);
+      line-height: 1.65;
+    }
+
+    .footer-hours {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .footer-hours li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(74, 184, 198, 0.22);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .footer-links a {
+      color: rgba(235, 244, 245, 0.88);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--aqua-tambak);
+      padding-left: 4px;
+    }
+
+    .footer-map {
+      width: 100%;
+      height: 175px;
+      border: 0;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(74, 184, 198, 0.35);
+      padding-top: 22px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: rgba(235, 244, 245, 0.82);
+    }
+
+    /* ==================== FLOATING WA (MELENGKUNG) & TOAST ==================== */
+    .floating-wa {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background-color: var(--green-agri);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 26px rgba(36, 59, 11, 0.32);
+      transition: var(--transition);
+    }
+
+    .floating-wa:hover {
+      background-color: var(--green-forest);
+      transform: translateY(-2px);
+    }
+
+    .toast-notif {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(90px);
+      background-color: var(--teal-deep);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      z-index: 2100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .toast-notif.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================== RESPONSIF (TABLET & MOBILE) ==================== */
+    @media (max-width: 1100px) {
+      .product-grid-5 { grid-template-columns: repeat(3, 1fr); }
+      .carousel-slide { flex: 0 0 calc((100% - 36px) / 3); }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 860px) {
+      .main-nav { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .header-socials .social-icon-btn:not(.wa) { display: none; }
+      .category-grid,
+      .about-grid,
+      .contact-grid,
+      .detail-layout { grid-template-columns: 1fr; }
+      .ig-grid-3 { grid-template-columns: 1fr; }
+      .carousel-slide { flex: 0 0 calc((100% - 18px) / 2); }
+      .carousel-arrow-btn.prev { left: 2px; }
+      .carousel-arrow-btn.next { right: 2px; }
+    }
+
+    @media (max-width: 680px) {
+      .site-header { top: 10px; width: calc(100% - 20px); }
+      .header-inner { height: 62px; padding: 0 14px; }
+      .brand-name { font-size: 0.88rem; }
+      .hero-banner { min-height: 500px; padding: 118px 0 64px; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .product-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .carousel-slide { flex: 0 0 100%; }
+      .h-review-slide { flex: 0 0 295px; margin-right: 14px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-banner { padding: 28px 22px; }
+      .catalog-select { min-width: 100%; }
+      .catalog-filter-wrap { width: 100%; }
+      .floating-wa span { display: none; }
+      .floating-wa { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. HEADER GLOBAL FLOATING CENTERED FIXED
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Kiri: Logo CV Narendra Indonesia -->
+      <div class="brand-logo" onclick="navigateTo('beranda')">
+        <div class="brand-logo-box">
+          <img
+            src="images/logo-cv.png"
+            alt="Logo CV Narendra Indonesia"
+            onerror="replaceWithFilePlaceholder(this, 'images/logo-cv.png', 'logo')"
+          />
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">CV Narendra Indonesia</span>
+          <span class="brand-sub">Mesin Tani &amp; Plastik Tambak</span>
+        </div>
+      </div>
+
+      <!-- Tengah: Menu Navigasi -->
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link active" data-page="beranda" onclick="navigateTo('beranda'); return false;">Beranda</a>
+        <a href="#katalog" class="nav-link" data-page="katalog" onclick="navigateTo('katalog'); return false;">Katalog Produk</a>
+        <a href="#tentang" class="nav-link" data-page="tentang" onclick="navigateTo('tentang'); return false;">Tentang Kami &amp; Kontak</a>
+      </nav>
+
+      <!-- Kanan: Ikon Medsos & Marketplace + Tombol Menu Mobile -->
+      <div class="header-socials">
+        <a id="hdr-wa" href="#" target="_blank" rel="noopener" class="social-icon-btn wa" title="WhatsApp Resmi" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+        <a id="hdr-ig" href="#" target="_blank" rel="noopener" class="social-icon-btn ig" title="Instagram Resmi" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a id="hdr-shopee" href="#" target="_blank" rel="noopener" class="social-icon-btn shopee" title="Shopee Official Store" aria-label="Shopee">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </a>
+        <a id="hdr-tiktok" href="#" target="_blank" rel="noopener" class="social-icon-btn tiktok" title="TikTok Shop Resmi" aria-label="TikTok Shop">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <nav id="mobileNav" class="mobile-nav" aria-label="Navigasi Mobile">
+      <a href="#beranda" class="nav-link active" data-page="beranda" onclick="navigateTo('beranda'); toggleMobileMenu(false); return false;">Beranda</a>
+      <a href="#katalog" class="nav-link" data-page="katalog" onclick="navigateTo('katalog'); toggleMobileMenu(false); return false;">Katalog Produk</a>
+      <a href="#tentang" class="nav-link" data-page="tentang" onclick="navigateTo('tentang'); toggleMobileMenu(false); return false;">Tentang Kami &amp; Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         2. PAGE 1 — BERANDA (HOME)
+         =================================================================== -->
+    <section id="page-beranda" class="page-section active">
+      <!-- Banner Utama -->
+      <div class="hero-banner">
+        <div class="container">
+          <div class="hero-content-left">
+            <h1 class="hero-title">MESIN PERTANIAN &amp;<br />PLASTIK TAMBAK</h1>
+            <p class="hero-subtitle">
+              Penyedia mesin pertanian, suku cadang penggilingan padi, serta plastik pertanian, peternakan, dan tambak untuk kebutuhan eceran maupun partai besar.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-hero-glass" onclick="navigateTo('katalog')">Lihat Detail Katalog &rarr;</button>
+            </div>
+          </div>
+        </div>
+        <span class="bg-file-badge">images/banner-hero.jpg</span>
+      </div>
+
+      <!-- Trust Bar -->
+      <div class="trust-bar">
+        <div class="container">
+          <div class="trust-grid">
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <div>
+                <h4>Badan Usaha Resmi</h4>
+                <p>Transaksi dilengkapi nota dan invoice resmi CV Narendra Indonesia.</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+              </div>
+              <div>
+                <h4>Unit &amp; Suku Cadang Lengkap</h4>
+                <p>Menyediakan unit mesin pertanian, suku cadang, serta plastik tambak.</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div>
+                <h4>Garansi &amp; Pemeriksaan</h4>
+                <p>Produk bergaransi resmi dengan pengecekan sebelum pengiriman.</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <div class="trust-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              </div>
+              <div>
+                <h4>Eceran &amp; Partai Besar</h4>
+                <p>Melayani transaksi marketplace serta pengiriman kargo grosir.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategori Produk -->
+      <div class="section-pad">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">KATEGORI PRODUK</span>
+              <h2 class="section-title">Kebutuhan Pertanian &amp; Tambak</h2>
+            </div>
+          </div>
+
+          <div class="category-grid">
+            <div class="category-card mesin" onclick="openCatalogWithFilter('unit-komersial')">
+              <div>
+                <span class="category-pill">CV Narendra Indonesia</span>
+                <h3>Mesin Pertanian</h3>
+                <p>Cultivator, mesin perontok padi, pompa irigasi, pencacah rumput, dan unit penggilingan padi.</p>
+              </div>
+              <span class="category-cta">Lihat Mesin Pertanian &rarr;</span>
+              <span class="bg-file-badge">images/kategori-mesin.jpg</span>
+            </div>
+
+            <div class="category-card plastik" onclick="openCatalogWithFilter('plastik-pertanian')">
+              <div>
+                <span class="category-pill">CV Narendra Indonesia</span>
+                <h3>Plastik Pertanian &amp; Tambak</h3>
+                <p>Geomembran HDPE tambak, plastik mulsa hitam perak, plastik UV greenhouse, terpal kolam bioflok, dan paranet.</p>
+              </div>
+              <span class="category-cta">Lihat Produk Plastik &rarr;</span>
+              <span class="bg-file-badge">images/kategori-plastik.jpg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produk Unggulan (Carousel Interaktif) -->
+      <div class="section-pad" style="padding-top: 8px;">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">KATALOG PILIHAN</span>
+              <h2 class="section-title">Produk Unggulan</h2>
+              <p class="section-desc">Beberapa produk mesin pertanian dan plastik tambak yang paling sering dipesan pelanggan kami.</p>
+            </div>
+            <button class="btn btn-outline-teal" onclick="navigateTo('katalog')">Lihat Semua Produk &rarr;</button>
+          </div>
+
+          <div class="carousel-wrapper" id="featured-carousel">
+            <button class="carousel-arrow-btn prev" id="carousel-prev" aria-label="Produk Sebelumnya">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="carousel-viewport" id="carousel-viewport">
+              <div class="carousel-track" id="featured-track"></div>
+            </div>
+
+            <button class="carousel-arrow-btn next" id="carousel-next" aria-label="Produk Berikutnya">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <div class="carousel-nav-row">
+              <div class="carousel-dots" id="carousel-dots"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aktivitas Media Sosial -->
+      <div class="section-pad ig-section">
+        <div class="container">
+          <div class="section-header-inline">
+            <div>
+              <span class="section-eyebrow">DOKUMENTASI LAPANGAN</span>
+              <h2 class="section-title">Aktivitas Media Sosial</h2>
+              <p class="section-desc">Dokumentasi pengiriman barang, pemasangan plastik tambak, dan uji coba alat di lokasi.</p>
+            </div>
+            <div class="social-header-btns">
+              <a id="ig-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                <span>@cvnarendraindonesia</span>
+              </a>
+              <a id="tiktok-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.046.875.137V9.4a6.33 6.33 0 0 0-.875-.06A6.34 6.34 0 0 0 3.13 15.68a6.34 6.34 0 0 0 10.82 4.48 6.29 6.29 0 0 0 1.87-4.49V8.7a8.16 8.16 0 0 0 4.77 1.52V6.78a4.85 4.85 0 0 1-1-.09z"/></svg>
+                <span>@cvnarendraindonesia</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ig-grid-3">
+            <a class="ig-card" href="#" target="_blank" rel="noopener">
+              <div class="ig-card-media">
+                <img src="images/ig-1.jpg" alt="Pengiriman Mesin Pertanian" onerror="replaceWithFilePlaceholder(this, 'images/ig-1.jpg')" />
+                <span class="ig-card-tag">Pengiriman</span>
+              </div>
+              <div class="ig-card-body">
+                <p class="ig-card-caption">Pengiriman Unit Mesin Pertanian CV Narendra Indonesia ke Kelompok Tani Jawa Timur</p>
+                <div class="ig-card-meta">
+                  <span>18 Des 2026</span>
+                  <span class="ig-card-link">Lihat di Instagram &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="ig-card" href="#" target="_blank" rel="noopener">
+              <div class="ig-card-media">
+                <img src="images/ig-2.jpg" alt="Pemasangan Geomembran Tambak" onerror="replaceWithFilePlaceholder(this, 'images/ig-2.jpg')" />
+                <span class="ig-card-tag">Pemasangan</span>
+              </div>
+              <div class="ig-card-body">
+                <p class="ig-card-caption">Pemasangan Geomembran HDPE 500 Micron untuk Tambak Udang Vaname</p>
+                <div class="ig-card-meta">
+                  <span>14 Des 2026</span>
+                  <span class="ig-card-link">Lihat di Instagram &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="ig-card tiktok-card" href="#" target="_blank" rel="noopener">
+              <div class="ig-card-media">
+                <img src="images/ig-3.jpg" alt="Uji Coba Mesin di Lahan" onerror="replaceWithFilePlaceholder(this, 'images/ig-3.jpg')" />
+                <span class="ig-card-tag">Uji Coba</span>
+              </div>
+              <div class="ig-card-body">
+                <p class="ig-card-caption">Uji Coba Cultivator Mini &amp; Mesin Perontok Padi di Lahan Mitra</p>
+                <div class="ig-card-meta">
+                  <span>10 Des 2026</span>
+                  <span class="ig-card-link">Lihat di TikTok &rarr;</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ulasan Pelanggan (Vertical Auto-Scroll Marquee) -->
+      <div class="section-pad home-reviews-section">
+        <div class="container">
+          <div class="section-header-inline">
+            <div>
+              <span class="section-eyebrow">TESTIMONI</span>
+              <h2 class="section-title">Ulasan Pelanggan</h2>
+            </div>
+            <button class="btn btn-outline-teal" onclick="goToAboutReviews()">Detail &rarr;</button>
+          </div>
+
+          <div class="v-review-viewport" id="v-review-viewport">
+            <div class="v-review-track" id="home-reviews-track"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blok Tombol Cepat (CTA Banner) -->
+      <div class="section-pad">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h3>Pemesanan Eceran maupun Partai Besar</h3>
+              <p>Untuk pembelian satuan, transaksi dapat dilakukan melalui Shopee atau TikTok Shop resmi kami. Untuk kebutuhan grosir, konsultasi spesifikasi, atau pengiriman gabungan, silakan hubungi admin WhatsApp.</p>
+            </div>
+            <div class="cta-banner-btns">
+              <a id="cta-wa" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.011L2 22l5.107-1.339a9.97 9.97 0 0 0 4.924 1.298h.004c5.522 0 10.015-4.493 10.015-10.016 0-2.675-1.042-5.19-2.934-7.082A9.953 9.953 0 0 0 12.031 2zm5.828 14.236c-.246.693-1.44 1.326-1.988 1.408-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.711-.633-3.011-1.3-4.977-4.342-5.128-4.544-.151-.202-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.507.275-.301.6-.376.8-.376.2 0 .4.002.575.011.184.009.431-.07.674.514.25.602.849 2.075.924 2.226.075.151.125.327.025.528-.1.201-.15.326-.3.502-.15.176-.315.393-.45.528-.15.15-.306.313-.131.614.175.301.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.151.475.126.65-.075.175-.201.75-.876.95-1.177.2-.301.4-.251.675-.15.275.1 1.749.825 2.049.976.3.151.5.226.575.351.075.126.075.728-.171 1.421z"/></svg>
+                <span>Pesan via WhatsApp</span>
+              </a>
+              <a id="cta-shopee" href="#" target="_blank" rel="noopener" class="btn btn-shopee">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 13.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 7z"/><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"/><path d="M14.2 11.4c-.4-.6-1.2-.9-2.2-.9-1.2 0-2 .6-2 1.5 0 .9.8 1.3 2.1 1.6 1.4.3 2.2.8 2.2 1.8 0 1.1-.9 1.8-2.3 1.8-1.1 0-2-.4-2.5-1.1"/></svg>
+                <span>Shopee Resmi</span>
+              </a>
+              <a id="cta-tiktok" href="#" target="_blank" rel="noopener" class="btn btn-tiktok">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.046.875.137V9.4a6.33 6.33 0 0 0-.875-.06A6.34 6.34 0 0 0 3.13 15.68a6.34 6.34 0 0 0 10.82 4.48 6.29 6.29 0 0 0 1.87-4.49V8.7a8.16 8.16 0 0 0 4.77 1.52V6.78a4.85 4.85 0 0 1-1-.09z"/></svg>
+                <span>TikTok Shop</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. PAGE 2 — KATALOG PRODUK (5 KOLOM + DROPDOWN KATEGORI + SEARCH)
+         =================================================================== -->
+    <section id="page-katalog" class="page-section">
+      <div class="page-header-strip header-katalog">
+        <div class="container">
+          <h1>Katalog Produk</h1>
+          <p>Daftar lengkap mesin pertanian, suku cadang, serta plastik pertanian, peternakan, dan tambak CV Narendra Indonesia.</p>
+        </div>
+        <span class="bg-file-badge">images/banner-katalog.jpg</span>
+      </div>
+
+      <div class="section-pad">
+        <div class="container">
+          <div class="catalog-toolbar">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="catalog-search" placeholder="Cari produk, sparepart, rubber roll, plastik..." oninput="renderCatalog()" />
+            </div>
+
+            <div class="catalog-filter-wrap">
+              <label for="catalog-category-select" class="catalog-filter-label">Kategori:</label>
+              <select id="catalog-category-select" class="catalog-select" onchange="setCategoryFilter(this.value)">
+                <option value="semua">Semua Produk</option>
+                <option value="plastik-pertanian">PLASTIK PERTANIAN</option>
+                <option value="sparepart-kb40">SPAREPART KB40 SATAKE AGR</option>
+                <option value="sparepart-pk-hu">SPAREPART PK HU</option>
+                <option value="sparepart-arm1000">SPAREPART ARM1000</option>
+                <option value="unit-komersial">UNIT KOMERSIAL</option>
+                <option value="sparepart-hc600">SPAREPART HC600</option>
+                <option value="rubber-roll">RUBBER ROLL GILING GABAH</option>
+                <option value="sparepart-sb10d">SPAREPART SB10D</option>
+              </select>
+            </div>
+
+            <span id="catalog-count" class="catalog-count">Menampilkan 61 produk</span>
+          </div>
+
+          <div id="catalog-grid" class="product-grid-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. PAGE 4 — DETAIL PRODUK
+         =================================================================== -->
+    <section id="page-detail" class="page-section">
+      <div class="detail-page-wrap">
+        <div class="container">
+          <div class="breadcrumb-bar">
+            <div class="breadcrumb-links">
+              <a href="#beranda" onclick="navigateTo('beranda'); return false;">Beranda</a>
+              <span>&rsaquo;</span>
+              <a href="#katalog" onclick="navigateTo('katalog'); return false;">Katalog Produk</a>
+              <span>&rsaquo;</span>
+              <span id="bc-category">Kategori</span>
+              <span>&rsaquo;</span>
+              <strong id="bc-name" style="color: var(--teal-deep);">Nama Produk</strong>
+            </div>
+            <button class="btn btn-outline-teal" onclick="navigateTo('katalog')">&larr; Kembali ke Katalog</button>
+          </div>
+
+          <div id="detail-content" class="detail-layout"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. PAGE 3 — TENTANG KAMI & KONTAK
+         =================================================================== -->
+    <section id="page-tentang" class="page-section">
+      <div class="page-header-strip header-tentang">
+        <div class="container">
+          <h1>Tentang Kami &amp; Kontak Resmi</h1>
+          <p>Profil badan usaha CV Narendra Indonesia, dokumentasi operasional, ulasan pelanggan, dan kanal komunikasi resmi.</p>
+        </div>
+        <span class="bg-file-badge">images/banner-tentang.jpg</span>
+      </div>
+
+      <!-- Profil Singkat & Dokumentasi -->
+      <div class="section-pad">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-card">
+              <span class="section-eyebrow">PROFIL PERUSAHAAN</span>
+              <h2 class="section-title" style="font-size: 1.6rem; margin-bottom: 14px;">CV Narendra Indonesia</h2>
+              <p>
+                <strong>CV Narendra Indonesia</strong> adalah badan usaha resmi yang bergerak dalam penyaluran mesin pertanian serta penyediaan material plastik untuk kebutuhan pertanian, peternakan, dan tambak.
+              </p>
+              <p>
+                Kami menyediakan berbagai unit mesin pertanian bergaransi beserta ketersediaan suku cadang penggilingan padi. Di samping itu, kami mengelola lini plastik pertanian dan tambak meliputi geomembran HDPE, plastik mulsa hitam perak, plastik UV greenhouse, terpal kolam bioflok, dan paranet.
+              </p>
+              <p style="margin-bottom: 0;">
+                Seluruh transaksi, penerbitan nota resmi, pengecekan barang, hingga pengiriman—baik eceran lewat Marketplace maupun partai besar via WhatsApp—ditangani langsung oleh tim operasional kami.
+              </p>
+            </div>
+
+            <div class="doc-grid">
+              <div class="doc-card">
+                <div class="doc-media">
+                  <img src="images/dok-1.jpg" alt="Gudang Penyimpanan Stok" onerror="replaceWithFilePlaceholder(this, 'images/dok-1.jpg')" />
+                </div>
+                <div class="doc-caption">Gudang Penyimpanan Stok</div>
+              </div>
+              <div class="doc-card">
+                <div class="doc-media">
+                  <img src="images/dok-2.jpg" alt="Pengecekan dan Pengemasan" onerror="replaceWithFilePlaceholder(this, 'images/dok-2.jpg')" />
+                </div>
+                <div class="doc-caption">Pengecekan &amp; Pengemasan</div>
+              </div>
+              <div class="doc-card">
+                <div class="doc-media">
+                  <img src="images/dok-3.jpg" alt="Serah Terima Unit Mesin" onerror="replaceWithFilePlaceholder(this, 'images/dok-3.jpg')" />
+                </div>
+                <div class="doc-caption">Serah Terima Unit Mesin</div>
+              </div>
+              <div class="doc-card">
+                <div class="doc-media">
+                  <img src="images/dok-4.jpg" alt="Pengiriman ke Lahan dan Tambak" onerror="replaceWithFilePlaceholder(this, 'images/dok-4.jpg')" />
+                </div>
+                <div class="doc-caption">Pengiriman ke Lahan &amp; Tambak</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ulasan Pelanggan Lengkap (Geser Otomatis ke Samping) -->
+      <div id="about-reviews" class="section-pad reviews-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">TESTIMONI PELANGGAN</span>
+              <h2 class="section-title">Ulasan Pelanggan Kami</h2>
+              <p class="section-desc">Pengalaman petani, peternak, dan pengelola tambak yang bertransaksi melalui WhatsApp serta toko resmi kami.</p>
+            </div>
+          </div>
+
+          <div class="h-review-viewport" id="about-reviews-viewport">
+            <div id="about-reviews-grid" class="h-review-track"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kontak Resmi & Form Email -->
+      <div class="section-pad">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="about-card">
+              <span class="section-eyebrow">KANAL RESMI</span>
+              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 10px;">Hubungi &amp; Belanja di Toko Resmi</h2>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+                Pastikan seluruh komunikasi dan pemesanan dilakukan melalui akun resmi CV Narendra Indonesia di bawah ini.
+              </p>
+
+              <div class="channel-list">
+                <a id="cnt-wa" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge">
+                      <img src="images/logo-wa.png" alt="Logo WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" />
+                    </div>
+                    <div>
+                      <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">WhatsApp Admin &amp; Grosir</strong>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">+62 812-3456-7890 (Konsultasi &amp; Partai Besar)</span>
+                    </div>
+                  </div>
+                  <span style="font-weight: 700; color: var(--green-agri); font-size: 0.84rem;">Chat &rarr;</span>
+                </a>
+
+                <a id="cnt-ig" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge">
+                      <img src="images/logo-ig.png" alt="Logo Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" />
+                    </div>
+                    <div>
+                      <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">Instagram Resmi</strong>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">@cvnarendraindonesia (Dokumentasi &amp; Stok)</span>
+                    </div>
+                  </div>
+                  <span style="font-weight: 700; color: var(--teal-deep); font-size: 0.84rem;">Kunjungi &rarr;</span>
+                </a>
+
+                <a id="cnt-shopee" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge">
+                      <img src="images/logo-shopee.png" alt="Logo Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" />
+                    </div>
+                    <div>
+                      <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">Shopee Official Store</strong>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">Narendra Indonesia Official (Eceran &amp; COD)</span>
+                    </div>
+                  </div>
+                  <span style="font-weight: 700; color: var(--shopee-color); font-size: 0.84rem;">Buka Toko &rarr;</span>
+                </a>
+
+                <a id="cnt-tiktok" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge">
+                      <img src="images/logo-tiktok.png" alt="Logo TikTok Shop" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" />
+                    </div>
+                    <div>
+                      <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">TikTok Shop Resmi</strong>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">@cvnarendraindonesia (Etalase &amp; Video Produk)</span>
+                    </div>
+                  </div>
+                  <span style="font-weight: 700; color: var(--tiktok-color); font-size: 0.84rem;">Buka Toko &rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="about-card">
+              <span class="section-eyebrow">KIRIM PESAN</span>
+              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 16px;">Formulir Permintaan &amp; Email</h2>
+
+              <form id="contact-email-form" onsubmit="handleEmailForm(event)">
+                <div class="form-group">
+                  <label for="f-nama">Nama Lengkap / Instansi</label>
+                  <input type="text" id="f-nama" class="form-control" placeholder="Contoh: Budi Santoso" required />
+                </div>
+                <div class="form-group">
+                  <label for="f-kontak">Email / No. WhatsApp</label>
+                  <input type="text" id="f-kontak" class="form-control" placeholder="Contoh: budi@email.com / 0812xxx" required />
+                </div>
+                <div class="form-group">
+                  <label for="f-kategori">Kategori Kebutuhan</label>
+                  <select id="f-kategori" class="form-control" required>
+                    <option value="Plastik Pertanian & Tambak">Plastik Pertanian &amp; Tambak</option>
+                    <option value="Mesin Pertanian & Sparepart">Mesin Pertanian &amp; Sparepart</option>
+                    <option value="Pembelian Grosir / Penawaran Harga">Pembelian Grosir / Minta Penawaran</option>
+                    <option value="Lainnya">Lainnya</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="f-pesan">Pesan</label>
+                  <textarea id="f-pesan" rows="4" class="form-control" placeholder="Tuliskan nama produk, jumlah kebutuhan, atau lokasi pengiriman..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
+                  Kirim Pesan ke Email &rarr;
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       6. FOOTER GLOBAL (#1A4B56)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom: 14px;" onclick="navigateTo('beranda')">
+            <div class="brand-logo-box">
+              <img
+                src="images/logo-cv-putih.png"
+                alt="Logo CV Narendra Indonesia Putih"
+                onerror="replaceWithFilePlaceholder(this, 'images/logo-cv-putih.png', 'logo-dark')"
+              />
+            </div>
+            <div class="brand-text-wrap">
+              <span class="brand-name" style="color: #FFFFFF;">CV Narendra Indonesia</span>
+              <span class="brand-sub" style="color: #4AB8C6;">Mesin Tani &amp; Plastik Tambak</span>
+            </div>
+          </div>
+          <p class="footer-text">
+            <strong>Kantor &amp; Gudang Utama:</strong><br />
+            Jl. Raya Industri Pertanian No. 88, Kec. Waru, Kab. Sidoarjo, Jawa Timur 61256<br />
+            Email: halo@narendraindonesia.co.id
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Jam Kerja</h4>
+          <ul class="footer-hours">
+            <li><span>Senin – Jumat</span><strong>08.00 – 17.00 WIB</strong></li>
+            <li><span>Sabtu</span><strong>08.00 – 14.00 WIB</strong></li>
+            <li><span>Minggu / Hari Libur</span><strong style="color: #E0B87E;">Tutup</strong></li>
+          </ul>
+          <p class="footer-text" style="margin-top: 10px; font-size: 0.78rem;">
+            *Pesan WhatsApp di luar jam kerja akan kami balas pada hari kerja berikutnya.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Medsos &amp; Marketplace</h4>
+          <ul class="footer-links">
+            <li><a id="ftr-wa" href="#" target="_blank" rel="noopener">&rarr; WhatsApp Resmi</a></li>
+            <li><a id="ftr-ig" href="#" target="_blank" rel="noopener">&rarr; Instagram (@cvnarendraindonesia)</a></li>
+            <li><a id="ftr-shopee" href="#" target="_blank" rel="noopener">&rarr; Shopee Official Store</a></li>
+            <li><a id="ftr-tiktok" href="#" target="_blank" rel="noopener">&rarr; TikTok Shop Resmi</a></li>
+            <li style="margin-top: 6px; padding-top: 8px; border-top: 1px dashed rgba(74, 184, 198, 0.28);">
+              <a href="#katalog" onclick="navigateTo('katalog'); return false;">Katalog Produk</a>
+            </li>
+            <li>
+              <a href="#tentang" onclick="navigateTo('tentang'); return false;">Tentang Kami &amp; Kontak</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Peta Alamat</h4>
+          <iframe
+            class="footer-map"
+            title="Lokasi Kantor CV Narendra Indonesia"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Sidoarjo,Jawa+Timur&output=embed">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 CV Narendra Indonesia. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       7. FLOATING WA (MELENGKUNG) & TOAST
+       ===================================================================== -->
+  <a id="floating-wa" href="#" target="_blank" rel="noopener" class="floating-wa" aria-label="Chat WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>Chat WhatsApp</span>
+  </a>
+
+  <div id="toast" class="toast-notif">Pesan siap dikirim!</div>
+
+  <!-- =====================================================================
+       JAVASCRIPT (CONFIG, 61 PRODUK, 6 ULASAN, CAROUSEL & NAVIGASI)
+       ===================================================================== -->
+  <script>
+    /* =====================================================================
+       KONFIGURASI PERUSAHAAN — Ubah data di bawah sesuai akun asli CV Anda
+       ===================================================================== */
+    const CONFIG = {
+      companyName: "CV Narendra Indonesia",
+      whatsappNumber: "6281234567890", // Format internasional tanpa '+' atau '0' di depan
+      email: "halo@narendraindonesia.co.id",
+      instagramUrl: "https://instagram.com/cvnarendraindonesia",
+      tiktokUrl: "https://tiktok.com/@cvnarendraindonesia",
+      shopeeStoreUrl: "https://shopee.co.id/",
+      tiktokStoreUrl: "https://shop.tiktok.com/"
+    };
+
+    /* =====================================================================
+       HELPER PEMBUAT ITEM PRODUK (4 FOTO GALERI OTOMATIS PER PRODUK)
+       ===================================================================== */
+    function makeProduct({
+      id,
+      name,
+      categoryKey,
+      categoryLabel,
+      brandType = "cva",
+      brandLabel = "CV Narendra Indonesia",
+      shortSpec,
+      price = "Hubungi Admin / Cek Marketplace",
+      featured = false,
+      imgPrefix,
+      description,
+      specs
+    }) {
+      return {
+        id,
+        name,
+        categoryKey,
+        categoryLabel,
+        brandType,
+        brandLabel,
+        shortSpec,
+        price,
+        featured,
+        image: `images/${imgPrefix}.jpg`,
+        gallery: [
+          `images/${imgPrefix}.jpg`,
+          `images/${imgPrefix}-detail.jpg`,
+          `images/${imgPrefix}-lahan.jpg`,
+          `images/${imgPrefix}-kirim.jpg`
+        ],
+        description,
+        specs
+      };
+    }
+
+    /* =====================================================================
+       DATA 61 PRODUK (Sesuai Jumlah Masing-Masing Kategori Dropdown Katalog)
+       1. PLASTIK PERTANIAN          = 3 produk  (images/plastik-1..3.jpg)
+       2. SPAREPART KB40 SATAKE AGR  = 2 produk  (images/kb40-1..2.jpg)
+       3. SPAREPART PK HU            = 3 produk  (images/pkhu-1..3.jpg)
+       4. SPAREPART ARM1000          = 3 produk  (images/arm1000-1..3.jpg)
+       5. UNIT KOMERSIAL             = 8 produk  (images/unit-1..8.jpg)
+       6. SPAREPART HC600            = 5 produk  (images/hc600-1..5.jpg)
+       7. RUBBER ROLL GILING GABAH   = 4 produk  (images/rubber-1..4.jpg)
+       8. SPAREPART SB10D            = 33 produk (images/sb10d-1..33.jpg)
+       ===================================================================== */
+    const PRODUCTS = [
+      // ==================== 1. PLASTIK PERTANIAN (3 PRODUK) ====================
+      makeProduct({
+        id: "plastik-geomembran-500",
+        name: "Geomembran HDPE 500 Micron Tambak",
+        categoryKey: "plastik-pertanian",
+        categoryLabel: "PLASTIK PERTANIAN",
+        shortSpec: "Tebal 0.5mm (500 Mic), Anti UV & Tahan Bocor",
+        price: "Mulai dari Rp 24.500 / m²",
+        featured: true,
+        imgPrefix: "plastik-1",
+        description: "Plastik pelapis dasar dan dinding tambak udang vaname serta kolam ikan air tawar menggunakan biji plastik HDPE murni dengan perlindungan anti-UV.",
+        specs: {
+          "Pengelola": "CV Narendra Indonesia",
+          "Kategori": "PLASTIK PERTANIAN",
+          "Spesifikasi Utama": "Tebal 500 Micron (0.5mm), Lebar Roll 4m / 6m, Anti UV",
+          "Pembelian": "Tersedia Per Roll atau Potong Sesuai Ukuran via WA"
+        }
+      }),
+      makeProduct({
+        id: "plastik-mulsa-120",
+        name: "Plastik Mulsa Hitam Perak 120cm",
+        categoryKey: "plastik-pertanian",
+        categoryLabel: "PLASTIK PERTANIAN",
+        shortSpec: "Lebar 120 cm, Panjang 500 m, Lentur & Ulet",
+        price: "Mulai dari Rp 485.000 / Roll",
+        featured: true,
+        imgPrefix: "plastik-2",
+        description: "Menjaga kelembapan tanah, menekan pertumbuhan gulma, dan memantulkan sinar matahari untuk tanaman cabai, tomat, melon, dan semangka.",
+        specs: {
+          "Pengelola": "CV Narendra Indonesia",
+          "Kategori": "PLASTIK PERTANIAN",
+          "Spesifikasi Utama": "Lebar 120cm (60cm lipat), Berat 18 kg/roll, 2 Sisi",
+          "Pembelian": "Stok Partai Besar & Harga Khusus Kelompok Tani"
+        }
+      }),
+      makeProduct({
+        id: "plastik-uv-200",
+        name: "Plastik UV Greenhouse 200 Micron 14%",
+        categoryKey: "plastik-pertanian",
+        categoryLabel: "PLASTIK PERTANIAN",
+        shortSpec: "UV Protector 14%, Lebar 3m–6m, Transparan",
+        price: "Mulai dari Rp 18.000 / m²",
+        featured: true,
+        imgPrefix: "plastik-3",
+        description: "Atap greenhouse hidroponik, pembibitan, dan rumah pengering hasil panen yang menyaring radiasi UV berlebih serta tahan cuaca ekstrem.",
+        specs: {
+          "Pengelola": "CV Narendra Indonesia",
+          "Kategori": "PLASTIK PERTANIAN",
+          "Spesifikasi Utama": "Tebal 200 Micron, UV 14%, Lebar 3m / 4m / 6m",
+          "Pembelian": "Tersedia Eceran Per Meter & Roll Utuh"
+        }
+      }),
+
+      // ==================== 2. SPAREPART KB40 SATAKE AGR (2 PRODUK) ====================
+      makeProduct({
+        id: "kb40-screen-poles",
+        name: "Screen / Saringan Poles KB40 Satake AGR",
+        categoryKey: "sparepart-kb40",
+        categoryLabel: "SPAREPART KB40 SATAKE AGR",
+        shortSpec: "Material Baja Presisi, Cocok untuk Unit KB40 Satake AGR",
+        imgPrefix: "kb40-1",
+        description: "Suku cadang saringan poles resmi untuk mesin penggilingan padi tipe KB40 Satake AGR. Presisi tinggi sehingga hasil beras lebih bersih dan minim patah.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART KB40 SATAKE AGR",
+          "Kompatibilitas": "Unit Mesin Poles KB40 Satake AGR",
+          "Ketersediaan": "Ready Stock Eceran & Grosir"
+        }
+      }),
+      makeProduct({
+        id: "kb40-milling-roller",
+        name: "Milling Roller & Ulir Poles KB40 Satake AGR",
+        categoryKey: "sparepart-kb40",
+        categoryLabel: "SPAREPART KB40 SATAKE AGR",
+        shortSpec: "Baja Cor Tahan Gesekan, Pengumpan Presisi KB40",
+        imgPrefix: "kb40-2",
+        description: "Silinder poles dan ulir pengumpan original untuk mesin KB40 Satake AGR agar aliran beras stabil dan hasil pemolesan lebih merata.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART KB40 SATAKE AGR",
+          "Kompatibilitas": "Unit Mesin Poles KB40 Satake AGR",
+          "Ketersediaan": "Ready Stock & Siap Kirim Seluruh Indonesia"
+        }
+      }),
+
+      // ==================== 3. SPAREPART PK HU (3 PRODUK) ====================
+      makeProduct({
+        id: "pkhu-as-gear",
+        name: "As Utama & Gear Set PK HU",
+        categoryKey: "sparepart-pk-hu",
+        categoryLabel: "SPAREPART PK HU",
+        shortSpec: "Baja Karbon Kuat, Presisi untuk Mesin Pecah Kulit PK HU",
+        imgPrefix: "pkhu-1",
+        description: "Komponen as dan gear penggerak resmi untuk mesin pecah kulit gabah tipe PK HU. Tahan beban kerja berat dan mudah dipasang.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART PK HU",
+          "Kompatibilitas": "Mesin Pecah Kulit PK HU",
+          "Ketersediaan": "Ready Stock Eceran & Grosir"
+        }
+      }),
+      makeProduct({
+        id: "pkhu-hopper-corong",
+        name: "Hopper & Pengatur Gabah PK HU",
+        categoryKey: "sparepart-pk-hu",
+        categoryLabel: "SPAREPART PK HU",
+        shortSpec: "Plat Besi Tebal, Aliran Gabah Stabil untuk PK HU",
+        imgPrefix: "pkhu-2",
+        description: "Corong pemasukan dan plat pengatur debit gabah cadangan untuk unit mesin pecah kulit PK HU agar distribusi ke rubber roll merata.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART PK HU",
+          "Kompatibilitas": "Mesin Pecah Kulit PK HU",
+          "Ketersediaan": "Ready Stock & Pengemasan Aman"
+        }
+      }),
+      makeProduct({
+        id: "pkhu-pulley-belt",
+        name: "Pulley & Dudukan Bearing PK HU",
+        categoryKey: "sparepart-pk-hu",
+        categoryLabel: "SPAREPART PK HU",
+        shortSpec: "Besi Cor Seimbang, Minim Getaran pada Unit PK HU",
+        imgPrefix: "pkhu-3",
+        description: "Pulley penggerak serta dudukan bearing original untuk mesin pecah kulit PK HU guna menjaga putaran tetap stabil dan halus.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART PK HU",
+          "Kompatibilitas": "Mesin Pecah Kulit PK HU",
+          "Ketersediaan": "Ready Stock Eceran & Partai Besar"
+        }
+      }),
+
+      // ==================== 4. SPAREPART ARM1000 (3 PRODUK) ====================
+      makeProduct({
+        id: "arm1000-milling-roller",
+        name: "Milling Roller & Housing ARM1000",
+        categoryKey: "sparepart-arm1000",
+        categoryLabel: "SPAREPART ARM1000",
+        shortSpec: "Suku Cadang Original untuk Unit ARM1000",
+        imgPrefix: "arm1000-1",
+        description: "Suku cadang milling roller dan housing presisi tinggi untuk menjaga performa optimal mesin penggilingan tipe ARM1000.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART ARM1000",
+          "Kompatibilitas": "Unit Mesin ARM1000",
+          "Ketersediaan": "Ready Stock Eceran & Partai Besar"
+        }
+      }),
+      makeProduct({
+        id: "arm1000-saringan",
+        name: "Saringan Hexagonal ARM1000",
+        categoryKey: "sparepart-arm1000",
+        categoryLabel: "SPAREPART ARM1000",
+        shortSpec: "Plat Baja Tahan Aus, Lubang Presisi ARM1000",
+        imgPrefix: "arm1000-2",
+        description: "Saringan poles hexagonal original untuk mesin ARM1000 yang membantu pemisahan dedak lebih bersih dengan tingkat patah beras minimal.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART ARM1000",
+          "Kompatibilitas": "Unit Mesin ARM1000",
+          "Ketersediaan": "Ready Stock & Siap Kirim"
+        }
+      }),
+      makeProduct({
+        id: "arm1000-blower-kipas",
+        name: "Blower & Kipas Dedak ARM1000",
+        categoryKey: "sparepart-arm1000",
+        categoryLabel: "SPAREPART ARM1000",
+        shortSpec: "Daya Hisap Kuat, Material Baja Tebal ARM1000",
+        imgPrefix: "arm1000-3",
+        description: "Unit kipas blower pembuang dedak dan sekam halus khusus mesin penggilingan ARM1000 agar ruang poles tetap bersih dan tidak cepat panas.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART ARM1000",
+          "Kompatibilitas": "Unit Mesin ARM1000",
+          "Ketersediaan": "Ready Stock Eceran & Grosir"
+        }
+      }),
+
+      // ==================== 5. UNIT KOMERSIAL (8 PRODUK) ====================
+      makeProduct({
+        id: "unit-cultivator-7hp",
+        name: "Cultivator Mini 7 HP",
+        categoryKey: "unit-komersial",
+        categoryLabel: "UNIT KOMERSIAL",
+        shortSpec: "Mesin 7 HP, Lebar Olah 80cm, Roda Karet & Blade Rotary",
+        price: "Mulai dari Rp 7.950.000",
+        featured: true,
+        imgPrefix: "unit-1",
+        description: "Cultivator mini serbaguna untuk penggemburan tanah, pembuatan bedengan hortikultura, dan penyiangan gulma di lahan kering maupun kebun sayur.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "UNIT KOMERSIAL",
+          "Daya & Lebar Olah": "7 HP Bensin 4-Tak, Lebar Rotary 80–100 cm",
+          "Garansi & Layanan": "Garansi Resmi 1 Tahun & Suku Cadang Tersedia"
+        }
+      }),
+      makeProduct({
+        id: "unit-power-thresher",
+        name: "Mesin Perontok Padi Power Thresher",
+        categoryKey: "unit-komersial",
+        categoryLabel: "UNIT KOMERSIAL",
+        shortSpec: "Kapasitas 800 kg/jam, Penggerak 6.5 HP",
+        price: "Mulai dari Rp 7.800.000",
+        featured: true,
+        imgPrefix: "unit-2",
+        description: "Mempercepat proses panen dengan hasil gabah bersih dan tingkat kehilangan bulir minimal. Dilengkapi roda dorong agar mudah dipindah antar petak sawah.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "UNIT KOMERSIAL",
+          "Kapasitas Kerja": "800 kg/jam, Blower Pembersih Ganda",
+          "Garansi & Layanan": "Garansi Resmi 1 Tahun & Pengecekan Sebelum Kirim"
+        }
+      }),
+      makeProduct({
+        id: "unit-pompa-irigasi",
+        name: "Mesin Pompa Air Irigasi 3 Inch",
+        categoryKey: "unit-komersial",
+        categoryLabel: "UNIT KOMERSIAL",
+        shortSpec: "Debit 60 m³/jam, Hisap 8m, Dorong 28m",
+        price: "Mulai dari Rp 2.650.000",
+        featured: true,
+        imgPrefix: "unit-3",
+        description: "Pompa air untuk pengairan sawah serta pengisian dan pengurasan air tambak. Menggunakan impeller kuat dan tahan terhadap air payau ringan.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "UNIT KOMERSIAL",
+          "Spesifikasi Utama": "Inlet/Outlet 3 Inch, Debit 1.000 L/menit, 6.5 HP",
+          "Garansi & Layanan": "Garansi Mesin 1 Tahun & Pengemasan Aman"
+        }
+      }),
+      makeProduct({
+        id: "unit-chopper-rumput",
+        name: "Mesin Pencacah Rumput Chopper",
+        categoryKey: "unit-komersial",
+        categoryLabel: "UNIT KOMERSIAL",
+        shortSpec: "4 Pisau Baja HSS, Kapasitas 500 kg/jam",
+        price: "Mulai dari Rp 3.950.000",
+        featured: true,
+        imgPrefix: "unit-4",
+        description: "Digunakan untuk peternakan sapi dan kambing. Mencacah rumput gajah, odot, hingga tebon jagung secara merata untuk pakan segar maupun silase.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "UNIT KOMERSIAL",
+          "Spesifikasi Utama": "4 Pisau Baja HSS, Rangka Siku 5mm, Mesin 6.5 HP",
+          "Garansi & Layanan": "Garansi Resmi 1 Tahun & Siap Kirim Kargo"
+        }
+      }),
+      makeProduct({
+        id: "unit-ricemill-sb10d",
+        name: "Mesin Penggiling Padi Rice Mill SB10D",
+        categoryKey: "unit-komersial",
+        categoryLabel: "UNIT KOMERSIAL",
+        shortSpec: "Kapasitas 700–900 kg/jam, Sistem Blower Dedak",
+        imgPrefix: "unit-5",
+        description: "Unit mesin pemoles beras tipe SB10D untuk usaha penggilingan padi skala menengah dan kelompok tani. Kokoh, efisien, dan suku cadang mudah didapat.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "UNIT KOMERSIAL",
+          "Kapasitas Kerja": "700–900 kg/jam, Penggerak Diesel 16–20 HP",
+          "Garansi & Layanan": "Garansi Resmi & Ketersediaan Suku Cadang Penuh"
+        }
+      }),
+      makeProduct({
+        id: "unit-husker-pk-hu",
+        name: "Mesin Pecah Kulit Gabah Husker HU10",
+        categoryKey: "unit-komersial",
+        categoryLabel: "UNIT KOMERSIAL",
+        shortSpec: "Rubber Roll 6 Inch, Efisiensi Kupas Tinggi",
+        imgPrefix: "unit-6",
+        description: "Unit mesin pecah kulit gabah komersial dengan sistem rubber roll presisi untuk menghasilkan beras pecah kulit berkualitas tinggi.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "UNIT KOMERSIAL",
+          "Kapasitas Kerja": "1.000–1.200 kg/jam, Rubber Roll 6 Inch",
+          "Garansi & Layanan": "Garansi Resmi & Dukungan Teknis"
+        }
+      }),
+      makeProduct({
+        id: "unit-diskmill-ffc23",
+        name: "Mesin Penepung Disk Mill FFC 23",
+        categoryKey: "unit-komersial",
+        categoryLabel: "UNIT KOMERSIAL",
+        shortSpec: "Kapasitas 150–200 kg/jam, Cocok untuk Beras, Jagung & Kopi",
+        imgPrefix: "unit-7",
+        description: "Unit mesin penepung serbaguna tipe FFC 23 untuk menggiling hasil panen biji-bijian kering menjadi tepung halus secara merata.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "UNIT KOMERSIAL",
+          "Kapasitas Kerja": "150–200 kg/jam, Saringan Mesh Beragam",
+          "Garansi & Layanan": "Garansi Resmi & Ketersediaan Suku Cadang"
+        }
+      }),
+      makeProduct({
+        id: "unit-corn-sheller",
+        name: "Mesin Pemipil Jagung Corn Sheller",
+        categoryKey: "unit-komersial",
+        categoryLabel: "UNIT KOMERSIAL",
+        shortSpec: "Kapasitas 1.000 kg/jam, Pemisahan Tongkol Bersih",
+        imgPrefix: "unit-8",
+        description: "Unit mesin pemipil jagung komersial dengan rangka kokoh dan hasil pipilan bersih tanpa banyak biji pecah.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "UNIT KOMERSIAL",
+          "Kapasitas Kerja": "1.000 kg/jam, Penggerak 6.5–8 HP",
+          "Garansi & Layanan": "Garansi Resmi & Uji Coba Sebelum Kirim"
+        }
+      }),
+
+      // ==================== 6. SPAREPART HC600 (5 PRODUK) ====================
+      makeProduct({
+        id: "hc600-saringan-poles",
+        name: "Saringan Poles HC600",
+        categoryKey: "sparepart-hc600",
+        categoryLabel: "SPAREPART HC600",
+        shortSpec: "Plat Baja Tahan Aus, Khusus Mesin Tipe HC600",
+        imgPrefix: "hc600-1",
+        description: "Komponen saringan poles original untuk mesin tipe HC600. Dirancang tahan aus untuk pemakaian operasional harian.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART HC600",
+          "Kompatibilitas": "Unit Mesin HC600",
+          "Ketersediaan": "Ready Stock & Pengemasan Aman"
+        }
+      }),
+      makeProduct({
+        id: "hc600-pisau-rotor",
+        name: "Pisau & Rotor Penggiling HC600",
+        categoryKey: "sparepart-hc600",
+        categoryLabel: "SPAREPART HC600",
+        shortSpec: "Baja Karbon Tinggi, Presisi untuk Unit HC600",
+        imgPrefix: "hc600-2",
+        description: "Pisau tahanan dan rotor cadangan original untuk menjaga kestabilan kapasitas kerja mesin HC600.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART HC600",
+          "Kompatibilitas": "Unit Mesin HC600",
+          "Ketersediaan": "Ready Stock Eceran & Grosir"
+        }
+      }),
+      makeProduct({
+        id: "hc600-bearing-poros",
+        name: "Bearing & Dudukan Poros HC600",
+        categoryKey: "sparepart-hc600",
+        categoryLabel: "SPAREPART HC600",
+        shortSpec: "Bearing Heavy Duty, Putaran Halus untuk HC600",
+        imgPrefix: "hc600-3",
+        description: "Paket bearing dan rumah dudukan poros original khusus unit HC600 guna mencegah getaran berlebih saat beroperasi.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART HC600",
+          "Kompatibilitas": "Unit Mesin HC600",
+          "Ketersediaan": "Ready Stock & Siap Kirim"
+        }
+      }),
+      makeProduct({
+        id: "hc600-pulley-belt",
+        name: "Pulley & V-Belt Penggerak HC600",
+        categoryKey: "sparepart-hc600",
+        categoryLabel: "SPAREPART HC600",
+        shortSpec: "Pulley Besi Cor Seimbang & V-Belt Kuat untuk HC600",
+        imgPrefix: "hc600-4",
+        description: "Set pulley penggerak dan V-Belt original untuk menjaga kestabilan transmisi tenaga pada mesin tipe HC600.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART HC600",
+          "Kompatibilitas": "Unit Mesin HC600",
+          "Ketersediaan": "Ready Stock Eceran & Grosir"
+        }
+      }),
+      makeProduct({
+        id: "hc600-hopper-corong",
+        name: "Hopper & Corong Keluaran HC600",
+        categoryKey: "sparepart-hc600",
+        categoryLabel: "SPAREPART HC600",
+        shortSpec: "Plat Besi Tebal, Aliran Bahan Stabil untuk HC600",
+        imgPrefix: "hc600-5",
+        description: "Komponen corong masuk (hopper) dan saluran keluaran cadangan original untuk unit mesin tipe HC600.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART HC600",
+          "Kompatibilitas": "Unit Mesin HC600",
+          "Ketersediaan": "Ready Stock & Pengemasan Aman"
+        }
+      }),
+
+      // ==================== 7. RUBBER ROLL GILING GABAH (4 PRODUK) ====================
+      makeProduct({
+        id: "rubber-roll-6inch",
+        name: "Rubber Roll Giling Gabah 6 Inch",
+        categoryKey: "rubber-roll",
+        categoryLabel: "RUBBER ROLL GILING GABAH",
+        shortSpec: "Ukuran 6 Inch, Karet Elastis Tahan Panas, Minim Beras Patah",
+        featured: true,
+        imgPrefix: "rubber-1",
+        description: "Rubber roll penggiling gabah ukuran 6 inch dengan kompon karet berkualitas tinggi yang tahan panas gesekan dan menghasilkan persentase beras utuh lebih tinggi.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "RUBBER ROLL GILING GABAH",
+          "Ukuran": "6 Inch (Standar Mesin Husker HU10 / HW60)",
+          "Pembelian": "Tersedia Satuan & Dus Grosir"
+        }
+      }),
+      makeProduct({
+        id: "rubber-roll-10inch",
+        name: "Rubber Roll Giling Gabah 10 Inch",
+        categoryKey: "rubber-roll",
+        categoryLabel: "RUBBER ROLL GILING GABAH",
+        shortSpec: "Ukuran 10 Inch, Kapasitas Besar untuk Husker Industri",
+        imgPrefix: "rubber-2",
+        description: "Rubber roll ukuran 10 inch untuk mesin pecah kulit berkapasitas besar. Daya cengkeram optimal dan masa pakai lebih lama.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "RUBBER ROLL GILING GABAH",
+          "Ukuran": "10 Inch (Mesin Husker Skala Besar)",
+          "Pembelian": "Tersedia Satuan & Partai Besar"
+        }
+      }),
+      makeProduct({
+        id: "rubber-roll-4inch",
+        name: "Rubber Roll Giling Gabah 4 Inch",
+        categoryKey: "rubber-roll",
+        categoryLabel: "RUBBER ROLL GILING GABAH",
+        shortSpec: "Ukuran 4 Inch, Cocok untuk Mesin Husker Mini",
+        imgPrefix: "rubber-3",
+        description: "Rubber roll 4 inch presisi untuk unit penggilingan padi skala kecil dan keliling. Kupasan bersih dan tidak mudah retak.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "RUBBER ROLL GILING GABAH",
+          "Ukuran": "4 Inch (Mesin Husker Mini)",
+          "Pembelian": "Ready Stock Eceran & Grosir"
+        }
+      }),
+      makeProduct({
+        id: "rubber-roll-6x875-hd",
+        name: "Rubber Roll Heavy Duty 6 x 8.75 Inch",
+        categoryKey: "rubber-roll",
+        categoryLabel: "RUBBER ROLL GILING GABAH",
+        shortSpec: "Kompon Karet Khusus Anti Panas, Drum Aluminium Tebal",
+        imgPrefix: "rubber-4",
+        description: "Rubber roll heavy duty 6 x 8.75 inch dengan formulasi karet tahan aus tinggi untuk operasional penggilingan gabah sepanjang hari.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "RUBBER ROLL GILING GABAH",
+          "Ukuran": "6 x 8.75 Inch (Heavy Duty)",
+          "Pembelian": "Tersedia Satuan & Harga Grosir"
+        }
+      }),
+
+      // ==================== 8. SPAREPART SB10D (33 PRODUK) ====================
+      makeProduct({
+        id: "sb10d-01-saringan-hexagonal",
+        name: "Saringan Hexagonal (Screen) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Plat Baja Presisi, Saringan Poles Standar SB10D",
+        imgPrefix: "sb10d-1",
+        description: "Saringan hexagonal cadangan untuk mesin penggiling padi tipe SB10D. Pemisahan dedak lebih bersih dengan tingkat patah beras minimal.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-02-ulir-pengumpan",
+        name: "Ulir / Screw Pengumpan SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Baja Cor Tahan Gesekan, Dorongan Beras Stabil SB10D",
+        imgPrefix: "sb10d-2",
+        description: "Komponen ulir pengumpan original untuk mendorong beras masuk ke ruang poles SB10D secara konstan dan merata.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-03-milling-roller",
+        name: "Silinder Poles (Milling Roller) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Baja Cor Keras, Pemolesan Merata untuk SB10D",
+        imgPrefix: "sb10d-3",
+        description: "Silinder poles utama (milling roller) tipe SB10D dengan alur presisi agar hasil beras lebih bersih dan mengkilap.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-04-main-shaft",
+        name: "Poros Utama (Main Shaft) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "As Baja Karbon Lurus Presisi untuk Unit SB10D",
+        imgPrefix: "sb10d-4",
+        description: "Poros utama penggerak milling roller dan ulir pengumpan pada mesin SB10D. Kuat menahan beban torsi tinggi.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-05-pisau-tahanan",
+        name: "Pisau Tahanan (Resistance Blade) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Baja Keras Tahan Aus, Pengatur Tekanan Poles SB10D",
+        imgPrefix: "sb10d-5",
+        description: "Pisau tahanan untuk mengatur tingkat gesekan dan kebersihan hasil poles beras di dalam ruang silinder SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-06-pintu-pemberat",
+        name: "Pintu Keluar Beras & Pemberat SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Set Lidah Pintu & Bandul Pemberat Pengatur Poles SB10D",
+        imgPrefix: "sb10d-6",
+        description: "Unit pintu keluaran beras lengkap dengan bandul pemberat untuk mengatur derajat putih hasil penggilingan SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-07-rumah-saringan",
+        name: "Rumah Saringan (Screen Frame) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Rangka Penjepit Saringan Hexagonal Presisi SB10D",
+        imgPrefix: "sb10d-7",
+        description: "Rangka dudukan dan penjepit saringan hexagonal agar terpasang rapat dan tidak bergeser saat mesin SB10D beroperasi.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-08-kipas-blower",
+        name: "Kipas Blower Dedak (Fan Impeller) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Daun Kipas Baja Seimbang, Daya Hisap Kuat SB10D",
+        imgPrefix: "sb10d-8",
+        description: "Impeller kipas blower penghisap dedak dan menir halus pada unit penggilingan padi SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-09-corong-dedak",
+        name: "Pipa & Corong Dedak SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Plat Besi Tebal, Saluran Pembuangan Dedak SB10D",
+        imgPrefix: "sb10d-9",
+        description: "Saluran dan corong pembuangan dedak resmi untuk unit SB10D agar debu dan dedak terarah rapi ke karung penampung.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-10-pulley-utama",
+        name: "Pulley Utama (Main Pulley) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Besi Cor Jalur V-Belt Presisi untuk Poros Utama SB10D",
+        imgPrefix: "sb10d-10",
+        description: "Pulley penggerak utama mesin SB10D dengan keseimbangan tinggi sehingga putaran mesin stabil dan tidak mudah merusak belt.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-11-pulley-blower",
+        name: "Pulley Blower SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Besi Cor Presisi, Penggerak Kipas Blower SB10D",
+        imgPrefix: "sb10d-11",
+        description: "Pulley pemutar as blower pada unit mesin SB10D yang menjaga kecepatan hisap dedak tetap optimal.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-12-hopper-gabah",
+        name: "Corong Masuk (Hopper) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Plat Besi Tebal Anti Penyok, Kapasitas Standar SB10D",
+        imgPrefix: "sb10d-12",
+        description: "Corong pemasukan beras pecah kulit (hopper) cadangan untuk unit mesin poles SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-13-regulator-aliran",
+        name: "Regulator / Pengatur Aliran SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Plat Geser & Pengunci Debit Masuk Beras SB10D",
+        imgPrefix: "sb10d-13",
+        description: "Komponen pengatur bukaan aliran masuk di bawah hopper untuk menyesuaikan kapasitas kerja mesin SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-14-tutup-atas",
+        name: "Tutup Silinder Atas (Upper Cover) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Besi Cor Tebal, Penutup Ruang Poles Atas SB10D",
+        imgPrefix: "sb10d-14",
+        description: "Penutup silinder bagian atas original untuk melindungi ruang poles dan memudahkan perawatan saringan SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-15-tutup-bawah",
+        name: "Tutup Silinder Bawah (Lower Cover) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Besi Cor Kokoh, Penampung Dedak Bawah SB10D",
+        imgPrefix: "sb10d-15",
+        description: "Penutup ruang poles bagian bawah sekaligus jalur turunnya dedak menuju saluran hisap blower SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-16-bearing-pillow",
+        name: "Bearing & Rumah Bearing (Pillow Block) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Bearing Heavy Duty & Dudukan Cor Presisi SB10D",
+        imgPrefix: "sb10d-16",
+        description: "Set bearing dan rumah bearing (pillow block) original untuk menopang poros utama SB10D agar putaran halus dan awet.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-17-saringan-ayakan",
+        name: "Saringan Ayakan / Chaff Sieve SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Plat Berlubang Presisi, Pemisah Menir & Sekam SB10D",
+        imgPrefix: "sb10d-17",
+        description: "Saringan ayakan keluaran beras untuk memisahkan menir halus dan kotoran ringan pada mesin SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-18-baut-pengunci",
+        name: "Set Baut & Pengunci Rumah Saringan SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Baut Baja Ulir Kuat, Paket Pengunci Cover SB10D",
+        imgPrefix: "sb10d-18",
+        description: "Paket baut, mur, dan pengunci khusus untuk merapatkan tutup silinder serta rumah saringan unit SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-19-karet-packing",
+        name: "Karet Peredam & Packing Cover SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Karet Elastis Tahan Panas, Anti Bocor Debu SB10D",
+        imgPrefix: "sb10d-19",
+        description: "Packing karet penutup sambungan silinder dan saluran blower untuk mencegah kebocoran debu dedak pada mesin SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-20-corong-beras",
+        name: "Corong Keluar Beras (Rice Outlet) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Besi Cor / Plat Tebal, Jalur Keluar Beras SB10D",
+        imgPrefix: "sb10d-20",
+        description: "Komponen corong keluaran beras cadangan untuk mengarahkan hasil beras bersih ke karung atau wadah penampung.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-21-vbelt-set",
+        name: "V-Belt Penggerak & Blower SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Karet Serat Kuat, Anti Selip untuk Unit SB10D",
+        imgPrefix: "sb10d-21",
+        description: "Sabuk V-Belt cadangan untuk transmisi poros utama dan blower pada mesin penggiling padi SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-22-as-blower",
+        name: "As Kipas Blower (Fan Shaft) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Poros Baja Presisi untuk Kipas Penghisap Dedak SB10D",
+        imgPrefix: "sb10d-22",
+        description: "As poros kipas blower original tipe SB10D untuk menjaga keseimbangan putaran impeller penghisap dedak.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-23-rumah-blower",
+        name: "Rumah Blower (Blower Housing) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Casing Besi Tebal, Pelindung Kipas Blower SB10D",
+        imgPrefix: "sb10d-23",
+        description: "Rumah casing pelindung kipas blower original SB10D dengan konstruksi kuat dan tahan getaran.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-24-dudukan-pisau",
+        name: "Dudukan Pisau Tahanan (Blade Holder) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Penjepit Presisi Pisau Tahanan di Ruang Poles SB10D",
+        imgPrefix: "sb10d-24",
+        description: "Komponen dudukan penjepit pisau tahanan agar posisi tekanan poles pada mesin SB10D tetap stabil.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-25-tuas-pemberat",
+        name: "Tuas Pengatur Pemberat (Weight Lever) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Batang Tuas Baja untuk Penyetelan Derajat Poles SB10D",
+        imgPrefix: "sb10d-25",
+        description: "Tuas besi pengatur posisi bandul pemberat pada pintu keluar beras unit SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-26-klem-pintu",
+        name: "Klem Pengunci Cover Silinder (Door Clamp) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Pengunci Cepat Cover Atas-Bawah Ruang Poles SB10D",
+        imgPrefix: "sb10d-26",
+        description: "Klem pengunci tutup silinder ruang poles SB10D untuk mempermudah buka-tutup saat pembersihan saringan.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-27-ring-spacer",
+        name: "Ring & Spacer Poros Utama SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Set Ring Baja Presisi Penjaga Jarak Milling Roller SB10D",
+        imgPrefix: "sb10d-27",
+        description: "Ring dan spacer baja original untuk menjaga jarak presisi antara ulir pengumpan dan silinder poles SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-28-spi-poros",
+        name: "Kunci Pasak / Spi Poros (Shaft Key) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Baja Keras Anti Selip untuk Pulley & Roller SB10D",
+        imgPrefix: "sb10d-28",
+        description: "Pasak pengunci (spi) baja presisi untuk mencegah selip antara poros utama, milling roller, dan pulley SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-29-pegas-pintu",
+        name: "Pegas Pengatur Pintu Beras (Tension Spring) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Per Baja Elastis Kuat untuk Pintu Keluar Beras SB10D",
+        imgPrefix: "sb10d-29",
+        description: "Pegas baja cadangan penyeimbang tekanan bukaan pintu keluar beras pada mesin penggiling padi SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-30-oil-seal",
+        name: "Seal Oli & Debu Poros (Oil Seal) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Karet Seal Tahan Panas, Pelindung Bearing SB10D",
+        imgPrefix: "sb10d-30",
+        description: "Seal karet pelindung bearing dari debu dedak halus agar masa pakai bearing poros SB10D lebih panjang.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-31-dudukan-hopper",
+        name: "Dudukan Hopper (Hopper Support) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Penyangga Plat Besi Tebal untuk Corong Masuk SB10D",
+        imgPrefix: "sb10d-31",
+        description: "Rangka dudukan penopang corong masuk gabah/beras pecah kulit agar terpasang kokoh di atas mesin SB10D.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-32-rangka-dudukan",
+        name: "Rangka Kaki / Dudukan Mesin (Main Frame) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Besi Cor & Siku Tebal, Penopang Stabil Unit SB10D",
+        imgPrefix: "sb10d-32",
+        description: "Rangka kaki dudukan utama mesin penggiling padi SB10D yang kokoh untuk meredam getaran selama operasi.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      }),
+      makeProduct({
+        id: "sb10d-33-pelindung-belt",
+        name: "Pelindung V-Belt (Belt Cover) SB10D",
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        shortSpec: "Plat Besi Pelindung Keselamatan Area Pulley SB10D",
+        imgPrefix: "sb10d-33",
+        description: "Tutup pengaman area pulley dan V-Belt pada unit mesin SB10D demi keamanan operator saat mesin menyala.",
+        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
+      })
+    ];
+
+    /* =====================================================================
+       DATA 12 ULASAN PELANGGAN (DENGAN FOTO PROFIL LOKAL)
+       ===================================================================== */
+    const REVIEWS = [
+      {
+        author: "Bpk. Hendra Wijaya",
+        initials: "HW",
+        avatar: "images/review-1.jpg",
+        role: "Petambak Udang, Sidoarjo",
+        product: "Geomembran HDPE 500 Micron",
+        rating: 5,
+        quote: "Geomembran HDPE 500 micron-nya tebal dan tidak mudah sobek saat dipasang di tambak udang kami. Admin WA membantu hitung kebutuhan luas kolam dengan jelas."
+      },
+      {
+        author: "Bpk. Slamet Riyadi",
+        initials: "SR",
+        avatar: "images/review-2.jpg",
+        role: "Ketua Gapoktan, Malang",
+        product: "Cultivator Mini 7 HP",
+        rating: 5,
+        quote: "Pesan cultivator dan pompa irigasi sekaligus untuk kelompok tani. Unit original bergaransi, surat garansi dan nota CV Narendra Indonesia lengkap, pengiriman tepat waktu."
+      },
+      {
+        author: "Ibu Ratna Sari",
+        initials: "RS",
+        avatar: "images/review-3.jpg",
+        role: "Pembudidaya Lele, Kediri",
+        product: "Terpal Kolam Bulat Bioflok A12",
+        rating: 5,
+        quote: "Terpal kolam bioflok dan paranetnya rapi, sambungan kuat. Mudah karena bisa konsultasi ukuran dulu di WA lalu pesan eceran lewat Shopee."
+      },
+      {
+        author: "Mas Dimas Pratama",
+        initials: "DP",
+        avatar: "images/review-4.jpg",
+        role: "Peternak Sapi, Blitar",
+        product: "Mesin Pencacah Rumput Chopper",
+        rating: 5,
+        quote: "Mesin chopper pencacah rumputnya awet dipakai tiap hari untuk pakan sapi. Respon purna jual CV Narendra Indonesia ramah dan jelas."
+      },
+      {
+        author: "Bpk. Agus Santoso",
+        initials: "AS",
+        avatar: "images/review-5.jpg",
+        role: "Petani Cabai & Melon, Banyuwangi",
+        product: "Plastik Mulsa Hitam Perak 120cm",
+        rating: 5,
+        quote: "Sudah beberapa kali repeat order mulsa. Plastiknya ulet saat ditarik di bedengan dan tidak mudah getas terkena panas matahari."
+      },
+      {
+        author: "Ibu Siti Aminah",
+        initials: "SA",
+        avatar: "images/review-6.jpg",
+        role: "Pengusaha Hidroponik, Batu",
+        product: "Plastik UV Greenhouse 200 Micron",
+        rating: 5,
+        quote: "Plastik UV 200 micron bening dan kuat menahan angin di daerah dataran tinggi. Pengiriman dari Sidoarjo ke Batu aman dan rapi."
+      },
+      {
+        author: "Bpk. Sutrisno",
+        initials: "ST",
+        avatar: "images/review-7.jpg",
+        role: "Pemilik Penggilingan Padi, Ngawi",
+        product: "Rubber Roll Giling Gabah 6 Inch",
+        rating: 5,
+        quote: "Karet rubber roll-nya awet dan tidak cepat panas saat giling gabah seharian. Hasil beras utuh lebih banyak dan minim patah."
+      },
+      {
+        author: "Bpk. Eko Prasetyo",
+        initials: "EP",
+        avatar: "images/review-8.jpg",
+        role: "Pengusaha Rice Mill, Lamongan",
+        product: "Saringan Hexagonal & Ulir SB10D",
+        rating: 5,
+        quote: "Suku cadang SB10D lengkap banget di sini. Kemarin pesan saringan hexagonal, ulir, dan pisau tahanan, semuanya pas dipasang tanpa perlu ubahan."
+      },
+      {
+        author: "Bpk. Mulyono",
+        initials: "ML",
+        avatar: "images/review-9.jpg",
+        role: "Pengelola Selepan Padi, Bojonegoro",
+        product: "Sparepart KB40 Satake AGR",
+        rating: 5,
+        quote: "Susah cari screen poles KB40 yang presisi, untung ketemu CV Narendra Indonesia. Pengiriman cepat dan dikemas rapi pakai peti kayu."
+      },
+      {
+        author: "Bpk. Wahyu Hidayat",
+        initials: "WH",
+        avatar: "images/review-10.jpg",
+        role: "Teknisi Mesin Tani, Jember",
+        product: "As Utama & Gear Set PK HU",
+        rating: 5,
+        quote: "Material baja as dan gear PK HU sangat kokoh. Admin paham spesifikasi teknis, jadi tidak salah kirim tipe suku cadang."
+      },
+      {
+        author: "Bpk. Bambang Supriyadi",
+        initials: "BS",
+        avatar: "images/review-11.jpg",
+        role: "Pengusaha Padi, Madiun",
+        product: "Mesin Perontok Padi Power Thresher",
+        rating: 5,
+        quote: "Sudah dipakai panen dua musim, mesin perontok padinya stabil dan hasil gabah bersih. Nota resmi dan layanan purna jualnya memuaskan."
+      },
+      {
+        author: "Bpk. Rudi Hartono",
+        initials: "RH",
+        avatar: "images/review-12.jpg",
+        role: "Mitra Penggilingan, Mojokerto",
+        product: "Sparepart HC600 & ARM1000",
+        rating: 5,
+        quote: "Pesan borongan sparepart HC600 dan saringan ARM1000 lewat WA dapat harga grosir yang bersahabat. Pengiriman kargo sampai dengan aman."
+      }
+    ];
+
+    /* =====================================================================
+       TEMPLATE PESAN WHATSAPP OTOMATIS
+       ===================================================================== */
+    function buildWaLink(productName = "", categoryLabel = "") {
+      let text = `Halo Admin ${CONFIG.companyName}, saya ingin konsultasi mengenai produk mesin pertanian dan plastik tambak.`;
+      if (productName) {
+        text = `Halo Admin ${CONFIG.companyName}, saya tertarik dan ingin memesan/bertanya mengenai produk:\n- Nama Produk: ${productName}\n- Kategori: ${categoryLabel}\n\nApakah stok tersedia?`;
+      }
+      return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    /* =====================================================================
+       RENDER KARTU PRODUK
+       ===================================================================== */
+    function createProductCardHTML(p) {
+      const waUrl = buildWaLink(p.name, p.categoryLabel);
+      const badgeClass = p.categoryKey === "plastik-pertanian" ? "plastik" : "mesin";
+      return `
+        <article class="product-card">
+          <div class="product-thumb">
+            <span class="badge-cat ${badgeClass}">${p.categoryLabel}</span>
+            <span class="badge-brand ${p.brandType}">${p.brandLabel}</span>
+            <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${p.image}')" />
+          </div>
+          <div class="product-body">
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-spec-short">${p.shortSpec}</p>
+            <div class="product-price">${p.price}</div>
+            <div class="product-actions">
+              <button class="btn btn-outline-teal" onclick="openProductDetail('${p.id}')">Detail</button>
+              <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Pesan
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* =====================================================================
+       CAROUSEL PRODUK UNGGULAN (Auto 3.5s, Pause Hover, Drag/Swipe)
+       ===================================================================== */
+    const carouselState = {
+      index: 0,
+      totalSlides: 0,
+      visibleSlides: 4,
+      timer: null,
+      isDragging: false,
+      startX: 0,
+      currentTranslate: 0,
+      prevTranslate: 0
+    };
+
+    function getVisibleSlidesCount() {
+      const w = window.innerWidth;
+      if (w <= 680) return 1;
+      if (w <= 860) return 2;
+      if (w <= 1100) return 3;
+      return 4;
+    }
+
+    function renderFeaturedCarousel() {
+      const track = document.getElementById("featured-track");
+      if (!track) return;
+      const featured = PRODUCTS.filter(p => p.featured);
+      carouselState.totalSlides = featured.length;
+      track.innerHTML = featured.map(p => `<div class="carousel-slide">${createProductCardHTML(p)}</div>`).join("");
+      updateCarouselLayout();
+      startCarouselAuto();
+    }
+
+    function getMaxIndex() {
+      return Math.max(0, carouselState.totalSlides - carouselState.visibleSlides);
+    }
+
+    function updateCarouselLayout() {
+      carouselState.visibleSlides = getVisibleSlidesCount();
+      const maxIdx = getMaxIndex();
+      if (carouselState.index > maxIdx) carouselState.index = maxIdx;
+      renderCarouselDots();
+      moveCarouselTo(carouselState.index, false);
+    }
+
+    function renderCarouselDots() {
+      const dotsEl = document.getElementById("carousel-dots");
+      if (!dotsEl) return;
+      const count = getMaxIndex() + 1;
+      dotsEl.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("button");
+        dot.className = "carousel-dot" + (i === carouselState.index ? " active" : "");
+        dot.setAttribute("aria-label", `Slide ${i + 1}`);
+        dot.onclick = () => {
+          moveCarouselTo(i);
+          restartCarouselAuto();
+        };
+        dotsEl.appendChild(dot);
+      }
+    }
+
+    function getSlideStepPx() {
+      const track = document.getElementById("featured-track");
+      const firstSlide = track ? track.querySelector(".carousel-slide") : null;
+      if (!firstSlide) return 0;
+      return firstSlide.getBoundingClientRect().width + 18;
+    }
+
+    function moveCarouselTo(idx, animate = true) {
+      const maxIdx = getMaxIndex();
+      if (idx < 0) idx = maxIdx;
+      if (idx > maxIdx) idx = 0;
+      carouselState.index = idx;
+
+      const track = document.getElementById("featured-track");
+      if (!track) return;
+      track.classList.toggle("is-dragging", !animate);
+      const offset = -(idx * getSlideStepPx());
+      carouselState.prevTranslate = offset;
+      carouselState.currentTranslate = offset;
+      track.style.transform = `translateX(${offset}px)`;
+
+      document.querySelectorAll("#carousel-dots .carousel-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === idx);
+      });
+    }
+
+    function startCarouselAuto() {
+      stopCarouselAuto();
+      carouselState.timer = setInterval(() => {
+        moveCarouselTo(carouselState.index + 1);
+      }, 3500);
+    }
+
+    function stopCarouselAuto() {
+      if (carouselState.timer) {
+        clearInterval(carouselState.timer);
+        carouselState.timer = null;
+      }
+    }
+
+    function restartCarouselAuto() {
+      stopCarouselAuto();
+      startCarouselAuto();
+    }
+
+    function initCarouselEvents() {
+      const wrapper = document.getElementById("featured-carousel");
+      const viewport = document.getElementById("carousel-viewport");
+      const track = document.getElementById("featured-track");
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+
+      if (!wrapper || !viewport || !track || !prevBtn || !nextBtn) return;
+
+      prevBtn.addEventListener("click", () => {
+        moveCarouselTo(carouselState.index - 1);
+        restartCarouselAuto();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        moveCarouselTo(carouselState.index + 1);
+        restartCarouselAuto();
+      });
+
+      wrapper.addEventListener("mouseenter", stopCarouselAuto);
+      wrapper.addEventListener("mouseleave", startCarouselAuto);
+
+      const getX = (e) => (e.type.includes("mouse") ? e.pageX : e.touches[0].clientX);
+
+      const dragStart = (e) => {
+        if (e.target.closest("a, button")) return;
+        carouselState.isDragging = true;
+        carouselState.startX = getX(e);
+        stopCarouselAuto();
+        track.classList.add("is-dragging");
+      };
+
+      const dragMove = (e) => {
+        if (!carouselState.isDragging) return;
+        const diff = getX(e) - carouselState.startX;
+        carouselState.currentTranslate = carouselState.prevTranslate + diff;
+        track.style.transform = `translateX(${carouselState.currentTranslate}px)`;
+      };
+
+      const dragEnd = () => {
+        if (!carouselState.isDragging) return;
+        carouselState.isDragging = false;
+        track.classList.remove("is-dragging");
+        const movedBy = carouselState.currentTranslate - carouselState.prevTranslate;
+        if (movedBy < -50) {
+          moveCarouselTo(carouselState.index + 1);
+        } else if (movedBy > 50) {
+          moveCarouselTo(carouselState.index - 1);
+        } else {
+          moveCarouselTo(carouselState.index);
+        }
+        startCarouselAuto();
+      };
+
+      viewport.addEventListener("mousedown", dragStart);
+      window.addEventListener("mousemove", dragMove);
+      window.addEventListener("mouseup", dragEnd);
+
+      viewport.addEventListener("touchstart", dragStart, { passive: true });
+      viewport.addEventListener("touchmove", dragMove, { passive: true });
+      viewport.addEventListener("touchend", dragEnd);
+
+      window.addEventListener("resize", updateCarouselLayout);
+    }
+
+    /* =====================================================================
+       RENDER ULASAN PELANGGAN (Home: Vertical Marquee, About: Horizontal Marquee)
+       ===================================================================== */
+    function renderReviews() {
+      const starStr = (n) => "&#9733;".repeat(n);
+
+      const homeTrack = document.getElementById("home-reviews-track");
+      if (homeTrack) {
+        const homeCardsHTML = REVIEWS.map(r => `
+          <div class="v-review-slide">
+            <article class="review-card">
+              <div class="review-meta">
+                <div class="review-author-wrap">
+                  <div class="review-avatar-box">
+                    <img class="review-avatar" src="${r.avatar}" alt="${r.author}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${r.avatar}', 'avatar', '${r.initials}')" />
+                  </div>
+                  <div>
+                    <div class="review-author">${r.author}</div>
+                    <div class="review-info">${r.role} &bull; ${r.product}</div>
+                  </div>
+                </div>
+                <span class="verified-badge">&#10003; Terverifikasi</span>
+              </div>
+              <div class="review-stars">${starStr(r.rating)}</div>
+              <p class="review-quote">"${r.quote}"</p>
+            </article>
+          </div>
+        `).join("");
+
+        // Duplikasi 1x untuk animasi vertical marquee tanpa putus
+        homeTrack.innerHTML = homeCardsHTML + homeCardsHTML;
+      }
+
+      const aboutGrid = document.getElementById("about-reviews-grid");
+      if (aboutGrid) {
+        const aboutCardsHTML = REVIEWS.map(r => `
+          <div class="h-review-slide">
+            <article class="review-card">
+              <div class="review-meta">
+                <div class="review-author-wrap">
+                  <div class="review-avatar-box">
+                    <img class="review-avatar" src="${r.avatar}" alt="${r.author}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${r.avatar}', 'avatar', '${r.initials}')" />
+                  </div>
+                  <div>
+                    <div class="review-author">${r.author}</div>
+                    <div class="review-info">${r.role} &bull; ${r.product}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="review-stars">${starStr(r.rating)}</div>
+              <p class="review-quote">"${r.quote}"</p>
+            </article>
+          </div>
+        `).join("");
+
+        // Duplikasi 1x untuk animasi horizontal marquee tanpa putus
+        aboutGrid.innerHTML = aboutCardsHTML + aboutCardsHTML;
+      }
+    }
+
+    function goToAboutReviews() {
+      navigateTo("tentang", false);
+      setTimeout(() => {
+        const reviewSec = document.getElementById("about-reviews");
+        if (!reviewSec) return;
+        const y = reviewSec.getBoundingClientRect().top + window.pageYOffset - 102;
+        window.scrollTo({ top: y, behavior: "smooth" });
+        reviewSec.classList.remove("highlight-pulse");
+        void reviewSec.offsetWidth;
+        reviewSec.classList.add("highlight-pulse");
+      }, 60);
+    }
+
+    /* =====================================================================
+       NAVIGASI 4 HALAMAN & STATE FILTER KATALOG
+       ===================================================================== */
+    let currentFilter = "semua";
+
+    function navigateTo(pageKey, scrollToTop = true) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(`page-${pageKey}`);
+      if (target) target.classList.add("active");
+
+      const activeNavKey = pageKey === "detail" ? "katalog" : pageKey;
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.page === activeNavKey);
+      });
+
+      if (pageKey === "beranda") {
+        setTimeout(updateCarouselLayout, 50);
+      }
+
+      if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function toggleMobileMenu(forceState) {
+      const nav = document.getElementById("mobileNav");
+      if (!nav) return;
+      if (typeof forceState === "boolean") {
+        nav.classList.toggle("open", forceState);
+      } else {
+        nav.classList.toggle("open");
+      }
+    }
+
+    function openCatalogWithFilter(categoryKey) {
+      setCategoryFilter(categoryKey);
+      navigateTo("katalog");
+    }
+
+    function setCategoryFilter(categoryKey) {
+      currentFilter = categoryKey;
+      const selectEl = document.getElementById("catalog-category-select");
+      if (selectEl && selectEl.value !== categoryKey) {
+        selectEl.value = categoryKey;
+      }
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = (document.getElementById("catalog-search")?.value || "").toLowerCase().trim();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentFilter === "semua" || p.categoryKey === currentFilter;
+        const matchSearch = !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.categoryLabel.toLowerCase().includes(query) ||
+          p.brandLabel.toLowerCase().includes(query) ||
+          p.shortSpec.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById("catalog-grid");
+      const countEl = document.getElementById("catalog-count");
+      if (!grid || !countEl) return;
+      countEl.textContent = `Menampilkan ${filtered.length} produk`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <strong style="color: var(--teal-deep);">Produk tidak ditemukan.</strong>
+            <p style="margin-top: 6px; font-size: 0.88rem;">Coba kata kunci lain atau pilih kategori "Semua Produk".</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(createProductCardHTML).join("");
+    }
+
+    /* =====================================================================
+       HALAMAN DETAIL PRODUK (PAGE 4)
+       ===================================================================== */
+    function openProductDetail(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+
+      document.getElementById("bc-category").textContent = p.categoryLabel;
+      document.getElementById("bc-name").textContent = p.name;
+
+      const waUrl = buildWaLink(p.name, p.categoryLabel);
+      const specRows = Object.entries(p.specs)
+        .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
+        .join("");
+
+      const galleryFiles = p.gallery || [p.image, p.image, p.image, p.image];
+      const thumbLabels = ["Foto Utama", "Detail Bahan", "Aplikasi Lahan", "Pengiriman"];
+      const thumbsHTML = galleryFiles.map((file, idx) => `
+        <button class="gallery-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchDetailThumb('${p.id}', ${idx}, this)">
+          <div class="gallery-thumb-media">
+            <img src="${file}" alt="${thumbLabels[idx]}" onerror="replaceWithFilePlaceholder(this, '${file}')" />
+          </div>
+          <span class="gallery-thumb-label">${thumbLabels[idx]}</span>
+        </button>
+      `).join("");
+
+      const badgeClass = p.categoryKey === "plastik-pertanian" ? "plastik" : "mesin";
+      const detailHTML = `
+        <div>
+          <div id="detail-main-visual" class="gallery-main">
+            <img src="${galleryFiles[0]}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${galleryFiles[0]}')" />
+          </div>
+          <div class="gallery-thumbs">
+            ${thumbsHTML}
+          </div>
+        </div>
+
+        <div>
+          <div class="detail-badges">
+            <span class="badge-cat ${badgeClass}">${p.categoryLabel}</span>
+            <span class="badge-brand ${p.brandType}">${p.brandLabel}</span>
+          </div>
+          <h1 class="detail-title">${p.name}</h1>
+          <div class="detail-price">${p.price}</div>
+          <p class="detail-price-note">*Untuk pemesanan grosir atau pengiriman gabungan, silakan hubungi admin WhatsApp.</p>
+          <p class="detail-desc">${p.description}</p>
+
+          <table class="spec-table">
+            <tbody>${specRows}</tbody>
+          </table>
+
+          <div class="detail-cta-stack">
+            <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary detail-cta-main">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Pesan / Minta Penawaran via WhatsApp</span>
+            </a>
+            <div class="detail-cta-market">
+              <a href="${CONFIG.shopeeStoreUrl}" target="_blank" rel="noopener" class="btn btn-shopee">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 13.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 7z"/><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"/><path d="M14.2 11.4c-.4-.6-1.2-.9-2.2-.9-1.2 0-2 .6-2 1.5 0 .9.8 1.3 2.1 1.6 1.4.3 2.2.8 2.2 1.8 0 1.1-.9 1.8-2.3 1.8-1.1 0-2-.4-2.5-1.1"/></svg>
+                <span>Beli di Shopee</span>
+              </a>
+              <a href="${CONFIG.tiktokStoreUrl}" target="_blank" rel="noopener" class="btn btn-tiktok">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.046.875.137V9.4a6.33 6.33 0 0 0-.875-.06A6.34 6.34 0 0 0 3.13 15.68a6.34 6.34 0 0 0 10.82 4.48 6.29 6.29 0 0 0 1.87-4.49V8.7a8.16 8.16 0 0 0 4.77 1.52V6.78a4.85 4.85 0 0 1-1-.09z"/></svg>
+                <span>Beli di TikTok Shop</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("detail-content").innerHTML = detailHTML;
+      navigateTo("detail");
+    }
+
+    function switchDetailThumb(productId, variant, btnEl) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      const galleryFiles = p.gallery || [p.image];
+      const selectedFile = galleryFiles[variant] || p.image;
+      const mainEl = document.getElementById("detail-main-visual");
+      if (mainEl) {
+        mainEl.innerHTML = `<img src="${selectedFile}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${selectedFile}')" />`;
+      }
+      document.querySelectorAll(".gallery-thumb-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    /* =====================================================================
+       FORM EMAIL KONTAK & TOAST
+       ===================================================================== */
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3500);
+    }
+
+    function handleEmailForm(e) {
+      e.preventDefault();
+      const nama = document.getElementById("f-nama").value.trim();
+      const kontak = document.getElementById("f-kontak").value.trim();
+      const kategori = document.getElementById("f-kategori").value;
+      const pesan = document.getElementById("f-pesan").value.trim();
+
+      const subject = `[Website CV Narendra Indonesia] ${kategori} - ${nama}`;
+      const body = `Halo Tim ${CONFIG.companyName},\n\nNama: ${nama}\nKontak (Email/WA): ${kontak}\nKategori Kebutuhan: ${kategori}\n\nPesan:\n${pesan}`;
+
+      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast("Pesan siap dikirim! Membuka aplikasi email Anda...");
+      e.target.reset();
+    }
+
+    /* =====================================================================
+       INISIALISASI LINK GLOBAL & RENDER AWAL
+       ===================================================================== */
+    function initLinks() {
+      const generalWa = buildWaLink();
+      const setHref = (id, url) => {
+        const el = document.getElementById(id);
+        if (el) el.href = url;
+      };
+
+      ["hdr-wa", "cta-wa", "cnt-wa", "ftr-wa", "floating-wa"].forEach(id => setHref(id, generalWa));
+      ["hdr-ig", "ig-section-btn", "cnt-ig", "ftr-ig"].forEach(id => setHref(id, CONFIG.instagramUrl));
+      setHref("tiktok-section-btn", CONFIG.tiktokUrl);
+      ["hdr-shopee", "cta-shopee", "cnt-shopee", "ftr-shopee"].forEach(id => setHref(id, CONFIG.shopeeStoreUrl));
+      ["hdr-tiktok", "cta-tiktok", "cnt-tiktok", "ftr-tiktok"].forEach(id => setHref(id, CONFIG.tiktokStoreUrl));
+      document.querySelectorAll(".ig-card:not(.tiktok-card)").forEach(card => card.href = CONFIG.instagramUrl);
+      document.querySelectorAll(".ig-card.tiktok-card").forEach(card => card.href = CONFIG.tiktokUrl);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initLinks();
+      renderFeaturedCarousel();
+      initCarouselEvents();
+      renderReviews();
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>
