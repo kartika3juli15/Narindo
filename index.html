@@ -1655,13 +1655,7 @@
       font-size: 1.35rem;
       font-weight: 800;
       color: var(--green-agri);
-      margin-bottom: 4px;
-    }
-
-    .detail-price-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .detail-desc {
@@ -3571,7 +3565,6 @@
         <article class="product-card">
           <div class="product-thumb">
             <span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span>
-            <span class="badge-brand ${p.brandType}">${p.brandLabel}</span>
             <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${p.image}')" />
           </div>
           <div class="product-body">
@@ -4013,6 +4006,7 @@
 
       const waUrl = buildWaLink(p.name, p.categoryLabel);
       const specRows = Object.entries(p.specs)
+        .filter(([k]) => k !== "Penyedia")
         .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
         .join("");
       const galleryItems = getDetailImages(p.image);
@@ -4039,11 +4033,9 @@
         <div>
           <div class="detail-badges">
             <span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span>
-            <span class="badge-brand ${p.brandType}">${p.brandLabel}</span>
           </div>
           <h1 class="detail-title">${p.name}</h1>
           <div class="detail-price">${p.price}</div>
-          <p class="detail-price-note">*Hubungi admin WhatsApp untuk penawaran harga partai besar dan pengaturan pengiriman.</p>
           <p class="detail-desc">${p.description}</p>
 
           <table class="spec-table">
