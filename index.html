@@ -15,7 +15,6 @@
     window.replaceWithFilePlaceholder = function (imgEl, filePath, mode = 'default', initials = '') {
       try {
         if (!imgEl || !imgEl.parentElement) return;
-        const parent = imgEl.parentElement;
         const box = document.createElement('div');
         box.className = 'file-placeholder';
 
@@ -46,7 +45,8 @@
   <style>
     :root {
       /* Palet Warna Utama */
-      --teal-deep: #1A4B56;                   /* Primary Blue: Footer, H1/H2, outline */
+      --teal-deep: #1A4B56;                   /* Primary Blue: H1/H2, outline */
+      --footer-dark: #12343B;                 /* Warna latar footer gelap */
       --green-agri: #6E9B14;                  /* Primary Green: CTA utama, Pesan WA, tab aktif */
       --green-forest: #243B0B;                /* Dark Contrast: Hover tombol hijau */
       --green-meadow: #688557;                /* Secondary Green: Mesin Pertanian */
@@ -91,7 +91,7 @@
       background-color: var(--bg-mist);
       color: var(--text-main);
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     h1, h2, h3 {
@@ -790,8 +790,18 @@
 
     .product-card:hover {
       transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--aqua-tambak);
+      box-shadow: 0 10px 26px rgba(26, 75, 86, 0.16);
+      border-color: var(--teal-deep);
+      background-color: #DCE8E5;
+    }
+
+    .product-card:hover .product-thumb {
+      background-color: #D2E2DF;
+    }
+
+    .product-card:hover .product-thumb img,
+    .product-card:hover .product-thumb .file-placeholder {
+      filter: brightness(0.92);
     }
 
     .product-thumb {
@@ -1220,30 +1230,196 @@
       text-shadow: 0 1px 8px rgba(15, 36, 42, 0.4);
     }
 
-    /* Bar Pencarian & Dropdown Kategori Katalog (Sudut Melengkung) */
-    .catalog-toolbar {
-      background-color: var(--white);
+    /* Layout 2 Kolom Katalog: Sidebar Kategori Sticky (Kiri) + Topbar & Grid 5 Kolom (Kanan) */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sidebar Kategori di Kiri (Sticky saat Scroll) */
+    .catalog-sidebar {
+      position: sticky;
+      top: 100px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      padding: 4px 6px 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sidebar-cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-cat-btn {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      padding: 8px 8px 8px 18px;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-main);
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .sidebar-cat-btn::before {
+      content: '▸';
+      position: absolute;
+      left: 4px;
+      top: 7px;
+      font-size: 0.88rem;
+      color: var(--green-agri);
+      opacity: 0;
+      transform: translateX(-3px);
+      transition: var(--transition);
+    }
+
+    .sidebar-cat-btn:hover {
+      color: var(--teal-deep);
+      background-color: rgba(26, 75, 86, 0.05);
+    }
+
+    .sidebar-cat-btn.active {
+      color: var(--green-agri);
+      font-weight: 700;
+    }
+
+    .sidebar-cat-btn.active::before {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .catalog-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Area Utama Katalog (Bar Urutkan Static + Search + Grid 5 Kolom) */
+    .catalog-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .catalog-topbar {
+      position: static;
+      background-color: #EDF2EF;
       border: 1px solid var(--border-light);
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 4px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
+    }
+
+    .catalog-sort-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .sort-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .sort-btn:hover {
+      border-color: var(--teal-deep);
+      color: var(--teal-deep);
+    }
+
+    .sort-btn.active {
+      background-color: var(--green-agri);
+      border-color: var(--green-agri);
+      color: var(--white);
+    }
+
+    .sort-select {
+      padding: 8px 32px 8px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      background-color: var(--white);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231A4B56' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      transition: var(--transition);
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--teal-deep);
+    }
+
+    .sort-select.active {
+      border-color: var(--green-agri);
+      color: var(--green-agri);
+    }
+
+    .catalog-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-left: auto;
     }
 
     .search-box {
       position: relative;
-      flex: 1 1 260px;
-      max-width: 380px;
+      width: 230px;
+      max-width: 100%;
     }
 
     .search-box svg {
       position: absolute;
-      left: 16px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
@@ -1252,66 +1428,96 @@
 
     .search-box input {
       width: 100%;
-      padding: 11px 16px 11px 44px;
-      border-radius: 24px;
-      border: 1.5px solid var(--border-light);
+      padding: 8px 14px 8px 36px;
+      border-radius: 20px;
+      border: 1px solid var(--border-light);
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       color: var(--text-main);
-      background-color: var(--bg-mist);
+      background-color: var(--white);
       transition: var(--transition);
     }
 
     .search-box input:focus {
       outline: none;
-      border-color: var(--aqua-tambak);
-      background-color: var(--white);
+      border-color: var(--teal-deep);
     }
 
-    .catalog-filter-wrap {
+    /* Penyesuaian Grid 5 Kolom di Dalam Area Katalog agar Proporsional */
+    .catalog-main .product-grid-5 {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .catalog-main .product-body {
+      padding: 11px;
+    }
+
+    .catalog-main .product-title {
+      font-size: 0.83rem;
+      margin-bottom: 5px;
+    }
+
+    .catalog-main .product-spec-short {
+      font-size: 0.72rem;
+      margin-bottom: 8px;
+    }
+
+    .catalog-main .product-price {
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .catalog-main .product-actions {
+      gap: 6px;
+    }
+
+    .catalog-main .product-actions .btn {
+      padding: 7px 6px;
+      font-size: 0.75rem;
+      gap: 4px;
+    }
+
+    /* Paginasi Bawah Katalog */
+    .catalog-pagination {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex: 0 1 auto;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      flex-wrap: wrap;
     }
 
-    .catalog-filter-label {
-      font-size: 0.84rem;
-      font-weight: 700;
+    .page-num-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      background-color: var(--white);
       color: var(--teal-deep);
-      white-space: nowrap;
-    }
-
-    .catalog-select {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      min-width: 260px;
-      padding: 11px 40px 11px 16px;
-      border-radius: 24px;
-      border: 1.5px solid var(--border-light);
-      font-family: inherit;
       font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--teal-deep);
-      background-color: var(--bg-mist);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231A4B56' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: var(--transition);
     }
 
-    .catalog-select:focus {
-      outline: none;
-      border-color: var(--aqua-tambak);
-      background-color: var(--white);
+    .page-num-btn:hover:not(:disabled) {
+      border-color: var(--teal-deep);
+      background-color: var(--bg-mist);
     }
 
-    .catalog-count {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-muted);
+    .page-num-btn.active {
+      background-color: var(--green-agri);
+      border-color: var(--green-agri);
+      color: var(--white);
+    }
+
+    .page-num-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     .empty-state {
@@ -1712,54 +1918,42 @@
       background-color: var(--white);
     }
 
-    /* ==================== FOOTER GLOBAL (#1A4B56) ==================== */
+    /* ==================== FOOTER GLOBAL 3 KOLOM (#12343B) ==================== */
     .site-footer {
-      background-color: var(--teal-deep);
+      background-color: var(--footer-dark);
       color: #EBF4F5;
-      padding: 56px 0 28px;
+      padding: 52px 0 26px;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr 1.25fr;
-      gap: 28px;
+      grid-template-columns: 1.15fr 0.95fr 1.2fr;
+      gap: 44px;
       margin-bottom: 34px;
+      align-items: start;
     }
 
     .footer-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--white);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .footer-text {
       font-size: 0.86rem;
       color: rgba(235, 244, 245, 0.85);
-      line-height: 1.65;
-    }
-
-    .footer-hours {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.85rem;
-    }
-
-    .footer-hours li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed rgba(74, 184, 198, 0.22);
+      line-height: 1.7;
     }
 
     .footer-links {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      font-size: 0.86rem;
+      gap: 10px;
+      font-size: 0.87rem;
     }
 
     .footer-links a {
@@ -1768,24 +1962,44 @@
     }
 
     .footer-links a:hover {
-      color: var(--aqua-tambak);
-      padding-left: 4px;
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    .footer-hours {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-hours li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(235, 244, 245, 0.92);
+    }
+
+    .footer-hours li:first-child {
+      padding-top: 0;
     }
 
     .footer-map {
       width: 100%;
-      height: 175px;
-      border: 0;
+      height: 155px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: var(--radius);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
     }
 
     .footer-bottom {
-      border-top: 1px solid rgba(74, 184, 198, 0.35);
-      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 20px;
       text-align: center;
       font-size: 0.84rem;
-      color: rgba(235, 244, 245, 0.82);
+      color: rgba(235, 244, 245, 0.76);
     }
 
     /* ==================== FLOATING WA (MELENGKUNG) & TOAST ==================== */
@@ -1836,11 +2050,15 @@
     }
 
     /* ==================== RESPONSIF (TABLET & MOBILE) ==================== */
+    @media (max-width: 1180px) {
+      .catalog-main .product-grid-5 { grid-template-columns: repeat(4, 1fr); }
+    }
+
     @media (max-width: 1100px) {
       .product-grid-5 { grid-template-columns: repeat(3, 1fr); }
+      .catalog-main .product-grid-5 { grid-template-columns: repeat(3, 1fr); }
       .carousel-slide { flex: 0 0 calc((100% - 36px) / 3); }
       .trust-grid { grid-template-columns: repeat(2, 1fr); }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 860px) {
@@ -1850,7 +2068,13 @@
       .category-grid,
       .about-grid,
       .contact-grid,
-      .detail-layout { grid-template-columns: 1fr; }
+      .detail-layout,
+      .catalog-layout,
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-grid { gap: 30px; }
+      .catalog-sidebar { position: static; max-height: none; padding-right: 0; }
+      .catalog-topbar-right { margin-left: 0; width: 100%; justify-content: space-between; }
+      .search-box { flex: 1 1 200px; }
       .ig-grid-3 { grid-template-columns: 1fr; }
       .carousel-slide { flex: 0 0 calc((100% - 18px) / 2); }
       .carousel-arrow-btn.prev { left: 2px; }
@@ -1863,13 +2087,11 @@
       .brand-name { font-size: 0.88rem; }
       .hero-banner { min-height: 500px; padding: 118px 0 64px; }
       .trust-grid { grid-template-columns: 1fr; }
-      .product-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .product-grid-5,
+      .catalog-main .product-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .carousel-slide { flex: 0 0 100%; }
-      .h-review-slide { flex: 0 0 295px; margin-right: 14px; }
-      .footer-grid { grid-template-columns: 1fr; }
+      .h-review-slide { flex: 0 0 300px; }
       .cta-banner { padding: 28px 22px; }
-      .catalog-select { min-width: 100%; }
-      .catalog-filter-wrap { width: 100%; }
       .floating-wa span { display: none; }
       .floating-wa { padding: 14px; }
     }
@@ -1882,14 +2104,10 @@
        ===================================================================== -->
   <header class="site-header">
     <div class="header-inner">
-      <!-- Kiri: Logo CV Narendra Indonesia -->
+      <!-- Kiri: Logo CV (images/logo-cv.png) -->
       <div class="brand-logo" onclick="navigateTo('beranda')">
         <div class="brand-logo-box">
-          <img
-            src="images/logo-cv.png"
-            alt="Logo CV Narendra Indonesia"
-            onerror="replaceWithFilePlaceholder(this, 'images/logo-cv.png', 'logo')"
-          />
+          <img src="images/logo-cv.png" alt="Logo CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv.png', 'logo')" />
         </div>
         <div class="brand-text-wrap">
           <span class="brand-name">CV Narendra Indonesia</span>
@@ -1937,20 +2155,20 @@
          2. PAGE 1 — BERANDA (HOME)
          =================================================================== -->
     <section id="page-beranda" class="page-section active">
-      <!-- Banner Utama -->
+      <!-- Banner Utama (Latar: images/banner-hero.jpg) -->
       <div class="hero-banner">
+        <span class="bg-file-badge">images/banner-hero.jpg</span>
         <div class="container">
           <div class="hero-content-left">
-            <h1 class="hero-title">MESIN PERTANIAN &amp;<br />PLASTIK TAMBAK</h1>
+            <h1 class="hero-title">PENGADAAN MESIN PERTANIAN<br />&amp; PLASTIK TAMBAK</h1>
             <p class="hero-subtitle">
-              Penyedia mesin pertanian, suku cadang penggilingan padi, serta plastik pertanian, peternakan, dan tambak untuk kebutuhan eceran maupun partai besar.
+              CV Narendra Indonesia melayani pengadaan unit mesin pertanian, suku cadang penggilingan padi, serta plastik pertanian, peternakan, dan tambak untuk kebutuhan eceran maupun partai besar.
             </p>
             <div class="hero-actions">
               <button class="btn btn-hero-glass" onclick="navigateTo('katalog')">Lihat Detail Katalog &rarr;</button>
             </div>
           </div>
         </div>
-        <span class="bg-file-badge">images/banner-hero.jpg</span>
       </div>
 
       <!-- Trust Bar -->
@@ -1963,7 +2181,7 @@
               </div>
               <div>
                 <h4>Badan Usaha Resmi</h4>
-                <p>Transaksi dilengkapi nota dan invoice resmi CV Narendra Indonesia.</p>
+                <p>Transaksi &amp; nota resmi CV Narendra Indonesia</p>
               </div>
             </div>
             <div class="trust-item">
@@ -1971,8 +2189,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
               </div>
               <div>
-                <h4>Unit &amp; Suku Cadang Lengkap</h4>
-                <p>Menyediakan unit mesin pertanian, suku cadang, serta plastik tambak.</p>
+                <h4>Suku Cadang Lengkap</h4>
+                <p>Tersedia sparepart SB10D, KB40, PK HU, ARM1000 &amp; HC600</p>
               </div>
             </div>
             <div class="trust-item">
@@ -1980,8 +2198,8 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               </div>
               <div>
-                <h4>Garansi &amp; Pemeriksaan</h4>
-                <p>Produk bergaransi resmi dengan pengecekan sebelum pengiriman.</p>
+                <h4>Original &amp; Bergaransi</h4>
+                <p>Unit asli bergaransi &amp; mutu plastik terjamin</p>
               </div>
             </div>
             <div class="trust-item">
@@ -1990,7 +2208,7 @@
               </div>
               <div>
                 <h4>Eceran &amp; Partai Besar</h4>
-                <p>Melayani transaksi marketplace serta pengiriman kargo grosir.</p>
+                <p>Layanan marketplace &amp; pengiriman ekspedisi</p>
               </div>
             </div>
           </div>
@@ -2002,30 +2220,30 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">KATEGORI PRODUK</span>
-              <h2 class="section-title">Kebutuhan Pertanian &amp; Tambak</h2>
+              <span class="section-eyebrow">Kategori Produk</span>
+              <h2 class="section-title">Lini Produk Utama Kami</h2>
             </div>
           </div>
 
           <div class="category-grid">
             <div class="category-card mesin" onclick="openCatalogWithFilter('unit-komersial')">
-              <div>
-                <span class="category-pill">CV Narendra Indonesia</span>
-                <h3>Mesin Pertanian</h3>
-                <p>Cultivator, mesin perontok padi, pompa irigasi, pencacah rumput, dan unit penggilingan padi.</p>
-              </div>
-              <span class="category-cta">Lihat Mesin Pertanian &rarr;</span>
               <span class="bg-file-badge">images/kategori-mesin.jpg</span>
+              <div>
+                <span class="category-pill">Unit Komersial &amp; Suku Cadang</span>
+                <h3>Mesin Pertanian</h3>
+                <p>Cultivator, perontok padi, pompa irigasi, mesin pecah kulit, rubber roll, serta suku cadang penggilingan padi bergaransi.</p>
+              </div>
+              <span class="category-cta">Lihat Kategori Mesin &rarr;</span>
             </div>
 
             <div class="category-card plastik" onclick="openCatalogWithFilter('plastik-pertanian')">
-              <div>
-                <span class="category-pill">CV Narendra Indonesia</span>
-                <h3>Plastik Pertanian &amp; Tambak</h3>
-                <p>Geomembran HDPE tambak, plastik mulsa hitam perak, plastik UV greenhouse, terpal kolam bioflok, dan paranet.</p>
-              </div>
-              <span class="category-cta">Lihat Produk Plastik &rarr;</span>
               <span class="bg-file-badge">images/kategori-plastik.jpg</span>
+              <div>
+                <span class="category-pill">Produk Internal CV Narendra Indonesia</span>
+                <h3>Plastik Pertanian &amp; Tambak</h3>
+                <p>Geomembran HDPE tambak udang, plastik mulsa hitam perak, dan plastik UV greenhouse dengan standar ketebalan terukur.</p>
+              </div>
+              <span class="category-cta">Lihat Kategori Plastik &rarr;</span>
             </div>
           </div>
         </div>
@@ -2036,11 +2254,11 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">KATALOG PILIHAN</span>
-              <h2 class="section-title">Produk Unggulan</h2>
-              <p class="section-desc">Beberapa produk mesin pertanian dan plastik tambak yang paling sering dipesan pelanggan kami.</p>
+              <span class="section-eyebrow">Katalog Pilihan</span>
+              <h2 class="section-title">Produk Unggulan Kami</h2>
+              <p class="section-desc">Pilihan unit mesin pertanian, suku cadang, dan perlengkapan plastik tambak yang paling sering dipesan oleh pelanggan kami.</p>
             </div>
-            <button class="btn btn-outline-teal" onclick="navigateTo('katalog')">Lihat Semua Produk &rarr;</button>
+            <button class="btn btn-outline-teal" onclick="navigateTo('katalog')">Lihat Seluruh Katalog &rarr;</button>
           </div>
 
           <div class="carousel-wrapper" id="featured-carousel">
@@ -2063,14 +2281,14 @@
         </div>
       </div>
 
-      <!-- Aktivitas Media Sosial -->
+      <!-- Aktivitas Media Sosial (Instagram & TikTok) -->
       <div class="section-pad ig-section">
         <div class="container">
-          <div class="section-header-inline">
+          <div class="section-header">
             <div>
-              <span class="section-eyebrow">DOKUMENTASI LAPANGAN</span>
+              <span class="section-eyebrow">Dokumentasi Lapangan</span>
               <h2 class="section-title">Aktivitas Media Sosial</h2>
-              <p class="section-desc">Dokumentasi pengiriman barang, pemasangan plastik tambak, dan uji coba alat di lokasi.</p>
+              <p class="section-desc">Dokumentasi pengiriman barang, pemasangan plastik tambak, dan uji coba alat di lokasi melalui Instagram dan TikTok resmi kami.</p>
             </div>
             <div class="social-header-btns">
               <a id="ig-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">
@@ -2085,13 +2303,13 @@
           </div>
 
           <div class="ig-grid-3">
-            <a class="ig-card" href="#" target="_blank" rel="noopener">
+            <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
               <div class="ig-card-media">
                 <img src="images/ig-1.jpg" alt="Pengiriman Mesin Pertanian" onerror="replaceWithFilePlaceholder(this, 'images/ig-1.jpg')" />
                 <span class="ig-card-tag">Pengiriman</span>
               </div>
               <div class="ig-card-body">
-                <p class="ig-card-caption">Pengiriman Unit Mesin Pertanian CV Narendra Indonesia ke Kelompok Tani Jawa Timur</p>
+                <p class="ig-card-caption">Pengiriman Unit Mesin Pertanian ke Kelompok Tani Jawa Timur</p>
                 <div class="ig-card-meta">
                   <span>18 Des 2026</span>
                   <span class="ig-card-link">Lihat di Instagram &rarr;</span>
@@ -2099,7 +2317,7 @@
               </div>
             </a>
 
-            <a class="ig-card" href="#" target="_blank" rel="noopener">
+            <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
               <div class="ig-card-media">
                 <img src="images/ig-2.jpg" alt="Pemasangan Geomembran Tambak" onerror="replaceWithFilePlaceholder(this, 'images/ig-2.jpg')" />
                 <span class="ig-card-tag">Pemasangan</span>
@@ -2113,13 +2331,13 @@
               </div>
             </a>
 
-            <a class="ig-card tiktok-card" href="#" target="_blank" rel="noopener">
+            <a class="ig-card" data-social="tiktok" href="#" target="_blank" rel="noopener">
               <div class="ig-card-media">
                 <img src="images/ig-3.jpg" alt="Uji Coba Mesin di Lahan" onerror="replaceWithFilePlaceholder(this, 'images/ig-3.jpg')" />
                 <span class="ig-card-tag">Uji Coba</span>
               </div>
               <div class="ig-card-body">
-                <p class="ig-card-caption">Uji Coba Cultivator Mini &amp; Mesin Perontok Padi di Lahan Mitra</p>
+                <p class="ig-card-caption">Uji Coba Cultivator Mini &amp; Mesin Perontok Padi di Lokasi</p>
                 <div class="ig-card-meta">
                   <span>10 Des 2026</span>
                   <span class="ig-card-link">Lihat di TikTok &rarr;</span>
@@ -2135,7 +2353,7 @@
         <div class="container">
           <div class="section-header-inline">
             <div>
-              <span class="section-eyebrow">TESTIMONI</span>
+              <span class="section-eyebrow">Testimoni</span>
               <h2 class="section-title">Ulasan Pelanggan</h2>
             </div>
             <button class="btn btn-outline-teal" onclick="goToAboutReviews()">Detail &rarr;</button>
@@ -2175,44 +2393,76 @@
     </section>
 
     <!-- ===================================================================
-         3. PAGE 2 — KATALOG PRODUK (5 KOLOM + DROPDOWN KATEGORI + SEARCH)
+         3. PAGE 2 — KATALOG PRODUK (SIDEBAR STICKY + TOPBAR STATIC + GRID 5 KOLOM)
          =================================================================== -->
     <section id="page-katalog" class="page-section">
       <div class="page-header-strip header-katalog">
+        <span class="bg-file-badge">images/banner-katalog.jpg</span>
         <div class="container">
           <h1>Katalog Produk</h1>
-          <p>Daftar lengkap mesin pertanian, suku cadang, serta plastik pertanian, peternakan, dan tambak CV Narendra Indonesia.</p>
+          <p>Daftar lengkap unit mesin pertanian, suku cadang penggilingan padi, rubber roll, serta plastik pertanian dan tambak dari CV Narendra Indonesia.</p>
         </div>
-        <span class="bg-file-badge">images/banner-katalog.jpg</span>
       </div>
 
       <div class="section-pad">
         <div class="container">
-          <div class="catalog-toolbar">
-            <div class="search-box">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="catalog-search" placeholder="Cari produk, sparepart, rubber roll, plastik..." oninput="renderCatalog()" />
-            </div>
+          <div class="catalog-layout">
+            <!-- Samping Kiri: Daftar Kategori Sticky saat Scroll -->
+            <aside class="catalog-sidebar" aria-label="Kategori Produk">
+              <div class="sidebar-cat-header">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Kategori</span>
+              </div>
 
-            <div class="catalog-filter-wrap">
-              <label for="catalog-category-select" class="catalog-filter-label">Kategori:</label>
-              <select id="catalog-category-select" class="catalog-select" onchange="setCategoryFilter(this.value)">
-                <option value="semua">Semua Produk</option>
-                <option value="plastik-pertanian">PLASTIK PERTANIAN</option>
-                <option value="sparepart-kb40">SPAREPART KB40 SATAKE AGR</option>
-                <option value="sparepart-pk-hu">SPAREPART PK HU</option>
-                <option value="sparepart-arm1000">SPAREPART ARM1000</option>
-                <option value="unit-komersial">UNIT KOMERSIAL</option>
-                <option value="sparepart-hc600">SPAREPART HC600</option>
-                <option value="rubber-roll">RUBBER ROLL GILING GABAH</option>
-                <option value="sparepart-sb10d">SPAREPART SB10D</option>
-              </select>
-            </div>
+              <div class="sidebar-cat-list" id="sidebar-cat-list">
+                <button type="button" class="sidebar-cat-btn active" data-cat="semua" onclick="setCategoryFilter('semua')">Semua Produk</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="plastik-pertanian" onclick="setCategoryFilter('plastik-pertanian')">PLASTIK PERTANIAN</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-kb40" onclick="setCategoryFilter('sparepart-kb40')">SPAREPART KB40 SATAKE AGR</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-pk-hu" onclick="setCategoryFilter('sparepart-pk-hu')">SPAREPART PK HU</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-arm1000" onclick="setCategoryFilter('sparepart-arm1000')">SPAREPART ARM1000</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="unit-komersial" onclick="setCategoryFilter('unit-komersial')">UNIT KOMERSIAL</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-hc600" onclick="setCategoryFilter('sparepart-hc600')">SPAREPART HC600</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="rubber-roll" onclick="setCategoryFilter('rubber-roll')">RUBBER ROLL GILING GABAH</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-sb10d" onclick="setCategoryFilter('sparepart-sb10d')">SPAREPART SB10D</button>
+              </div>
 
-            <span id="catalog-count" class="catalog-count">Menampilkan 61 produk</span>
+              <span id="catalog-count" class="catalog-count">Menampilkan 61 produk</span>
+            </aside>
+
+            <!-- Samping Kanan: Bar Urutkan Static + Search & Grid 5 Kolom -->
+            <div class="catalog-main">
+              <div class="catalog-topbar">
+                <div class="catalog-sort-group">
+                  <span class="sort-label">Urutkan</span>
+                  <button type="button" class="sort-btn active" data-sort="populer" onclick="setSortMode('populer')">Populer</button>
+                  <button type="button" class="sort-btn" data-sort="terbaru" onclick="setSortMode('terbaru')">Terbaru</button>
+                  <button type="button" class="sort-btn" data-sort="terlaris" onclick="setSortMode('terlaris')">Terlaris</button>
+                  <select id="catalog-price-sort" class="sort-select" onchange="setPriceSort(this.value)" aria-label="Urutkan Harga">
+                    <option value="">Harga</option>
+                    <option value="harga-asc">Harga: Rendah ke Tinggi</option>
+                    <option value="harga-desc">Harga: Tinggi ke Rendah</option>
+                  </select>
+                </div>
+
+                <div class="catalog-topbar-right">
+                  <div class="search-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="catalog-search" placeholder="Cari produk, sparepart..." oninput="handleCatalogSearch()" />
+                  </div>
+                </div>
+              </div>
+
+              <div id="catalog-grid" class="product-grid-5"></div>
+              <div id="catalog-pagination" class="catalog-pagination"></div>
+            </div>
           </div>
-
-          <div id="catalog-grid" class="product-grid-5"></div>
         </div>
       </div>
     </section>
@@ -2246,11 +2496,11 @@
          =================================================================== -->
     <section id="page-tentang" class="page-section">
       <div class="page-header-strip header-tentang">
-        <div class="container">
-          <h1>Tentang Kami &amp; Kontak Resmi</h1>
-          <p>Profil badan usaha CV Narendra Indonesia, dokumentasi operasional, ulasan pelanggan, dan kanal komunikasi resmi.</p>
-        </div>
         <span class="bg-file-badge">images/banner-tentang.jpg</span>
+        <div class="container">
+          <h1>Tentang Kami &amp; Kontak</h1>
+          <p>Profil CV Narendra Indonesia, dokumentasi pengiriman, ulasan pembeli, serta kanal kontak resmi kami.</p>
+        </div>
       </div>
 
       <!-- Profil Singkat & Dokumentasi -->
@@ -2258,29 +2508,29 @@
         <div class="container">
           <div class="about-grid">
             <div class="about-card">
-              <span class="section-eyebrow">PROFIL PERUSAHAAN</span>
-              <h2 class="section-title" style="font-size: 1.6rem; margin-bottom: 14px;">CV Narendra Indonesia</h2>
+              <span class="section-eyebrow">Profil Perusahaan</span>
+              <h2 class="section-title" style="font-size: 1.65rem; margin-bottom: 14px;">Tentang CV Narendra Indonesia</h2>
               <p>
-                <strong>CV Narendra Indonesia</strong> adalah badan usaha resmi yang bergerak dalam penyaluran mesin pertanian serta penyediaan material plastik untuk kebutuhan pertanian, peternakan, dan tambak.
+                <strong>CV Narendra Indonesia</strong> adalah perusahaan penyalur alat mesin pertanian, suku cadang penggilingan padi, serta perlengkapan plastik untuk sektor pertanian, peternakan, dan tambak.
               </p>
               <p>
-                Kami menyediakan berbagai unit mesin pertanian bergaransi beserta ketersediaan suku cadang penggilingan padi. Di samping itu, kami mengelola lini plastik pertanian dan tambak meliputi geomembran HDPE, plastik mulsa hitam perak, plastik UV greenhouse, terpal kolam bioflok, dan paranet.
+                Kami menyediakan unit komersial mesin pertanian, rubber roll giling gabah, hingga sparepart lengkap (KB40, PK HU, ARM1000, HC600, dan SB10D). Di samping itu, kami memproduksi dan menyalurkan lini plastik pertanian seperti geomembran HDPE, plastik mulsa, serta plastik UV greenhouse dengan kontrol mutu terukur.
               </p>
               <p style="margin-bottom: 0;">
-                Seluruh transaksi, penerbitan nota resmi, pengecekan barang, hingga pengiriman—baik eceran lewat Marketplace maupun partai besar via WhatsApp—ditangani langsung oleh tim operasional kami.
+                Pembelian satuan maupun pengadaan partai besar ditangani langsung oleh tim kami dengan nota resmi perusahaan, dukungan teknis, serta pengiriman ke berbagai daerah.
               </p>
             </div>
 
             <div class="doc-grid">
               <div class="doc-card">
                 <div class="doc-media">
-                  <img src="images/dok-1.jpg" alt="Gudang Penyimpanan Stok" onerror="replaceWithFilePlaceholder(this, 'images/dok-1.jpg')" />
+                  <img src="images/dok-1.jpg" alt="Gudang Stok Ready" onerror="replaceWithFilePlaceholder(this, 'images/dok-1.jpg')" />
                 </div>
                 <div class="doc-caption">Gudang Penyimpanan Stok</div>
               </div>
               <div class="doc-card">
                 <div class="doc-media">
-                  <img src="images/dok-2.jpg" alt="Pengecekan dan Pengemasan" onerror="replaceWithFilePlaceholder(this, 'images/dok-2.jpg')" />
+                  <img src="images/dok-2.jpg" alt="Pengecekan & Pengemasan" onerror="replaceWithFilePlaceholder(this, 'images/dok-2.jpg')" />
                 </div>
                 <div class="doc-caption">Pengecekan &amp; Pengemasan</div>
               </div>
@@ -2292,9 +2542,9 @@
               </div>
               <div class="doc-card">
                 <div class="doc-media">
-                  <img src="images/dok-4.jpg" alt="Pengiriman ke Lahan dan Tambak" onerror="replaceWithFilePlaceholder(this, 'images/dok-4.jpg')" />
+                  <img src="images/dok-4.jpg" alt="Pengiriman ke Lokasi Pembeli" onerror="replaceWithFilePlaceholder(this, 'images/dok-4.jpg')" />
                 </div>
-                <div class="doc-caption">Pengiriman ke Lahan &amp; Tambak</div>
+                <div class="doc-caption">Pengiriman ke Lokasi Pembeli</div>
               </div>
             </div>
           </div>
@@ -2306,14 +2556,14 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">TESTIMONI PELANGGAN</span>
+              <span class="section-eyebrow">Testimoni</span>
               <h2 class="section-title">Ulasan Pelanggan Kami</h2>
-              <p class="section-desc">Pengalaman petani, peternak, dan pengelola tambak yang bertransaksi melalui WhatsApp serta toko resmi kami.</p>
+              <p class="section-desc">Pengalaman petani, peternak, pengelola penggilingan padi, dan petambak yang bertransaksi melalui WhatsApp serta toko resmi CV Narendra Indonesia.</p>
             </div>
           </div>
 
-          <div class="h-review-viewport" id="about-reviews-viewport">
-            <div id="about-reviews-grid" class="h-review-track"></div>
+          <div class="h-review-viewport">
+            <div id="about-reviews-track" class="h-review-track"></div>
           </div>
         </div>
       </div>
@@ -2323,10 +2573,10 @@
         <div class="container">
           <div class="contact-grid">
             <div class="about-card">
-              <span class="section-eyebrow">KANAL RESMI</span>
-              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 10px;">Hubungi &amp; Belanja di Toko Resmi</h2>
+              <span class="section-eyebrow">Kanal Resmi</span>
+              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 10px;">Kontak &amp; Toko Resmi</h2>
               <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
-                Pastikan seluruh komunikasi dan pemesanan dilakukan melalui akun resmi CV Narendra Indonesia di bawah ini.
+                Transaksi resmi CV Narendra Indonesia hanya dilakukan melalui daftar kanal di bawah ini.
               </p>
 
               <div class="channel-list">
@@ -2363,7 +2613,7 @@
                     </div>
                     <div>
                       <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">Shopee Official Store</strong>
-                      <span style="font-size: 0.8rem; color: var(--text-muted);">Narendra Indonesia Official (Eceran &amp; COD)</span>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">CV Narendra Indonesia Official (Eceran &amp; COD)</span>
                     </div>
                   </div>
                   <span style="font-weight: 700; color: var(--shopee-color); font-size: 0.84rem;">Buka Toko &rarr;</span>
@@ -2372,11 +2622,11 @@
                 <a id="cnt-tiktok" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-badge">
-                      <img src="images/logo-tiktok.png" alt="Logo TikTok Shop" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" />
+                      <img src="images/logo-tiktok.png" alt="Logo TikTok" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" />
                     </div>
                     <div>
                       <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">TikTok Shop Resmi</strong>
-                      <span style="font-size: 0.8rem; color: var(--text-muted);">@cvnarendraindonesia (Etalase &amp; Video Produk)</span>
+                      <span style="font-size: 0.8rem; color: var(--text-muted);">@cvnarendraindonesia (Promo &amp; Video Produk)</span>
                     </div>
                   </div>
                   <span style="font-weight: 700; color: var(--tiktok-color); font-size: 0.84rem;">Buka Toko &rarr;</span>
@@ -2385,12 +2635,12 @@
             </div>
 
             <div class="about-card">
-              <span class="section-eyebrow">KIRIM PESAN</span>
-              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 16px;">Formulir Permintaan &amp; Email</h2>
+              <span class="section-eyebrow">Surat Elektronik</span>
+              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 16px;">Formulir Permintaan &amp; Penawaran</h2>
 
               <form id="contact-email-form" onsubmit="handleEmailForm(event)">
                 <div class="form-group">
-                  <label for="f-nama">Nama Lengkap / Instansi</label>
+                  <label for="f-nama">Nama Lengkap</label>
                   <input type="text" id="f-nama" class="form-control" placeholder="Contoh: Budi Santoso" required />
                 </div>
                 <div class="form-group">
@@ -2401,14 +2651,15 @@
                   <label for="f-kategori">Kategori Kebutuhan</label>
                   <select id="f-kategori" class="form-control" required>
                     <option value="Plastik Pertanian & Tambak">Plastik Pertanian &amp; Tambak</option>
-                    <option value="Mesin Pertanian & Sparepart">Mesin Pertanian &amp; Sparepart</option>
-                    <option value="Pembelian Grosir / Penawaran Harga">Pembelian Grosir / Minta Penawaran</option>
+                    <option value="Unit Komersial & Mesin Pertanian">Unit Komersial &amp; Mesin Pertanian</option>
+                    <option value="Sparepart & Rubber Roll Penggilingan Padi">Sparepart &amp; Rubber Roll Penggilingan Padi</option>
+                    <option value="Pembelian Grosir / Penawaran Harga">Pembelian Grosir / Penawaran Harga</option>
                     <option value="Lainnya">Lainnya</option>
                   </select>
                 </div>
                 <div class="form-group">
                   <label for="f-pesan">Pesan</label>
-                  <textarea id="f-pesan" rows="4" class="form-control" placeholder="Tuliskan nama produk, jumlah kebutuhan, atau lokasi pengiriman..." required></textarea>
+                  <textarea id="f-pesan" rows="4" class="form-control" placeholder="Tuliskan nama produk, jumlah kebutuhan, atau alamat pengiriman..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
                   Kirim Pesan ke Email &rarr;
@@ -2422,68 +2673,57 @@
   </main>
 
   <!-- =====================================================================
-       6. FOOTER GLOBAL (#1A4B56)
+       6. FOOTER GLOBAL 3 KOLOM (#12343B)
        ===================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
+        <!-- Kolom 1: Logo & Alamat Kantor -->
         <div>
-          <div class="brand-logo" style="margin-bottom: 14px;" onclick="navigateTo('beranda')">
+          <div class="brand-logo" style="margin-bottom: 18px;" onclick="navigateTo('beranda')">
             <div class="brand-logo-box">
-              <img
-                src="images/logo-cv-putih.png"
-                alt="Logo CV Narendra Indonesia Putih"
-                onerror="replaceWithFilePlaceholder(this, 'images/logo-cv-putih.png', 'logo-dark')"
-              />
+              <img src="images/logo-cv-putih.png" alt="Logo Putih CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv-putih.png', 'logo-dark')" />
             </div>
             <div class="brand-text-wrap">
-              <span class="brand-name" style="color: #FFFFFF;">CV Narendra Indonesia</span>
-              <span class="brand-sub" style="color: #4AB8C6;">Mesin Tani &amp; Plastik Tambak</span>
+              <span class="brand-name" style="color: #FFFFFF; font-size: 1.05rem;">CV Narendra Indonesia</span>
+              <span class="brand-sub" style="color: #B4C9CE;">MESIN PERTANIAN &amp; PLASTIK TAMBAK</span>
             </div>
           </div>
           <p class="footer-text">
-            <strong>Kantor &amp; Gudang Utama:</strong><br />
+            <strong style="color: #FFFFFF;">Kantor &amp; Gudang Utama:</strong><br />
             Jl. Raya Industri Pertanian No. 88, Kec. Waru, Kab. Sidoarjo, Jawa Timur 61256<br />
             Email: halo@narendraindonesia.co.id
           </p>
         </div>
 
+        <!-- Kolom 2: Navigasi & Kanal Resmi -->
         <div>
-          <h4 class="footer-title">Jam Kerja</h4>
-          <ul class="footer-hours">
-            <li><span>Senin – Jumat</span><strong>08.00 – 17.00 WIB</strong></li>
-            <li><span>Sabtu</span><strong>08.00 – 14.00 WIB</strong></li>
-            <li><span>Minggu / Hari Libur</span><strong style="color: #E0B87E;">Tutup</strong></li>
-          </ul>
-          <p class="footer-text" style="margin-top: 10px; font-size: 0.78rem;">
-            *Pesan WhatsApp di luar jam kerja akan kami balas pada hari kerja berikutnya.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-title">Medsos &amp; Marketplace</h4>
+          <h4 class="footer-title">NAVIGASI &amp; KANAL RESMI</h4>
           <ul class="footer-links">
-            <li><a id="ftr-wa" href="#" target="_blank" rel="noopener">&rarr; WhatsApp Resmi</a></li>
-            <li><a id="ftr-ig" href="#" target="_blank" rel="noopener">&rarr; Instagram (@cvnarendraindonesia)</a></li>
-            <li><a id="ftr-shopee" href="#" target="_blank" rel="noopener">&rarr; Shopee Official Store</a></li>
-            <li><a id="ftr-tiktok" href="#" target="_blank" rel="noopener">&rarr; TikTok Shop Resmi</a></li>
-            <li style="margin-top: 6px; padding-top: 8px; border-top: 1px dashed rgba(74, 184, 198, 0.28);">
-              <a href="#katalog" onclick="navigateTo('katalog'); return false;">Katalog Produk</a>
-            </li>
-            <li>
-              <a href="#tentang" onclick="navigateTo('tentang'); return false;">Tentang Kami &amp; Kontak</a>
-            </li>
+            <li><a href="#beranda" onclick="navigateTo('beranda'); return false;">Beranda</a></li>
+            <li><a href="#katalog" onclick="navigateTo('katalog'); return false;">Katalog Produk</a></li>
+            <li><a href="#tentang" onclick="navigateTo('tentang'); return false;">Tentang Kami &amp; Kontak</a></li>
+            <li><a id="ftr-wa" href="#" target="_blank" rel="noopener">WhatsApp Resmi</a></li>
+            <li><a id="ftr-ig" href="#" target="_blank" rel="noopener">Instagram (@cvnarendraindonesia)</a></li>
+            <li><a id="ftr-shopee" href="#" target="_blank" rel="noopener">Shopee Official Store</a></li>
+            <li><a id="ftr-tiktok" href="#" target="_blank" rel="noopener">TikTok Shop Resmi</a></li>
           </ul>
         </div>
 
+        <!-- Kolom 3: Jam Operasional & Lokasi -->
         <div>
-          <h4 class="footer-title">Peta Alamat</h4>
+          <h4 class="footer-title">JAM OPERASIONAL &amp; LOKASI</h4>
+          <ul class="footer-hours">
+            <li><span>Senin – Jumat</span><span>08.00 – 17.00 WIB</span></li>
+            <li><span>Sabtu</span><span>08.00 – 14.00 WIB</span></li>
+            <li><span>Minggu / Hari Libur</span><span>Tutup</span></li>
+          </ul>
           <iframe
             class="footer-map"
             title="Lokasi Kantor CV Narendra Indonesia"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Sidoarjo,Jawa+Timur&output=embed">
+            src="https://www.google.com/maps?q=Waru,Sidoarjo,Jawa+Timur&output=embed">
           </iframe>
         </div>
       </div>
@@ -2505,860 +2745,676 @@
   <div id="toast" class="toast-notif">Pesan siap dikirim!</div>
 
   <!-- =====================================================================
-       JAVASCRIPT (CONFIG, 61 PRODUK, 6 ULASAN, CAROUSEL & NAVIGASI)
+       JAVASCRIPT (CONFIG, 61 PRODUK, 12 REVIEW, CAROUSEL, KATALOG & NAVIGASI)
        ===================================================================== -->
   <script>
     /* =====================================================================
-       KONFIGURASI PERUSAHAAN — Ubah data di bawah sesuai akun asli CV Anda
+       KONFIGURASI PERUSAHAAN — Ubah data sesuai akun resmi CV Anda
        ===================================================================== */
     const CONFIG = {
       companyName: "CV Narendra Indonesia",
       whatsappNumber: "6281234567890", // Format internasional tanpa '+' atau '0' di depan
       email: "halo@narendraindonesia.co.id",
       instagramUrl: "https://instagram.com/cvnarendraindonesia",
-      tiktokUrl: "https://tiktok.com/@cvnarendraindonesia",
+      tiktokUrl: "https://www.tiktok.com/@cvnarendraindonesia",
       shopeeStoreUrl: "https://shopee.co.id/",
       tiktokStoreUrl: "https://shop.tiktok.com/"
     };
 
     /* =====================================================================
-       HELPER PEMBUAT ITEM PRODUK (4 FOTO GALERI OTOMATIS PER PRODUK)
-       ===================================================================== */
-    function makeProduct({
-      id,
-      name,
-      categoryKey,
-      categoryLabel,
-      brandType = "cva",
-      brandLabel = "CV Narendra Indonesia",
-      shortSpec,
-      price = "Hubungi Admin / Cek Marketplace",
-      featured = false,
-      imgPrefix,
-      description,
-      specs
-    }) {
-      return {
-        id,
-        name,
-        categoryKey,
-        categoryLabel,
-        brandType,
-        brandLabel,
-        shortSpec,
-        price,
-        featured,
-        image: `images/${imgPrefix}.jpg`,
-        gallery: [
-          `images/${imgPrefix}.jpg`,
-          `images/${imgPrefix}-detail.jpg`,
-          `images/${imgPrefix}-lahan.jpg`,
-          `images/${imgPrefix}-kirim.jpg`
-        ],
-        description,
-        specs
-      };
-    }
-
-    /* =====================================================================
-       DATA 61 PRODUK (Sesuai Jumlah Masing-Masing Kategori Dropdown Katalog)
-       1. PLASTIK PERTANIAN          = 3 produk  (images/plastik-1..3.jpg)
-       2. SPAREPART KB40 SATAKE AGR  = 2 produk  (images/kb40-1..2.jpg)
-       3. SPAREPART PK HU            = 3 produk  (images/pkhu-1..3.jpg)
-       4. SPAREPART ARM1000          = 3 produk  (images/arm1000-1..3.jpg)
-       5. UNIT KOMERSIAL             = 8 produk  (images/unit-1..8.jpg)
-       6. SPAREPART HC600            = 5 produk  (images/hc600-1..5.jpg)
-       7. RUBBER ROLL GILING GABAH   = 4 produk  (images/rubber-1..4.jpg)
-       8. SPAREPART SB10D            = 33 produk (images/sb10d-1..33.jpg)
+       DATA 61 PRODUK (Sesuai 8 Kategori Sidebar Katalog)
+       1. PLASTIK PERTANIAN          = 3 produk  (images/plastik-1.jpg - plastik-3.jpg)
+       2. SPAREPART KB40 SATAKE AGR  = 2 produk  (images/kb40-1.jpg - kb40-2.jpg)
+       3. SPAREPART PK HU            = 3 produk  (images/pkhu-1.jpg - pkhu-3.jpg)
+       4. SPAREPART ARM1000          = 3 produk  (images/arm1000-1.jpg - arm1000-3.jpg)
+       5. UNIT KOMERSIAL             = 8 produk  (images/unit-1.jpg - unit-8.jpg)
+       6. SPAREPART HC600            = 5 produk  (images/hc600-1.jpg - hc600-5.jpg)
+       7. RUBBER ROLL GILING GABAH   = 4 produk  (images/rubber-1.jpg - rubber-4.jpg)
+       8. SPAREPART SB10D            = 33 produk (images/sb10d-1.jpg - sb10d-33.jpg)
        ===================================================================== */
     const PRODUCTS = [
-      // ==================== 1. PLASTIK PERTANIAN (3 PRODUK) ====================
-      makeProduct({
-        id: "plastik-geomembran-500",
+      // --- 1. PLASTIK PERTANIAN (3 Produk) ---
+      {
+        id: "plastik-1",
         name: "Geomembran HDPE 500 Micron Tambak",
         categoryKey: "plastik-pertanian",
         categoryLabel: "PLASTIK PERTANIAN",
+        badgeClass: "plastik",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
         shortSpec: "Tebal 0.5mm (500 Mic), Anti UV & Tahan Bocor",
         price: "Mulai dari Rp 24.500 / m²",
         featured: true,
-        imgPrefix: "plastik-1",
-        description: "Plastik pelapis dasar dan dinding tambak udang vaname serta kolam ikan air tawar menggunakan biji plastik HDPE murni dengan perlindungan anti-UV.",
+        image: "images/plastik-1.jpg",
+        description: "Plastik pelapis dasar dan dinding tambak udang vaname serta ikan air tawar. Menggunakan biji plastik HDPE murni dengan perlindungan anti-UV tinggi.",
         specs: {
-          "Pengelola": "CV Narendra Indonesia",
+          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "PLASTIK PERTANIAN",
-          "Spesifikasi Utama": "Tebal 500 Micron (0.5mm), Lebar Roll 4m / 6m, Anti UV",
-          "Pembelian": "Tersedia Per Roll atau Potong Sesuai Ukuran via WA"
+          "Spesifikasi": "Tebal 500 Micron (0.5mm), Lebar Roll 4m / 6m, Anti UV",
+          "Pembelian": "Tersedia per roll maupun potongan custom via WhatsApp"
         }
-      }),
-      makeProduct({
-        id: "plastik-mulsa-120",
+      },
+      {
+        id: "plastik-2",
         name: "Plastik Mulsa Hitam Perak 120cm",
         categoryKey: "plastik-pertanian",
         categoryLabel: "PLASTIK PERTANIAN",
+        badgeClass: "plastik",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
         shortSpec: "Lebar 120 cm, Panjang 500 m, Lentur & Ulet",
         price: "Mulai dari Rp 485.000 / Roll",
         featured: true,
-        imgPrefix: "plastik-2",
+        image: "images/plastik-2.jpg",
         description: "Menjaga kelembapan tanah, menekan pertumbuhan gulma, dan memantulkan sinar matahari untuk tanaman cabai, tomat, melon, dan semangka.",
         specs: {
-          "Pengelola": "CV Narendra Indonesia",
+          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "PLASTIK PERTANIAN",
-          "Spesifikasi Utama": "Lebar 120cm (60cm lipat), Berat 18 kg/roll, 2 Sisi",
-          "Pembelian": "Stok Partai Besar & Harga Khusus Kelompok Tani"
+          "Spesifikasi": "Lebar 120cm (60cm lipat), Berat 18 kg/roll, 2 Sisi",
+          "Pembelian": "Tersedia stok eceran dan partai besar"
         }
-      }),
-      makeProduct({
-        id: "plastik-uv-200",
+      },
+      {
+        id: "plastik-3",
         name: "Plastik UV Greenhouse 200 Micron 14%",
         categoryKey: "plastik-pertanian",
         categoryLabel: "PLASTIK PERTANIAN",
+        badgeClass: "plastik",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
         shortSpec: "UV Protector 14%, Lebar 3m–6m, Transparan",
         price: "Mulai dari Rp 18.000 / m²",
         featured: true,
-        imgPrefix: "plastik-3",
-        description: "Atap greenhouse hidroponik, pembibitan, dan rumah pengering hasil panen yang menyaring radiasi UV berlebih serta tahan cuaca ekstrem.",
+        image: "images/plastik-3.jpg",
+        description: "Atap greenhouse hidroponik, pembibitan, dan rumah pengering hasil panen. Menyaring radiasi UV berlebih sekaligus melindungi tanaman dari hujan deras.",
         specs: {
-          "Pengelola": "CV Narendra Indonesia",
+          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "PLASTIK PERTANIAN",
-          "Spesifikasi Utama": "Tebal 200 Micron, UV 14%, Lebar 3m / 4m / 6m",
-          "Pembelian": "Tersedia Eceran Per Meter & Roll Utuh"
+          "Spesifikasi": "Tebal 200 Micron, UV 14%, Lebar 3m / 4m / 6m",
+          "Pembelian": "Tersedia eceran per meter dan roll utuh"
         }
-      }),
+      },
 
-      // ==================== 2. SPAREPART KB40 SATAKE AGR (2 PRODUK) ====================
-      makeProduct({
-        id: "kb40-screen-poles",
-        name: "Screen / Saringan Poles KB40 Satake AGR",
+      // --- 2. SPAREPART KB40 SATAKE AGR (2 Produk) ---
+      {
+        id: "kb40-1",
+        name: "Screen Saringan Polisher KB40 Satake AGR",
         categoryKey: "sparepart-kb40",
         categoryLabel: "SPAREPART KB40 SATAKE AGR",
-        shortSpec: "Material Baja Presisi, Cocok untuk Unit KB40 Satake AGR",
-        imgPrefix: "kb40-1",
-        description: "Suku cadang saringan poles resmi untuk mesin penggilingan padi tipe KB40 Satake AGR. Presisi tinggi sehingga hasil beras lebih bersih dan minim patah.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Saringan Baja Presisi untuk Mesin Poles KB40",
+        price: "Mulai dari Rp 345.000",
+        featured: true,
+        image: "images/kb40-1.jpg",
+        description: "Suku cadang saringan (screen) pengganti untuk mesin poles beras tipe KB40 Satake AGR. Presisi tinggi, tahan gesekan, dan membantu menghasilkan beras lebih bersih.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART KB40 SATAKE AGR",
-          "Kompatibilitas": "Unit Mesin Poles KB40 Satake AGR",
+          "Material": "Plat Baja Tahan Aus Presisi",
           "Ketersediaan": "Ready Stock Eceran & Grosir"
         }
-      }),
-      makeProduct({
-        id: "kb40-milling-roller",
-        name: "Milling Roller & Ulir Poles KB40 Satake AGR",
+      },
+      {
+        id: "kb40-2",
+        name: "Batu Poles / Emery Roll KB40 Satake AGR",
         categoryKey: "sparepart-kb40",
         categoryLabel: "SPAREPART KB40 SATAKE AGR",
-        shortSpec: "Baja Cor Tahan Gesekan, Pengumpan Presisi KB40",
-        imgPrefix: "kb40-2",
-        description: "Silinder poles dan ulir pengumpan original untuk mesin KB40 Satake AGR agar aliran beras stabil dan hasil pemolesan lebih merata.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Emery Roll Silinder Presisi untuk Poles Beras KB40",
+        price: "Mulai dari Rp 420.000",
+        featured: false,
+        image: "images/kb40-2.jpg",
+        description: "Batu poles (emery roll) khusus mesin KB40 Satake AGR dengan kerapatan abrasif merata agar beras tidak mudah patah selama proses pemolesan.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART KB40 SATAKE AGR",
-          "Kompatibilitas": "Unit Mesin Poles KB40 Satake AGR",
-          "Ketersediaan": "Ready Stock & Siap Kirim Seluruh Indonesia"
-        }
-      }),
-
-      // ==================== 3. SPAREPART PK HU (3 PRODUK) ====================
-      makeProduct({
-        id: "pkhu-as-gear",
-        name: "As Utama & Gear Set PK HU",
-        categoryKey: "sparepart-pk-hu",
-        categoryLabel: "SPAREPART PK HU",
-        shortSpec: "Baja Karbon Kuat, Presisi untuk Mesin Pecah Kulit PK HU",
-        imgPrefix: "pkhu-1",
-        description: "Komponen as dan gear penggerak resmi untuk mesin pecah kulit gabah tipe PK HU. Tahan beban kerja berat dan mudah dipasang.",
-        specs: {
-          "Penyedia": "CV Narendra Indonesia",
-          "Kategori": "SPAREPART PK HU",
-          "Kompatibilitas": "Mesin Pecah Kulit PK HU",
-          "Ketersediaan": "Ready Stock Eceran & Grosir"
-        }
-      }),
-      makeProduct({
-        id: "pkhu-hopper-corong",
-        name: "Hopper & Pengatur Gabah PK HU",
-        categoryKey: "sparepart-pk-hu",
-        categoryLabel: "SPAREPART PK HU",
-        shortSpec: "Plat Besi Tebal, Aliran Gabah Stabil untuk PK HU",
-        imgPrefix: "pkhu-2",
-        description: "Corong pemasukan dan plat pengatur debit gabah cadangan untuk unit mesin pecah kulit PK HU agar distribusi ke rubber roll merata.",
-        specs: {
-          "Penyedia": "CV Narendra Indonesia",
-          "Kategori": "SPAREPART PK HU",
-          "Kompatibilitas": "Mesin Pecah Kulit PK HU",
-          "Ketersediaan": "Ready Stock & Pengemasan Aman"
-        }
-      }),
-      makeProduct({
-        id: "pkhu-pulley-belt",
-        name: "Pulley & Dudukan Bearing PK HU",
-        categoryKey: "sparepart-pk-hu",
-        categoryLabel: "SPAREPART PK HU",
-        shortSpec: "Besi Cor Seimbang, Minim Getaran pada Unit PK HU",
-        imgPrefix: "pkhu-3",
-        description: "Pulley penggerak serta dudukan bearing original untuk mesin pecah kulit PK HU guna menjaga putaran tetap stabil dan halus.",
-        specs: {
-          "Penyedia": "CV Narendra Indonesia",
-          "Kategori": "SPAREPART PK HU",
-          "Kompatibilitas": "Mesin Pecah Kulit PK HU",
-          "Ketersediaan": "Ready Stock Eceran & Partai Besar"
-        }
-      }),
-
-      // ==================== 4. SPAREPART ARM1000 (3 PRODUK) ====================
-      makeProduct({
-        id: "arm1000-milling-roller",
-        name: "Milling Roller & Housing ARM1000",
-        categoryKey: "sparepart-arm1000",
-        categoryLabel: "SPAREPART ARM1000",
-        shortSpec: "Suku Cadang Original untuk Unit ARM1000",
-        imgPrefix: "arm1000-1",
-        description: "Suku cadang milling roller dan housing presisi tinggi untuk menjaga performa optimal mesin penggilingan tipe ARM1000.",
-        specs: {
-          "Penyedia": "CV Narendra Indonesia",
-          "Kategori": "SPAREPART ARM1000",
-          "Kompatibilitas": "Unit Mesin ARM1000",
-          "Ketersediaan": "Ready Stock Eceran & Partai Besar"
-        }
-      }),
-      makeProduct({
-        id: "arm1000-saringan",
-        name: "Saringan Hexagonal ARM1000",
-        categoryKey: "sparepart-arm1000",
-        categoryLabel: "SPAREPART ARM1000",
-        shortSpec: "Plat Baja Tahan Aus, Lubang Presisi ARM1000",
-        imgPrefix: "arm1000-2",
-        description: "Saringan poles hexagonal original untuk mesin ARM1000 yang membantu pemisahan dedak lebih bersih dengan tingkat patah beras minimal.",
-        specs: {
-          "Penyedia": "CV Narendra Indonesia",
-          "Kategori": "SPAREPART ARM1000",
-          "Kompatibilitas": "Unit Mesin ARM1000",
+          "Kompatibilitas": "Unit Poles Beras KB40",
           "Ketersediaan": "Ready Stock & Siap Kirim"
         }
-      }),
-      makeProduct({
-        id: "arm1000-blower-kipas",
-        name: "Blower & Kipas Dedak ARM1000",
+      },
+
+      // --- 3. SPAREPART PK HU (3 Produk) ---
+      {
+        id: "pkhu-1",
+        name: "Gear Set Penggerak Pecah Kulit PK HU",
+        categoryKey: "sparepart-pk-hu",
+        categoryLabel: "SPAREPART PK HU",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Roda Gigi Baja Hardened untuk Mesin Pecah Kulit HU",
+        price: "Mulai dari Rp 480.000",
+        featured: false,
+        image: "images/pkhu-1.jpg",
+        description: "Set roda gigi penggerak untuk mesin pecah kulit gabah seri PK HU. Dibuat dari baja berkekuatan tinggi untuk putaran halus dan umur pakai panjang.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART PK HU",
+          "Material": "Baja Hardened Presisi",
+          "Ketersediaan": "Ready Stock & Packing Aman"
+        }
+      },
+      {
+        id: "pkhu-2",
+        name: "As Utama / Main Shaft Pecah Kulit PK HU",
+        categoryKey: "sparepart-pk-hu",
+        categoryLabel: "SPAREPART PK HU",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Poros As Baja Solid Presisi Seri HU",
+        price: "Mulai dari Rp 390.000",
+        featured: false,
+        image: "images/pkhu-2.jpg",
+        description: "Poros as utama mesin pecah kulit PK HU dengan pengerjaan bubut presisi untuk menjaga kestabilan putaran rubber roll.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART PK HU",
+          "Material": "Baja Solid Anti-Bengkok",
+          "Ketersediaan": "Ready Stock & Siap Kirim"
+        }
+      },
+      {
+        id: "pkhu-3",
+        name: "Bearing Housing / Rumah Laher PK HU",
+        categoryKey: "sparepart-pk-hu",
+        categoryLabel: "SPAREPART PK HU",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Rumah Bearing Besi Cor Tebal untuk Mesin HU",
+        price: "Mulai dari Rp 215.000",
+        featured: false,
+        image: "images/pkhu-3.jpg",
+        description: "Rumah laher (bearing housing) dudukan poros pada mesin pecah kulit PK HU. Material besi cor tebal dan presisi dudukan baut.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART PK HU",
+          "Material": "Besi Cor Tebal Presisi",
+          "Ketersediaan": "Ready Stock Eceran & Grosir"
+        }
+      },
+
+      // --- 4. SPAREPART ARM1000 (3 Produk) ---
+      {
+        id: "arm1000-1",
+        name: "Milling Roller & Screen Set ARM1000",
         categoryKey: "sparepart-arm1000",
         categoryLabel: "SPAREPART ARM1000",
-        shortSpec: "Daya Hisap Kuat, Material Baja Tebal ARM1000",
-        imgPrefix: "arm1000-3",
-        description: "Unit kipas blower pembuang dedak dan sekam halus khusus mesin penggilingan ARM1000 agar ruang poles tetap bersih dan tidak cepat panas.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Paket Roller & Saringan Penggilingan ARM1000",
+        price: "Mulai dari Rp 560.000",
+        featured: false,
+        image: "images/arm1000-1.jpg",
+        description: "Paket suku cadang milling roller dan screen pengganti khusus mesin penggilingan padi ARM1000 untuk menjaga rendemen tetap optimal.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART ARM1000",
-          "Kompatibilitas": "Unit Mesin ARM1000",
-          "Ketersediaan": "Ready Stock Eceran & Grosir"
+          "Kompatibilitas": "Unit Penggilingan ARM1000",
+          "Ketersediaan": "Ready Stock"
         }
-      }),
+      },
+      {
+        id: "arm1000-2",
+        name: "Resistance Bar / Besi Penahan ARM1000",
+        categoryKey: "sparepart-arm1000",
+        categoryLabel: "SPAREPART ARM1000",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Besi Penahan Gesek Baja Keras untuk ARM1000",
+        price: "Mulai dari Rp 165.000",
+        featured: false,
+        image: "images/arm1000-2.jpg",
+        description: "Resistance bar pengganti untuk mengatur tekanan penggilingan pada ruang poles ARM1000 sehingga hasil beras bersih merata.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART ARM1000",
+          "Material": "Baja Tahan Gesek",
+          "Ketersediaan": "Ready Stock"
+        }
+      },
+      {
+        id: "arm1000-3",
+        name: "Blower Fan / Kipas Sekam ARM1000",
+        categoryKey: "sparepart-arm1000",
+        categoryLabel: "SPAREPART ARM1000",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Kipas Pembuang Sekam Seimbang untuk ARM1000",
+        price: "Mulai dari Rp 295.000",
+        featured: false,
+        image: "images/arm1000-3.jpg",
+        description: "Kipas blower penghisap sekam dan dedak untuk mesin ARM1000. Sudah melalui penyeimbangan putaran agar getaran mesin minimal.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART ARM1000",
+          "Material": "Plat Baja Balancing",
+          "Ketersediaan": "Ready Stock"
+        }
+      },
 
-      // ==================== 5. UNIT KOMERSIAL (8 PRODUK) ====================
-      makeProduct({
-        id: "unit-cultivator-7hp",
+      // --- 5. UNIT KOMERSIAL (8 Produk) ---
+      {
+        id: "unit-1",
         name: "Cultivator Mini 7 HP",
         categoryKey: "unit-komersial",
         categoryLabel: "UNIT KOMERSIAL",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
         shortSpec: "Mesin 7 HP, Lebar Olah 80cm, Roda Karet & Blade Rotary",
         price: "Mulai dari Rp 7.950.000",
         featured: true,
-        imgPrefix: "unit-1",
+        image: "images/unit-1.jpg",
         description: "Cultivator mini serbaguna untuk penggemburan tanah, pembuatan bedengan hortikultura, dan penyiangan gulma di lahan kering maupun kebun sayur.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "UNIT KOMERSIAL",
           "Daya & Lebar Olah": "7 HP Bensin 4-Tak, Lebar Rotary 80–100 cm",
-          "Garansi & Layanan": "Garansi Resmi 1 Tahun & Suku Cadang Tersedia"
+          "Garansi & Layanan": "Garansi 1 Tahun & Suku Cadang Tersedia"
         }
-      }),
-      makeProduct({
-        id: "unit-power-thresher",
+      },
+      {
+        id: "unit-2",
         name: "Mesin Perontok Padi Power Thresher",
         categoryKey: "unit-komersial",
         categoryLabel: "UNIT KOMERSIAL",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
         shortSpec: "Kapasitas 800 kg/jam, Penggerak 6.5 HP",
         price: "Mulai dari Rp 7.800.000",
         featured: true,
-        imgPrefix: "unit-2",
+        image: "images/unit-2.jpg",
         description: "Mempercepat proses panen dengan hasil gabah bersih dan tingkat kehilangan bulir minimal. Dilengkapi roda dorong agar mudah dipindah antar petak sawah.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "UNIT KOMERSIAL",
           "Kapasitas Kerja": "800 kg/jam, Blower Pembersih Ganda",
-          "Garansi & Layanan": "Garansi Resmi 1 Tahun & Pengecekan Sebelum Kirim"
+          "Garansi & Layanan": "Garansi 1 Tahun & Uji Coba Sebelum Kirim"
         }
-      }),
-      makeProduct({
-        id: "unit-pompa-irigasi",
+      },
+      {
+        id: "unit-3",
         name: "Mesin Pompa Air Irigasi 3 Inch",
         categoryKey: "unit-komersial",
         categoryLabel: "UNIT KOMERSIAL",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
         shortSpec: "Debit 60 m³/jam, Hisap 8m, Dorong 28m",
         price: "Mulai dari Rp 2.650.000",
         featured: true,
-        imgPrefix: "unit-3",
-        description: "Pompa air untuk pengairan sawah serta pengisian dan pengurasan air tambak. Menggunakan impeller kuat dan tahan terhadap air payau ringan.",
+        image: "images/unit-3.jpg",
+        description: "Pompa air untuk pengairan sawah serta pengisian dan pengurasan air tambak. Impeller kuat dan tahan terhadap air payau ringan.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "UNIT KOMERSIAL",
           "Spesifikasi Utama": "Inlet/Outlet 3 Inch, Debit 1.000 L/menit, 6.5 HP",
-          "Garansi & Layanan": "Garansi Mesin 1 Tahun & Pengemasan Aman"
+          "Garansi & Layanan": "Garansi Mesin 1 Tahun & Packing Aman"
         }
-      }),
-      makeProduct({
-        id: "unit-chopper-rumput",
+      },
+      {
+        id: "unit-4",
         name: "Mesin Pencacah Rumput Chopper",
         categoryKey: "unit-komersial",
         categoryLabel: "UNIT KOMERSIAL",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
         shortSpec: "4 Pisau Baja HSS, Kapasitas 500 kg/jam",
         price: "Mulai dari Rp 3.950.000",
         featured: true,
-        imgPrefix: "unit-4",
-        description: "Digunakan untuk peternakan sapi dan kambing. Mencacah rumput gajah, odot, hingga tebon jagung secara merata untuk pakan segar maupun silase.",
+        image: "images/unit-4.jpg",
+        description: "Cocok untuk peternak sapi dan kambing. Mencacah rumput gajah, odot, hingga tebon jagung secara merata untuk pakan segar maupun silase.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "UNIT KOMERSIAL",
           "Spesifikasi Utama": "4 Pisau Baja HSS, Rangka Siku 5mm, Mesin 6.5 HP",
-          "Garansi & Layanan": "Garansi Resmi 1 Tahun & Siap Kirim Kargo"
+          "Garansi & Layanan": "Garansi 1 Tahun & Siap Kirim Kargo"
         }
-      }),
-      makeProduct({
-        id: "unit-ricemill-sb10d",
-        name: "Mesin Penggiling Padi Rice Mill SB10D",
+      },
+      {
+        id: "unit-5",
+        name: "Hand Sprayer Elektrik 16L",
         categoryKey: "unit-komersial",
         categoryLabel: "UNIT KOMERSIAL",
-        shortSpec: "Kapasitas 700–900 kg/jam, Sistem Blower Dedak",
-        imgPrefix: "unit-5",
-        description: "Unit mesin pemoles beras tipe SB10D untuk usaha penggilingan padi skala menengah dan kelompok tani. Kokoh, efisien, dan suku cadang mudah didapat.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Tangki 16 Liter, Baterai 12V 8Ah, Nozzle Kabut",
+        price: "Mulai dari Rp 625.000",
+        featured: false,
+        image: "images/unit-5.jpg",
+        description: "Alat semprot hama dan pupuk cair elektrik dengan tekanan stabil, ringan digendong, serta hemat cairan semprot untuk lahan hortikultura.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "UNIT KOMERSIAL",
-          "Kapasitas Kerja": "700–900 kg/jam, Penggerak Diesel 16–20 HP",
-          "Garansi & Layanan": "Garansi Resmi & Ketersediaan Suku Cadang Penuh"
+          "Spesifikasi Utama": "Tangki 16L HDPE, Baterai 12V 8Ah, 4 Jenis Nozzle",
+          "Garansi & Layanan": "Bergaransi & Siap Kirim Ecer/Grosir"
         }
-      }),
-      makeProduct({
-        id: "unit-husker-pk-hu",
+      },
+      {
+        id: "unit-6",
+        name: "Mesin Penggiling Padi Komersial SB10D",
+        categoryKey: "unit-komersial",
+        categoryLabel: "UNIT KOMERSIAL",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Kapasitas 700–900 kg/jam, Penggerak Diesel",
+        price: "Mulai dari Rp 16.500.000",
+        featured: false,
+        image: "images/unit-6.jpg",
+        description: "Unit mesin penggilingan padi komersial tipe SB10D untuk usaha penggilingan skala menengah. Konstruksi rangka kokoh dan suku cadang mudah didapat.",
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "UNIT KOMERSIAL",
+          "Kapasitas": "700–900 kg/jam",
+          "Garansi & Layanan": "Garansi 1 Tahun & Dukungan Sparepart Lengkap"
+        }
+      },
+      {
+        id: "unit-7",
         name: "Mesin Pecah Kulit Gabah Husker HU10",
         categoryKey: "unit-komersial",
         categoryLabel: "UNIT KOMERSIAL",
-        shortSpec: "Rubber Roll 6 Inch, Efisiensi Kupas Tinggi",
-        imgPrefix: "unit-6",
-        description: "Unit mesin pecah kulit gabah komersial dengan sistem rubber roll presisi untuk menghasilkan beras pecah kulit berkualitas tinggi.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Kapasitas 1.000 kg/jam, Sistem Rubber Roll 6 Inch",
+        price: "Mulai dari Rp 12.800.000",
+        featured: false,
+        image: "images/unit-7.jpg",
+        description: "Unit mesin pecah kulit gabah komersial tipe HU10 dengan persentase kupas tinggi dan meminimalkan beras patah saat proses penggilingan.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "UNIT KOMERSIAL",
-          "Kapasitas Kerja": "1.000–1.200 kg/jam, Rubber Roll 6 Inch",
-          "Garansi & Layanan": "Garansi Resmi & Dukungan Teknis"
+          "Kapasitas": "900–1.100 kg/jam, Roll 6 Inch",
+          "Garansi & Layanan": "Garansi 1 Tahun & Siap Kirim Kargo"
         }
-      }),
-      makeProduct({
-        id: "unit-diskmill-ffc23",
-        name: "Mesin Penepung Disk Mill FFC 23",
+      },
+      {
+        id: "unit-8",
+        name: "Mesin Poles Beras Kebi / Polisher KB40",
         categoryKey: "unit-komersial",
         categoryLabel: "UNIT KOMERSIAL",
-        shortSpec: "Kapasitas 150–200 kg/jam, Cocok untuk Beras, Jagung & Kopi",
-        imgPrefix: "unit-7",
-        description: "Unit mesin penepung serbaguna tipe FFC 23 untuk menggiling hasil panen biji-bijian kering menjadi tepung halus secara merata.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Kapasitas 800–1.000 kg/jam, Hasil Beras Mengkilap",
+        price: "Mulai dari Rp 14.900.000",
+        featured: false,
+        image: "images/unit-8.jpg",
+        description: "Unit mesin poles beras komersial untuk meningkatkan kejernihan dan kualitas tampilan beras siap kemas. Stabil untuk operasional harian.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "UNIT KOMERSIAL",
-          "Kapasitas Kerja": "150–200 kg/jam, Saringan Mesh Beragam",
-          "Garansi & Layanan": "Garansi Resmi & Ketersediaan Suku Cadang"
+          "Kapasitas": "800–1.000 kg/jam",
+          "Garansi & Layanan": "Garansi 1 Tahun & Suku Cadang Tersedia"
         }
-      }),
-      makeProduct({
-        id: "unit-corn-sheller",
-        name: "Mesin Pemipil Jagung Corn Sheller",
-        categoryKey: "unit-komersial",
-        categoryLabel: "UNIT KOMERSIAL",
-        shortSpec: "Kapasitas 1.000 kg/jam, Pemisahan Tongkol Bersih",
-        imgPrefix: "unit-8",
-        description: "Unit mesin pemipil jagung komersial dengan rangka kokoh dan hasil pipilan bersih tanpa banyak biji pecah.",
-        specs: {
-          "Penyedia": "CV Narendra Indonesia",
-          "Kategori": "UNIT KOMERSIAL",
-          "Kapasitas Kerja": "1.000 kg/jam, Penggerak 6.5–8 HP",
-          "Garansi & Layanan": "Garansi Resmi & Uji Coba Sebelum Kirim"
-        }
-      }),
+      },
 
-      // ==================== 6. SPAREPART HC600 (5 PRODUK) ====================
-      makeProduct({
-        id: "hc600-saringan-poles",
-        name: "Saringan Poles HC600",
+      // --- 6. SPAREPART HC600 (5 Produk) ---
+      {
+        id: "hc600-1",
+        name: "Pisau & Rotor Assembly HC600",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
-        shortSpec: "Plat Baja Tahan Aus, Khusus Mesin Tipe HC600",
-        imgPrefix: "hc600-1",
-        description: "Komponen saringan poles original untuk mesin tipe HC600. Dirancang tahan aus untuk pemakaian operasional harian.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Pisau Baja Keras Presisi untuk Unit HC600",
+        price: "Mulai dari Rp 295.000",
+        featured: false,
+        image: "images/hc600-1.jpg",
+        description: "Set pisau dan rotor pengganti untuk unit HC600. Tahan benturan, tajam, dan siap langsung dipasang pada mesin.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Kompatibilitas": "Unit Mesin HC600",
-          "Ketersediaan": "Ready Stock & Pengemasan Aman"
+          "Material": "Baja Paduan Keras",
+          "Ketersediaan": "Ready Stock"
         }
-      }),
-      makeProduct({
-        id: "hc600-pisau-rotor",
-        name: "Pisau & Rotor Penggiling HC600",
+      },
+      {
+        id: "hc600-2",
+        name: "Saringan / Mesh Screen HC600",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
-        shortSpec: "Baja Karbon Tinggi, Presisi untuk Unit HC600",
-        imgPrefix: "hc600-2",
-        description: "Pisau tahanan dan rotor cadangan original untuk menjaga kestabilan kapasitas kerja mesin HC600.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Plat Saringan Lubang Presisi Seri HC600",
+        price: "Mulai dari Rp 185.000",
+        featured: false,
+        image: "images/hc600-2.jpg",
+        description: "Plat saringan pengganti untuk mesin HC600 dengan ketebalan standar pabrikan agar tidak mudah robek saat operasional beban penuh.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Kompatibilitas": "Unit Mesin HC600",
-          "Ketersediaan": "Ready Stock Eceran & Grosir"
+          "Material": "Plat Baja Tebal",
+          "Ketersediaan": "Ready Stock"
         }
-      }),
-      makeProduct({
-        id: "hc600-bearing-poros",
-        name: "Bearing & Dudukan Poros HC600",
+      },
+      {
+        id: "hc600-3",
+        name: "Pulley & V-Belt Set HC600",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
-        shortSpec: "Bearing Heavy Duty, Putaran Halus untuk HC600",
-        imgPrefix: "hc600-3",
-        description: "Paket bearing dan rumah dudukan poros original khusus unit HC600 guna mencegah getaran berlebih saat beroperasi.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Paket Pulley Besi Cor & V-Belt Heavy Duty HC600",
+        price: "Mulai dari Rp 240.000",
+        featured: false,
+        image: "images/hc600-3.jpg",
+        description: "Set pulley dan sabuk penggerak untuk transmisi tenaga mesin HC600 agar putaran tetap stabil tanpa selip.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Kompatibilitas": "Unit Mesin HC600",
-          "Ketersediaan": "Ready Stock & Siap Kirim"
+          "Kompatibilitas": "Unit HC600",
+          "Ketersediaan": "Ready Stock"
         }
-      }),
-      makeProduct({
-        id: "hc600-pulley-belt",
-        name: "Pulley & V-Belt Penggerak HC600",
+      },
+      {
+        id: "hc600-4",
+        name: "Poros As Utama / Main Shaft HC600",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
-        shortSpec: "Pulley Besi Cor Seimbang & V-Belt Kuat untuk HC600",
-        imgPrefix: "hc600-4",
-        description: "Set pulley penggerak dan V-Belt original untuk menjaga kestabilan transmisi tenaga pada mesin tipe HC600.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "As Baja Solid Bubut Presisi untuk HC600",
+        price: "Mulai dari Rp 335.000",
+        featured: false,
+        image: "images/hc600-4.jpg",
+        description: "Poros as utama pengganti untuk mesin HC600, diproses dengan akurasi tinggi untuk menjaga keselarasan putaran rotor.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Kompatibilitas": "Unit Mesin HC600",
-          "Ketersediaan": "Ready Stock Eceran & Grosir"
+          "Material": "Baja Solid Hardened",
+          "Ketersediaan": "Ready Stock"
         }
-      }),
-      makeProduct({
-        id: "hc600-hopper-corong",
-        name: "Hopper & Corong Keluaran HC600",
+      },
+      {
+        id: "hc600-5",
+        name: "Rumah Bearing / Pillow Block HC600",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
-        shortSpec: "Plat Besi Tebal, Aliran Bahan Stabil untuk HC600",
-        imgPrefix: "hc600-5",
-        description: "Komponen corong masuk (hopper) dan saluran keluaran cadangan original untuk unit mesin tipe HC600.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Dudukan Laher Besi Cor Tebal Seri HC600",
+        price: "Mulai dari Rp 195.000",
+        featured: false,
+        image: "images/hc600-5.jpg",
+        description: "Pillow block / rumah bearing penopang poros HC600 dengan pelumasan grease nipple agar laher lebih awet.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Kompatibilitas": "Unit Mesin HC600",
-          "Ketersediaan": "Ready Stock & Pengemasan Aman"
+          "Material": "Besi Cor & Bearing Baja",
+          "Ketersediaan": "Ready Stock"
         }
-      }),
+      },
 
-      // ==================== 7. RUBBER ROLL GILING GABAH (4 PRODUK) ====================
-      makeProduct({
-        id: "rubber-roll-6inch",
-        name: "Rubber Roll Giling Gabah 6 Inch",
+      // --- 7. RUBBER ROLL GILING GABAH (4 Produk) ---
+      {
+        id: "rubber-1",
+        name: "Rubber Roll Giling Gabah 6 Inch (Tipe 6\")",
         categoryKey: "rubber-roll",
         categoryLabel: "RUBBER ROLL GILING GABAH",
-        shortSpec: "Ukuran 6 Inch, Karet Elastis Tahan Panas, Minim Beras Patah",
-        featured: true,
-        imgPrefix: "rubber-1",
-        description: "Rubber roll penggiling gabah ukuran 6 inch dengan kompon karet berkualitas tinggi yang tahan panas gesekan dan menghasilkan persentase beras utuh lebih tinggi.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Karet Kompon NBR Anti-Panas, Ukuran 6 Inch",
+        price: "Mulai dari Rp 320.000",
+        featured: false,
+        image: "images/rubber-1.jpg",
+        description: "Rubber roll ukuran 6 inch untuk mesin pecah kulit gabah. Menggunakan kompon karet tahan panas agar pengupasan merata dan tidak mudah retak.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "RUBBER ROLL GILING GABAH",
-          "Ukuran": "6 Inch (Standar Mesin Husker HU10 / HW60)",
-          "Pembelian": "Tersedia Satuan & Dus Grosir"
+          "Ukuran": "6 Inch (Standar Mesin Pecah Kulit)",
+          "Keunggulan": "Elastis, Tahan Panas, Rendemen Tinggi"
         }
-      }),
-      makeProduct({
-        id: "rubber-roll-10inch",
-        name: "Rubber Roll Giling Gabah 10 Inch",
+      },
+      {
+        id: "rubber-2",
+        name: "Rubber Roll Giling Gabah 10 Inch (Tipe 10\")",
         categoryKey: "rubber-roll",
         categoryLabel: "RUBBER ROLL GILING GABAH",
-        shortSpec: "Ukuran 10 Inch, Kapasitas Besar untuk Husker Industri",
-        imgPrefix: "rubber-2",
-        description: "Rubber roll ukuran 10 inch untuk mesin pecah kulit berkapasitas besar. Daya cengkeram optimal dan masa pakai lebih lama.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Ukuran 10 Inch Heavy Duty, Tahan Gesek Tinggi",
+        price: "Mulai dari Rp 540.000",
+        featured: false,
+        image: "images/rubber-2.jpg",
+        description: "Rubber roll kapasitas besar ukuran 10 inch untuk mesin penggilingan gabah komersial. Daya cengkeram optimal dan umur pakai lebih panjang.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "RUBBER ROLL GILING GABAH",
-          "Ukuran": "10 Inch (Mesin Husker Skala Besar)",
-          "Pembelian": "Tersedia Satuan & Partai Besar"
+          "Ukuran": "10 Inch (Komersial Heavy Duty)",
+          "Keunggulan": "Kompon Padat, Minim Pecah Beras"
         }
-      }),
-      makeProduct({
-        id: "rubber-roll-4inch",
-        name: "Rubber Roll Giling Gabah 4 Inch",
+      },
+      {
+        id: "rubber-3",
+        name: "Rubber Roll Giling Gabah 4 Inch (Tipe 4\")",
         categoryKey: "rubber-roll",
         categoryLabel: "RUBBER ROLL GILING GABAH",
-        shortSpec: "Ukuran 4 Inch, Cocok untuk Mesin Husker Mini",
-        imgPrefix: "rubber-3",
-        description: "Rubber roll 4 inch presisi untuk unit penggilingan padi skala kecil dan keliling. Kupasan bersih dan tidak mudah retak.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Ukuran 4 Inch untuk Mesin Pecah Kulit Mini",
+        price: "Mulai dari Rp 210.000",
+        featured: false,
+        image: "images/rubber-3.jpg",
+        description: "Rubber roll ukuran 4 inch yang dirancang khusus untuk unit pecah kulit gabah skala kecil dan rumahan.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "RUBBER ROLL GILING GABAH",
-          "Ukuran": "4 Inch (Mesin Husker Mini)",
-          "Pembelian": "Ready Stock Eceran & Grosir"
+          "Ukuran": "4 Inch (Unit Mini / Kecil)",
+          "Keunggulan": "Presisi & Mudah Dipasang"
         }
-      }),
-      makeProduct({
-        id: "rubber-roll-6x875-hd",
-        name: "Rubber Roll Heavy Duty 6 x 8.75 Inch",
+      },
+      {
+        id: "rubber-4",
+        name: "Rubber Roll Giling Gabah 6 Inch Extra Tebal",
         categoryKey: "rubber-roll",
         categoryLabel: "RUBBER ROLL GILING GABAH",
-        shortSpec: "Kompon Karet Khusus Anti Panas, Drum Aluminium Tebal",
-        imgPrefix: "rubber-4",
-        description: "Rubber roll heavy duty 6 x 8.75 inch dengan formulasi karet tahan aus tinggi untuk operasional penggilingan gabah sepanjang hari.",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: "Karet Extra Tebal 6 Inch, Masa Pakai Lebih Lama",
+        price: "Mulai dari Rp 365.000",
+        featured: false,
+        image: "images/rubber-4.jpg",
+        description: "Varian extra tebal ukuran 6 inch dengan lapisan karet lebih padat untuk intensitas giling tinggi di musim panen.",
         specs: {
           "Penyedia": "CV Narendra Indonesia",
           "Kategori": "RUBBER ROLL GILING GABAH",
-          "Ukuran": "6 x 8.75 Inch (Heavy Duty)",
-          "Pembelian": "Tersedia Satuan & Harga Grosir"
+          "Ukuran": "6 Inch Extra Tebal",
+          "Keunggulan": "Tahan Operasional Nonstop"
         }
-      }),
-
-      // ==================== 8. SPAREPART SB10D (33 PRODUK) ====================
-      makeProduct({
-        id: "sb10d-01-saringan-hexagonal",
-        name: "Saringan Hexagonal (Screen) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Plat Baja Presisi, Saringan Poles Standar SB10D",
-        imgPrefix: "sb10d-1",
-        description: "Saringan hexagonal cadangan untuk mesin penggiling padi tipe SB10D. Pemisahan dedak lebih bersih dengan tingkat patah beras minimal.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-02-ulir-pengumpan",
-        name: "Ulir / Screw Pengumpan SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Baja Cor Tahan Gesekan, Dorongan Beras Stabil SB10D",
-        imgPrefix: "sb10d-2",
-        description: "Komponen ulir pengumpan original untuk mendorong beras masuk ke ruang poles SB10D secara konstan dan merata.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-03-milling-roller",
-        name: "Silinder Poles (Milling Roller) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Baja Cor Keras, Pemolesan Merata untuk SB10D",
-        imgPrefix: "sb10d-3",
-        description: "Silinder poles utama (milling roller) tipe SB10D dengan alur presisi agar hasil beras lebih bersih dan mengkilap.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-04-main-shaft",
-        name: "Poros Utama (Main Shaft) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "As Baja Karbon Lurus Presisi untuk Unit SB10D",
-        imgPrefix: "sb10d-4",
-        description: "Poros utama penggerak milling roller dan ulir pengumpan pada mesin SB10D. Kuat menahan beban torsi tinggi.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-05-pisau-tahanan",
-        name: "Pisau Tahanan (Resistance Blade) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Baja Keras Tahan Aus, Pengatur Tekanan Poles SB10D",
-        imgPrefix: "sb10d-5",
-        description: "Pisau tahanan untuk mengatur tingkat gesekan dan kebersihan hasil poles beras di dalam ruang silinder SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-06-pintu-pemberat",
-        name: "Pintu Keluar Beras & Pemberat SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Set Lidah Pintu & Bandul Pemberat Pengatur Poles SB10D",
-        imgPrefix: "sb10d-6",
-        description: "Unit pintu keluaran beras lengkap dengan bandul pemberat untuk mengatur derajat putih hasil penggilingan SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-07-rumah-saringan",
-        name: "Rumah Saringan (Screen Frame) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Rangka Penjepit Saringan Hexagonal Presisi SB10D",
-        imgPrefix: "sb10d-7",
-        description: "Rangka dudukan dan penjepit saringan hexagonal agar terpasang rapat dan tidak bergeser saat mesin SB10D beroperasi.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-08-kipas-blower",
-        name: "Kipas Blower Dedak (Fan Impeller) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Daun Kipas Baja Seimbang, Daya Hisap Kuat SB10D",
-        imgPrefix: "sb10d-8",
-        description: "Impeller kipas blower penghisap dedak dan menir halus pada unit penggilingan padi SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-09-corong-dedak",
-        name: "Pipa & Corong Dedak SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Plat Besi Tebal, Saluran Pembuangan Dedak SB10D",
-        imgPrefix: "sb10d-9",
-        description: "Saluran dan corong pembuangan dedak resmi untuk unit SB10D agar debu dan dedak terarah rapi ke karung penampung.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-10-pulley-utama",
-        name: "Pulley Utama (Main Pulley) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Besi Cor Jalur V-Belt Presisi untuk Poros Utama SB10D",
-        imgPrefix: "sb10d-10",
-        description: "Pulley penggerak utama mesin SB10D dengan keseimbangan tinggi sehingga putaran mesin stabil dan tidak mudah merusak belt.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-11-pulley-blower",
-        name: "Pulley Blower SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Besi Cor Presisi, Penggerak Kipas Blower SB10D",
-        imgPrefix: "sb10d-11",
-        description: "Pulley pemutar as blower pada unit mesin SB10D yang menjaga kecepatan hisap dedak tetap optimal.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-12-hopper-gabah",
-        name: "Corong Masuk (Hopper) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Plat Besi Tebal Anti Penyok, Kapasitas Standar SB10D",
-        imgPrefix: "sb10d-12",
-        description: "Corong pemasukan beras pecah kulit (hopper) cadangan untuk unit mesin poles SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-13-regulator-aliran",
-        name: "Regulator / Pengatur Aliran SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Plat Geser & Pengunci Debit Masuk Beras SB10D",
-        imgPrefix: "sb10d-13",
-        description: "Komponen pengatur bukaan aliran masuk di bawah hopper untuk menyesuaikan kapasitas kerja mesin SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-14-tutup-atas",
-        name: "Tutup Silinder Atas (Upper Cover) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Besi Cor Tebal, Penutup Ruang Poles Atas SB10D",
-        imgPrefix: "sb10d-14",
-        description: "Penutup silinder bagian atas original untuk melindungi ruang poles dan memudahkan perawatan saringan SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-15-tutup-bawah",
-        name: "Tutup Silinder Bawah (Lower Cover) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Besi Cor Kokoh, Penampung Dedak Bawah SB10D",
-        imgPrefix: "sb10d-15",
-        description: "Penutup ruang poles bagian bawah sekaligus jalur turunnya dedak menuju saluran hisap blower SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-16-bearing-pillow",
-        name: "Bearing & Rumah Bearing (Pillow Block) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Bearing Heavy Duty & Dudukan Cor Presisi SB10D",
-        imgPrefix: "sb10d-16",
-        description: "Set bearing dan rumah bearing (pillow block) original untuk menopang poros utama SB10D agar putaran halus dan awet.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-17-saringan-ayakan",
-        name: "Saringan Ayakan / Chaff Sieve SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Plat Berlubang Presisi, Pemisah Menir & Sekam SB10D",
-        imgPrefix: "sb10d-17",
-        description: "Saringan ayakan keluaran beras untuk memisahkan menir halus dan kotoran ringan pada mesin SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-18-baut-pengunci",
-        name: "Set Baut & Pengunci Rumah Saringan SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Baut Baja Ulir Kuat, Paket Pengunci Cover SB10D",
-        imgPrefix: "sb10d-18",
-        description: "Paket baut, mur, dan pengunci khusus untuk merapatkan tutup silinder serta rumah saringan unit SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-19-karet-packing",
-        name: "Karet Peredam & Packing Cover SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Karet Elastis Tahan Panas, Anti Bocor Debu SB10D",
-        imgPrefix: "sb10d-19",
-        description: "Packing karet penutup sambungan silinder dan saluran blower untuk mencegah kebocoran debu dedak pada mesin SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-20-corong-beras",
-        name: "Corong Keluar Beras (Rice Outlet) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Besi Cor / Plat Tebal, Jalur Keluar Beras SB10D",
-        imgPrefix: "sb10d-20",
-        description: "Komponen corong keluaran beras cadangan untuk mengarahkan hasil beras bersih ke karung atau wadah penampung.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-21-vbelt-set",
-        name: "V-Belt Penggerak & Blower SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Karet Serat Kuat, Anti Selip untuk Unit SB10D",
-        imgPrefix: "sb10d-21",
-        description: "Sabuk V-Belt cadangan untuk transmisi poros utama dan blower pada mesin penggiling padi SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-22-as-blower",
-        name: "As Kipas Blower (Fan Shaft) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Poros Baja Presisi untuk Kipas Penghisap Dedak SB10D",
-        imgPrefix: "sb10d-22",
-        description: "As poros kipas blower original tipe SB10D untuk menjaga keseimbangan putaran impeller penghisap dedak.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-23-rumah-blower",
-        name: "Rumah Blower (Blower Housing) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Casing Besi Tebal, Pelindung Kipas Blower SB10D",
-        imgPrefix: "sb10d-23",
-        description: "Rumah casing pelindung kipas blower original SB10D dengan konstruksi kuat dan tahan getaran.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-24-dudukan-pisau",
-        name: "Dudukan Pisau Tahanan (Blade Holder) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Penjepit Presisi Pisau Tahanan di Ruang Poles SB10D",
-        imgPrefix: "sb10d-24",
-        description: "Komponen dudukan penjepit pisau tahanan agar posisi tekanan poles pada mesin SB10D tetap stabil.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-25-tuas-pemberat",
-        name: "Tuas Pengatur Pemberat (Weight Lever) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Batang Tuas Baja untuk Penyetelan Derajat Poles SB10D",
-        imgPrefix: "sb10d-25",
-        description: "Tuas besi pengatur posisi bandul pemberat pada pintu keluar beras unit SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-26-klem-pintu",
-        name: "Klem Pengunci Cover Silinder (Door Clamp) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Pengunci Cepat Cover Atas-Bawah Ruang Poles SB10D",
-        imgPrefix: "sb10d-26",
-        description: "Klem pengunci tutup silinder ruang poles SB10D untuk mempermudah buka-tutup saat pembersihan saringan.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-27-ring-spacer",
-        name: "Ring & Spacer Poros Utama SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Set Ring Baja Presisi Penjaga Jarak Milling Roller SB10D",
-        imgPrefix: "sb10d-27",
-        description: "Ring dan spacer baja original untuk menjaga jarak presisi antara ulir pengumpan dan silinder poles SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-28-spi-poros",
-        name: "Kunci Pasak / Spi Poros (Shaft Key) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Baja Keras Anti Selip untuk Pulley & Roller SB10D",
-        imgPrefix: "sb10d-28",
-        description: "Pasak pengunci (spi) baja presisi untuk mencegah selip antara poros utama, milling roller, dan pulley SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-29-pegas-pintu",
-        name: "Pegas Pengatur Pintu Beras (Tension Spring) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Per Baja Elastis Kuat untuk Pintu Keluar Beras SB10D",
-        imgPrefix: "sb10d-29",
-        description: "Pegas baja cadangan penyeimbang tekanan bukaan pintu keluar beras pada mesin penggiling padi SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-30-oil-seal",
-        name: "Seal Oli & Debu Poros (Oil Seal) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Karet Seal Tahan Panas, Pelindung Bearing SB10D",
-        imgPrefix: "sb10d-30",
-        description: "Seal karet pelindung bearing dari debu dedak halus agar masa pakai bearing poros SB10D lebih panjang.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-31-dudukan-hopper",
-        name: "Dudukan Hopper (Hopper Support) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Penyangga Plat Besi Tebal untuk Corong Masuk SB10D",
-        imgPrefix: "sb10d-31",
-        description: "Rangka dudukan penopang corong masuk gabah/beras pecah kulit agar terpasang kokoh di atas mesin SB10D.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-32-rangka-dudukan",
-        name: "Rangka Kaki / Dudukan Mesin (Main Frame) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Besi Cor & Siku Tebal, Penopang Stabil Unit SB10D",
-        imgPrefix: "sb10d-32",
-        description: "Rangka kaki dudukan utama mesin penggiling padi SB10D yang kokoh untuk meredam getaran selama operasi.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      }),
-      makeProduct({
-        id: "sb10d-33-pelindung-belt",
-        name: "Pelindung V-Belt (Belt Cover) SB10D",
-        categoryKey: "sparepart-sb10d",
-        categoryLabel: "SPAREPART SB10D",
-        shortSpec: "Plat Besi Pelindung Keselamatan Area Pulley SB10D",
-        imgPrefix: "sb10d-33",
-        description: "Tutup pengaman area pulley dan V-Belt pada unit mesin SB10D demi keamanan operator saat mesin menyala.",
-        specs: { "Penyedia": "CV Narendra Indonesia", "Kategori": "SPAREPART SB10D", "Kompatibilitas": "Mesin Rice Mill SB10D", "Ketersediaan": "Ready Stock Eceran & Grosir" }
-      })
+      }
     ];
 
+    // --- 8. SPAREPART SB10D (33 Produk: images/sb10d-1.jpg sampai images/sb10d-33.jpg) ---
+    const SB10D_ITEMS = [
+      { name: "Screen / Saringan Beras SB10D", spec: "Plat Baja Lubang Presisi untuk Poles SB10D", price: "Mulai dari Rp 165.000" },
+      { name: "Milling Roller / As Polisher SB10D", spec: "Silinder Poles Besi Cor Keras SB10D", price: "Mulai dari Rp 285.000" },
+      { name: "Resistance Plate / Pisau Penahan SB10D", spec: "Besi Penahan Gesek Ruang Poles SB10D", price: "Mulai dari Rp 95.000" },
+      { name: "Bearing Case 197 SB10D", spec: "Rumah Bearing As Blower SB10D Presisi", price: "Mulai dari Rp 180.000" },
+      { name: "Ring 248 Kunci Polisher SB10D", spec: "Ring Pengunci Silinder Polisher SB10D", price: "Mulai dari Rp 103.000" },
+      { name: "Outlet Beras / Pintu Keluar SB10D", spec: "Unit Corong Keluar Beras Lengkap Pemberat", price: "Mulai dari Rp 460.000" },
+      { name: "Bearing Case 194 Pulley Kipas SB10D", spec: "Rumah Laher Pulley Kipas Penghembus SB10D", price: "Mulai dari Rp 175.000" },
+      { name: "Main Shaft / As Utama Polisher SB10D", spec: "Poros As Baja Solid Bubut Presisi SB10D", price: "Mulai dari Rp 340.000" },
+      { name: "Blower Fan / Kipas Dedak SB10D", spec: "Kipas Hisap Dedak & Sekam Balancing SB10D", price: "Mulai dari Rp 230.000" },
+      { name: "Blower Housing / Rumah Kipas SB10D", spec: "Casing Rumah Blower Besi Cor SB10D", price: "Mulai dari Rp 395.000" },
+      { name: "Feed Screw / Ulir Pengumpan SB10D", spec: "Ulir Dorong Beras Masuk Ruang Poles SB10D", price: "Mulai dari Rp 145.000" },
+      { name: "Screen Holder / Dudukan Saringan SB10D", spec: "Rangka Penjepit Saringan Hexagonal SB10D", price: "Mulai dari Rp 210.000" },
+      { name: "Pulley Utama / Main Pulley SB10D", spec: "Pulley Penggerak 3 Jalur Besi Cor SB10D", price: "Mulai dari Rp 275.000" },
+      { name: "Pulley Blower / Pulley Kipas SB10D", spec: "Pulley Transmisi Kipas Dedak SB10D", price: "Mulai dari Rp 125.000" },
+      { name: "Shaker Screen / Ayakan Gabah SB10D", spec: "Saringan Ayakan Kotoran Kasar SB10D", price: "Mulai dari Rp 190.000" },
+      { name: "Hopper / Corong Masuk Gabah SB10D", spec: "Corong Penampung Gabah Plat Tebal SB10D", price: "Mulai dari Rp 310.000" },
+      { name: "Feed Gate / Pintu Pengatur Gabah SB10D", spec: "Katup Geser Pengatur Aliran Gabah SB10D", price: "Mulai dari Rp 85.000" },
+      { name: "Weight Lever / Tuas Pemberat Outlet SB10D", spec: "Tuas & Bandul Pemberat Tekanan Beras SB10D", price: "Mulai dari Rp 135.000" },
+      { name: "V-Belt Set Penggerak SB10D", spec: "Sabuk Karet Penggerak Utama & Blower SB10D", price: "Mulai dari Rp 115.000" },
+      { name: "Shaft Collar / Cincin Pengunci As SB10D", spec: "Collar Pengunci Posisi Poros SB10D", price: "Mulai dari Rp 70.000" },
+      { name: "Oil Seal Set / Sil Oli Poros SB10D", spec: "Paket Sil Karet Tahan Panas & Debu SB10D", price: "Mulai dari Rp 65.000" },
+      { name: "Bearing Set Lengkap / Laher SB10D", spec: "Paket Laher Putaran Tinggi As Utama & Kipas", price: "Mulai dari Rp 260.000" },
+      { name: "Milling Chamber Cover / Tutup Ruang Poles SB10D", spec: "Penutup Ruang Poles Besi Cor Tebal SB10D", price: "Mulai dari Rp 380.000" },
+      { name: "Bran Chute / Corong Keluar Dedak SB10D", spec: "Saluran Pembuangan Dedak Halus SB10D", price: "Mulai dari Rp 155.000" },
+      { name: "Air Control Valve / Klep Angin SB10D", spec: "Pengatur Sirkulasi Udara Blower SB10D", price: "Mulai dari Rp 90.000" },
+      { name: "Tension Pulley / Pulley Penegang SB10D", spec: "Pulley Penegang Sabuk Lengkap Dudukan", price: "Mulai dari Rp 160.000" },
+      { name: "Key / Spie Baja Poros Utama SB10D", spec: "Pasak Baja Pengunci Pulley & Roller SB10D", price: "Mulai dari Rp 35.000" },
+      { name: "Spring / Per Penahan Saringan SB10D", spec: "Pegas Baja Elastis Pengunci Holder SB10D", price: "Mulai dari Rp 45.000" },
+      { name: "Gasket / Packing Karet Ruang Poles SB10D", spec: "Packing Peredam Getar & Anti Bocor Dedak", price: "Mulai dari Rp 55.000" },
+      { name: "Adjusting Bolt / Baut Setelan Penahan SB10D", spec: "Baut Pengatur Jarak Resistance Bar SB10D", price: "Mulai dari Rp 60.000" },
+      { name: "Discharge Chute / Lidah Keluar Beras SB10D", spec: "Plat Penyalur Beras Bersih Anti Karat SB10D", price: "Mulai dari Rp 110.000" },
+      { name: "Dust Collector Pipe / Pipa Siklon Dedak SB10D", spec: "Pipa Penghubung Blower ke Siklon SB10D", price: "Mulai dari Rp 245.000" },
+      { name: "Lock Nut / Mur Pengunci As Polisher SB10D", spec: "Mur Baja Drat Presisi Pengunci Ujung As SB10D", price: "Mulai dari Rp 50.000" }
+    ];
+
+    SB10D_ITEMS.forEach((item, idx) => {
+      const num = idx + 1;
+      PRODUCTS.push({
+        id: `sb10d-${num}`,
+        name: item.name,
+        categoryKey: "sparepart-sb10d",
+        categoryLabel: "SPAREPART SB10D",
+        badgeClass: "mesin",
+        brandType: "cva",
+        brandLabel: "CV Narendra",
+        shortSpec: item.spec,
+        price: item.price,
+        featured: false,
+        image: `images/sb10d-${num}.jpg`,
+        description: `Suku cadang ${item.name} untuk perawatan dan penggantian komponen mesin penggilingan padi SB10D. Presisi standar dan siap langsung dipasang.`,
+        specs: {
+          "Penyedia": "CV Narendra Indonesia",
+          "Kategori": "SPAREPART SB10D",
+          "Spesifikasi": item.spec,
+          "Ketersediaan": "Ready Stock Eceran & Grosir"
+        }
+      });
+    });
+
     /* =====================================================================
-       DATA 12 ULASAN PELANGGAN (DENGAN FOTO PROFIL LOKAL)
+       DATA 12 ULASAN PELANGGAN (images/review-1.jpg s/d images/review-12.jpg)
        ===================================================================== */
     const REVIEWS = [
       {
+        id: "rev-1",
         author: "Bpk. Hendra Wijaya",
         initials: "HW",
         avatar: "images/review-1.jpg",
@@ -3368,24 +3424,27 @@
         quote: "Geomembran HDPE 500 micron-nya tebal dan tidak mudah sobek saat dipasang di tambak udang kami. Admin WA membantu hitung kebutuhan luas kolam dengan jelas."
       },
       {
+        id: "rev-2",
         author: "Bpk. Slamet Riyadi",
         initials: "SR",
         avatar: "images/review-2.jpg",
         role: "Ketua Gapoktan, Malang",
         product: "Cultivator Mini 7 HP",
         rating: 5,
-        quote: "Pesan cultivator dan pompa irigasi sekaligus untuk kelompok tani. Unit original bergaransi, surat garansi dan nota CV Narendra Indonesia lengkap, pengiriman tepat waktu."
+        quote: "Pesan cultivator dan pompa irigasi sekaligus untuk kelompok tani. Unit original bergaransi, nota resmi CV Narendra Indonesia lengkap, dan pengiriman tepat waktu."
       },
       {
+        id: "rev-3",
         author: "Ibu Ratna Sari",
         initials: "RS",
         avatar: "images/review-3.jpg",
-        role: "Pembudidaya Lele, Kediri",
-        product: "Terpal Kolam Bulat Bioflok A12",
+        role: "Pengusaha Penggilingan, Kediri",
+        product: "Rubber Roll Giling Gabah 6 Inch",
         rating: 5,
-        quote: "Terpal kolam bioflok dan paranetnya rapi, sambungan kuat. Mudah karena bisa konsultasi ukuran dulu di WA lalu pesan eceran lewat Shopee."
+        quote: "Rubber roll 6 inch-nya awet dan pengupasan gabah lebih bersih. Enaknya bisa konsultasi stok dulu di WA lalu pesan eceran lewat Shopee."
       },
       {
+        id: "rev-4",
         author: "Mas Dimas Pratama",
         initials: "DP",
         avatar: "images/review-4.jpg",
@@ -3395,6 +3454,7 @@
         quote: "Mesin chopper pencacah rumputnya awet dipakai tiap hari untuk pakan sapi. Respon purna jual CV Narendra Indonesia ramah dan jelas."
       },
       {
+        id: "rev-5",
         author: "Bpk. Agus Santoso",
         initials: "AS",
         avatar: "images/review-5.jpg",
@@ -3404,91 +3464,113 @@
         quote: "Sudah beberapa kali repeat order mulsa. Plastiknya ulet saat ditarik di bedengan dan tidak mudah getas terkena panas matahari."
       },
       {
+        id: "rev-6",
         author: "Ibu Siti Aminah",
         initials: "SA",
         avatar: "images/review-6.jpg",
         role: "Pengusaha Hidroponik, Batu",
         product: "Plastik UV Greenhouse 200 Micron",
         rating: 5,
-        quote: "Plastik UV 200 micron bening dan kuat menahan angin di daerah dataran tinggi. Pengiriman dari Sidoarjo ke Batu aman dan rapi."
+        quote: "Plastik UV 200 micron bening dan kuat menahan angin di daerah dataran tinggi. Pengiriman dari Sidoarjo ke Batu aman dan tepat waktu."
       },
       {
-        author: "Bpk. Sutrisno",
-        initials: "ST",
-        avatar: "images/review-7.jpg",
-        role: "Pemilik Penggilingan Padi, Ngawi",
-        product: "Rubber Roll Giling Gabah 6 Inch",
-        rating: 5,
-        quote: "Karet rubber roll-nya awet dan tidak cepat panas saat giling gabah seharian. Hasil beras utuh lebih banyak dan minim patah."
-      },
-      {
-        author: "Bpk. Eko Prasetyo",
-        initials: "EP",
-        avatar: "images/review-8.jpg",
-        role: "Pengusaha Rice Mill, Lamongan",
-        product: "Saringan Hexagonal & Ulir SB10D",
-        rating: 5,
-        quote: "Suku cadang SB10D lengkap banget di sini. Kemarin pesan saringan hexagonal, ulir, dan pisau tahanan, semuanya pas dipasang tanpa perlu ubahan."
-      },
-      {
-        author: "Bpk. Mulyono",
-        initials: "ML",
-        avatar: "images/review-9.jpg",
-        role: "Pengelola Selepan Padi, Bojonegoro",
-        product: "Sparepart KB40 Satake AGR",
-        rating: 5,
-        quote: "Susah cari screen poles KB40 yang presisi, untung ketemu CV Narendra Indonesia. Pengiriman cepat dan dikemas rapi pakai peti kayu."
-      },
-      {
+        id: "rev-7",
         author: "Bpk. Wahyu Hidayat",
         initials: "WH",
-        avatar: "images/review-10.jpg",
-        role: "Teknisi Mesin Tani, Jember",
-        product: "As Utama & Gear Set PK HU",
+        avatar: "images/review-7.jpg",
+        role: "Pemilik Penggilingan Padi, Jombang",
+        product: "Screen & Bearing Case SB10D",
         rating: 5,
-        quote: "Material baja as dan gear PK HU sangat kokoh. Admin paham spesifikasi teknis, jadi tidak salah kirim tipe suku cadang."
+        quote: "Sparepart SB10D lengkap banget di sini. Beli saringan, ring 248, sama bearing case langsung pas dipasang tanpa perlu ubah dudukan."
       },
       {
-        author: "Bpk. Bambang Supriyadi",
-        initials: "BS",
-        avatar: "images/review-11.jpg",
-        role: "Pengusaha Padi, Madiun",
+        id: "rev-8",
+        author: "Bpk. Mulyono",
+        initials: "ML",
+        avatar: "images/review-8.jpg",
+        role: "Pengelola Huller Padi, Nganjuk",
+        product: "Sparepart KB40 Satake AGR",
+        rating: 5,
+        quote: "Batu poles dan saringan KB40 kualitasnya bagus, hasil beras jadi lebih jernih. Pengemasan rapi pakai kardus tebal jadi aman sampai tujuan."
+      },
+      {
+        id: "rev-9",
+        author: "Bpk. Joko Susilo",
+        initials: "JS",
+        avatar: "images/review-9.jpg",
+        role: "Pengusaha Penggilingan, Lamongan",
+        product: "Gear Set Pecah Kulit PK HU",
+        rating: 5,
+        quote: "Ganti gear set dan as utama PK HU dari CV Narendra Indonesia, suara mesin kembali halus. Pengiriman kargo cepat dan admin responsif."
+      },
+      {
+        id: "rev-10",
+        author: "Bpk. Arif Rahman",
+        initials: "AR",
+        avatar: "images/review-10.jpg",
+        role: "Ketua Poktan, Mojokerto",
         product: "Mesin Perontok Padi Power Thresher",
         rating: 5,
-        quote: "Sudah dipakai panen dua musim, mesin perontok padinya stabil dan hasil gabah bersih. Nota resmi dan layanan purna jualnya memuaskan."
+        quote: "Power thresher langsung dipakai panen minggu kemarin, gabah bersih dan kerja petani jauh lebih cepat. Terima kasih pelayanan terbaiknya."
       },
       {
-        author: "Bpk. Rudi Hartono",
-        initials: "RH",
-        avatar: "images/review-12.jpg",
-        role: "Mitra Penggilingan, Mojokerto",
+        id: "rev-11",
+        author: "Ibu Endang Lestari",
+        initials: "EL",
+        avatar: "images/review-11.jpg",
+        role: "Distributor Alat Tani, Madiun",
         product: "Sparepart HC600 & ARM1000",
         rating: 5,
-        quote: "Pesan borongan sparepart HC600 dan saringan ARM1000 lewat WA dapat harga grosir yang bersahabat. Pengiriman kargo sampai dengan aman."
+        quote: "Sudah langganan ambil sparepart HC600 dan ARM1000 untuk stok toko. Harga grosir bersaing dan ketersediaan barang selalu terjamin."
+      },
+      {
+        id: "rev-12",
+        author: "Bpk. Eko Prasetyo",
+        initials: "EP",
+        avatar: "images/review-12.jpg",
+        role: "Petani & Petambak, Gresik",
+        product: "Mesin Pompa Air Irigasi 3 Inch",
+        rating: 5,
+        quote: "Pompa 3 inch semburannya kencang buat isi air tambak maupun sawah. Mesin gampang distarter dan irit bahan bakar."
       }
     ];
+
+    /* =====================================================================
+       HELPER: AMBIL 4 PATH GAMBAR DETAIL DARI PATH GAMBAR UTAMA
+       Contoh: images/plastik-1.jpg -> plastik-1-detail.jpg, -lahan.jpg, -kirim.jpg
+       ===================================================================== */
+    function getDetailImages(mainImagePath) {
+      const dotIdx = mainImagePath.lastIndexOf('.');
+      const base = dotIdx > -1 ? mainImagePath.slice(0, dotIdx) : mainImagePath;
+      const ext = dotIdx > -1 ? mainImagePath.slice(dotIdx) : '.jpg';
+      return [
+        { label: "Foto Utama", src: mainImagePath },
+        { label: "Detail Produk", src: `${base}-detail${ext}` },
+        { label: "Penggunaan", src: `${base}-lahan${ext}` },
+        { label: "Pengiriman", src: `${base}-kirim${ext}` }
+      ];
+    }
 
     /* =====================================================================
        TEMPLATE PESAN WHATSAPP OTOMATIS
        ===================================================================== */
     function buildWaLink(productName = "", categoryLabel = "") {
-      let text = `Halo Admin ${CONFIG.companyName}, saya ingin konsultasi mengenai produk mesin pertanian dan plastik tambak.`;
+      let text = `Halo Admin ${CONFIG.companyName}, saya ingin bertanya mengenai produk mesin pertanian, sparepart, atau plastik tambak.`;
       if (productName) {
-        text = `Halo Admin ${CONFIG.companyName}, saya tertarik dan ingin memesan/bertanya mengenai produk:\n- Nama Produk: ${productName}\n- Kategori: ${categoryLabel}\n\nApakah stok tersedia?`;
+        text = `Halo Admin ${CONFIG.companyName}, saya ingin memesan atau bertanya mengenai produk berikut:\n- Nama Produk: ${productName}\n- Kategori: ${categoryLabel}\n\nApakah stok saat ini tersedia?`;
       }
       return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
     }
 
     /* =====================================================================
-       RENDER KARTU PRODUK
+       RENDER KARTU PRODUK (Menerapkan images/nama-file.jpg)
        ===================================================================== */
     function createProductCardHTML(p) {
       const waUrl = buildWaLink(p.name, p.categoryLabel);
-      const badgeClass = p.categoryKey === "plastik-pertanian" ? "plastik" : "mesin";
       return `
         <article class="product-card">
           <div class="product-thumb">
-            <span class="badge-cat ${badgeClass}">${p.categoryLabel}</span>
+            <span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span>
             <span class="badge-brand ${p.brandType}">${p.brandLabel}</span>
             <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${p.image}')" />
           </div>
@@ -3577,13 +3659,13 @@
     }
 
     function moveCarouselTo(idx, animate = true) {
+      const track = document.getElementById("featured-track");
+      if (!track) return;
       const maxIdx = getMaxIndex();
       if (idx < 0) idx = maxIdx;
       if (idx > maxIdx) idx = 0;
       carouselState.index = idx;
 
-      const track = document.getElementById("featured-track");
-      if (!track) return;
       track.classList.toggle("is-dragging", !animate);
       const offset = -(idx * getSlideStepPx());
       carouselState.prevTranslate = offset;
@@ -3618,17 +3700,14 @@
       const wrapper = document.getElementById("featured-carousel");
       const viewport = document.getElementById("carousel-viewport");
       const track = document.getElementById("featured-track");
-      const prevBtn = document.getElementById("carousel-prev");
-      const nextBtn = document.getElementById("carousel-next");
+      if (!wrapper || !viewport || !track) return;
 
-      if (!wrapper || !viewport || !track || !prevBtn || !nextBtn) return;
-
-      prevBtn.addEventListener("click", () => {
+      document.getElementById("carousel-prev").addEventListener("click", () => {
         moveCarouselTo(carouselState.index - 1);
         restartCarouselAuto();
       });
 
-      nextBtn.addEventListener("click", () => {
+      document.getElementById("carousel-next").addEventListener("click", () => {
         moveCarouselTo(carouselState.index + 1);
         restartCarouselAuto();
       });
@@ -3680,14 +3759,14 @@
     }
 
     /* =====================================================================
-       RENDER ULASAN PELANGGAN (Home: Vertical Marquee, About: Horizontal Marquee)
+       RENDER ULASAN PELANGGAN (Beranda: Vertikal, Tentang Kami: Horizontal)
        ===================================================================== */
     function renderReviews() {
       const starStr = (n) => "&#9733;".repeat(n);
 
       const homeTrack = document.getElementById("home-reviews-track");
       if (homeTrack) {
-        const homeCardsHTML = REVIEWS.map(r => `
+        const cardsHTML = REVIEWS.map(r => `
           <div class="v-review-slide">
             <article class="review-card">
               <div class="review-meta">
@@ -3708,12 +3787,11 @@
           </div>
         `).join("");
 
-        // Duplikasi 1x untuk animasi vertical marquee tanpa putus
-        homeTrack.innerHTML = homeCardsHTML + homeCardsHTML;
+        homeTrack.innerHTML = cardsHTML + cardsHTML;
       }
 
-      const aboutGrid = document.getElementById("about-reviews-grid");
-      if (aboutGrid) {
+      const aboutTrack = document.getElementById("about-reviews-track");
+      if (aboutTrack) {
         const aboutCardsHTML = REVIEWS.map(r => `
           <div class="h-review-slide">
             <article class="review-card">
@@ -3734,8 +3812,8 @@
           </div>
         `).join("");
 
-        // Duplikasi 1x untuk animasi horizontal marquee tanpa putus
-        aboutGrid.innerHTML = aboutCardsHTML + aboutCardsHTML;
+        // Duplikasi 1x untuk animasi geser otomatis ke samping tanpa putus
+        aboutTrack.innerHTML = aboutCardsHTML + aboutCardsHTML;
       }
     }
 
@@ -3753,14 +3831,22 @@
     }
 
     /* =====================================================================
-       NAVIGASI 4 HALAMAN & STATE FILTER KATALOG
+       NAVIGASI 4 HALAMAN & STATE KATALOG (FILTER, SORT, SEARCH, PAGINASI)
        ===================================================================== */
     let currentFilter = "semua";
+    let currentSort = "populer";
+    let currentCatalogPage = 1;
+    const ITEMS_PER_PAGE = 25;
 
     function navigateTo(pageKey, scrollToTop = true) {
-      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".page-section").forEach(sec => {
+        sec.classList.remove("active");
+      });
+
       const target = document.getElementById(`page-${pageKey}`);
-      if (target) target.classList.add("active");
+      if (target) {
+        target.classList.add("active");
+      }
 
       const activeNavKey = pageKey === "detail" ? "katalog" : pageKey;
       document.querySelectorAll(".nav-link").forEach(link => {
@@ -3791,13 +3877,64 @@
       navigateTo("katalog");
     }
 
+    function parsePriceNumber(priceStr) {
+      const num = parseInt((priceStr || "").replace(/[^0-9]/g, ""), 10);
+      return Number.isNaN(num) ? 0 : num;
+    }
+
     function setCategoryFilter(categoryKey) {
-      currentFilter = categoryKey;
-      const selectEl = document.getElementById("catalog-category-select");
-      if (selectEl && selectEl.value !== categoryKey) {
-        selectEl.value = categoryKey;
+      currentFilter = categoryKey || "semua";
+      currentCatalogPage = 1;
+      document.querySelectorAll(".sidebar-cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === currentFilter);
+      });
+      renderCatalog();
+    }
+
+    function setSortMode(mode) {
+      currentSort = mode;
+      currentCatalogPage = 1;
+      document.querySelectorAll(".sort-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.sort === mode);
+      });
+      const priceSel = document.getElementById("catalog-price-sort");
+      if (priceSel) {
+        priceSel.value = "";
+        priceSel.classList.remove("active");
       }
       renderCatalog();
+    }
+
+    function setPriceSort(val) {
+      const priceSel = document.getElementById("catalog-price-sort");
+      if (!val) {
+        setSortMode("populer");
+        return;
+      }
+      currentSort = val;
+      currentCatalogPage = 1;
+      document.querySelectorAll(".sort-btn").forEach(btn => btn.classList.remove("active"));
+      if (priceSel) priceSel.classList.add("active");
+      renderCatalog();
+    }
+
+    function handleCatalogSearch() {
+      currentCatalogPage = 1;
+      renderCatalog();
+    }
+
+    function changeCatalogPage(delta) {
+      goToCatalogPage(currentCatalogPage + delta);
+    }
+
+    function goToCatalogPage(pageNum) {
+      currentCatalogPage = pageNum;
+      renderCatalog();
+      const topbar = document.querySelector(".catalog-layout");
+      if (topbar) {
+        const y = topbar.getBoundingClientRect().top + window.pageYOffset - 102;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
     }
 
     function renderCatalog() {
@@ -3814,22 +3951,54 @@
         return matchCat && matchSearch;
       });
 
+      const sorted = [...filtered];
+      if (currentSort === "terbaru") {
+        sorted.reverse();
+      } else if (currentSort === "terlaris") {
+        sorted.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      } else if (currentSort === "harga-asc") {
+        sorted.sort((a, b) => parsePriceNumber(a.price) - parsePriceNumber(b.price));
+      } else if (currentSort === "harga-desc") {
+        sorted.sort((a, b) => parsePriceNumber(b.price) - parsePriceNumber(a.price));
+      }
+
       const grid = document.getElementById("catalog-grid");
       const countEl = document.getElementById("catalog-count");
+      const bottomPager = document.getElementById("catalog-pagination");
       if (!grid || !countEl) return;
-      countEl.textContent = `Menampilkan ${filtered.length} produk`;
 
-      if (filtered.length === 0) {
+      const totalPages = Math.max(1, Math.ceil(sorted.length / ITEMS_PER_PAGE));
+      if (currentCatalogPage > totalPages) currentCatalogPage = totalPages;
+      if (currentCatalogPage < 1) currentCatalogPage = 1;
+      countEl.textContent = `Menampilkan ${sorted.length} produk`;
+
+      if (sorted.length === 0) {
         grid.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
             <strong style="color: var(--teal-deep);">Produk tidak ditemukan.</strong>
-            <p style="margin-top: 6px; font-size: 0.88rem;">Coba kata kunci lain atau pilih kategori "Semua Produk".</p>
+            <p style="margin-top: 6px; font-size: 0.88rem;">Silakan ubah kata kunci pencarian atau pilih kategori "Semua Produk".</p>
           </div>
         `;
+        if (bottomPager) bottomPager.innerHTML = "";
         return;
       }
 
-      grid.innerHTML = filtered.map(createProductCardHTML).join("");
+      const startIdx = (currentCatalogPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = sorted.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+      grid.innerHTML = pageItems.map(createProductCardHTML).join("");
+
+      if (bottomPager) {
+        if (totalPages <= 1) {
+          bottomPager.innerHTML = "";
+        } else {
+          let html = `<button type="button" class="page-num-btn" ${currentCatalogPage <= 1 ? "disabled" : ""} onclick="changeCatalogPage(-1)">&lsaquo;</button>`;
+          for (let i = 1; i <= totalPages; i++) {
+            html += `<button type="button" class="page-num-btn ${i === currentCatalogPage ? "active" : ""}" onclick="goToCatalogPage(${i})">${i}</button>`;
+          }
+          html += `<button type="button" class="page-num-btn" ${currentCatalogPage >= totalPages ? "disabled" : ""} onclick="changeCatalogPage(1)">&rsaquo;</button>`;
+          bottomPager.innerHTML = html;
+        }
+      }
     }
 
     /* =====================================================================
@@ -3846,23 +4015,21 @@
       const specRows = Object.entries(p.specs)
         .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
         .join("");
+      const galleryItems = getDetailImages(p.image);
 
-      const galleryFiles = p.gallery || [p.image, p.image, p.image, p.image];
-      const thumbLabels = ["Foto Utama", "Detail Bahan", "Aplikasi Lahan", "Pengiriman"];
-      const thumbsHTML = galleryFiles.map((file, idx) => `
-        <button class="gallery-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchDetailThumb('${p.id}', ${idx}, this)">
+      const thumbsHTML = galleryItems.map((imgObj, idx) => `
+        <button class="gallery-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchDetailThumb('${imgObj.src}', '${p.name.replace(/'/g, "\\'")}', this)">
           <div class="gallery-thumb-media">
-            <img src="${file}" alt="${thumbLabels[idx]}" onerror="replaceWithFilePlaceholder(this, '${file}')" />
+            <img src="${imgObj.src}" alt="${imgObj.label}" onerror="replaceWithFilePlaceholder(this, '${imgObj.src}', 'logo')" />
           </div>
-          <span class="gallery-thumb-label">${thumbLabels[idx]}</span>
+          <span class="gallery-thumb-label">${imgObj.label}</span>
         </button>
       `).join("");
 
-      const badgeClass = p.categoryKey === "plastik-pertanian" ? "plastik" : "mesin";
       const detailHTML = `
         <div>
           <div id="detail-main-visual" class="gallery-main">
-            <img src="${galleryFiles[0]}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${galleryFiles[0]}')" />
+            <img src="${galleryItems[0].src}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${galleryItems[0].src}')" />
           </div>
           <div class="gallery-thumbs">
             ${thumbsHTML}
@@ -3871,12 +4038,12 @@
 
         <div>
           <div class="detail-badges">
-            <span class="badge-cat ${badgeClass}">${p.categoryLabel}</span>
+            <span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span>
             <span class="badge-brand ${p.brandType}">${p.brandLabel}</span>
           </div>
           <h1 class="detail-title">${p.name}</h1>
           <div class="detail-price">${p.price}</div>
-          <p class="detail-price-note">*Untuk pemesanan grosir atau pengiriman gabungan, silakan hubungi admin WhatsApp.</p>
+          <p class="detail-price-note">*Hubungi admin WhatsApp untuk penawaran harga partai besar dan pengaturan pengiriman.</p>
           <p class="detail-desc">${p.description}</p>
 
           <table class="spec-table">
@@ -3886,7 +4053,7 @@
           <div class="detail-cta-stack">
             <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary detail-cta-main">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              <span>Pesan / Minta Penawaran via WhatsApp</span>
+              Pesan / Minta Penawaran via WhatsApp
             </a>
             <div class="detail-cta-market">
               <a href="${CONFIG.shopeeStoreUrl}" target="_blank" rel="noopener" class="btn btn-shopee">
@@ -3906,17 +4073,13 @@
       navigateTo("detail");
     }
 
-    function switchDetailThumb(productId, variant, btnEl) {
-      const p = PRODUCTS.find(item => item.id === productId);
-      if (!p) return;
-      const galleryFiles = p.gallery || [p.image];
-      const selectedFile = galleryFiles[variant] || p.image;
+    function switchDetailThumb(filePath, altText, btnEl) {
       const mainEl = document.getElementById("detail-main-visual");
       if (mainEl) {
-        mainEl.innerHTML = `<img src="${selectedFile}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${selectedFile}')" />`;
+        mainEl.innerHTML = `<img src="${filePath}" alt="${altText}" onerror="replaceWithFilePlaceholder(this, '${filePath}')" />`;
       }
       document.querySelectorAll(".gallery-thumb-btn").forEach(b => b.classList.remove("active"));
-      btnEl.classList.add("active");
+      if (btnEl) btnEl.classList.add("active");
     }
 
     /* =====================================================================
@@ -3960,8 +4123,10 @@
       setHref("tiktok-section-btn", CONFIG.tiktokUrl);
       ["hdr-shopee", "cta-shopee", "cnt-shopee", "ftr-shopee"].forEach(id => setHref(id, CONFIG.shopeeStoreUrl));
       ["hdr-tiktok", "cta-tiktok", "cnt-tiktok", "ftr-tiktok"].forEach(id => setHref(id, CONFIG.tiktokStoreUrl));
-      document.querySelectorAll(".ig-card:not(.tiktok-card)").forEach(card => card.href = CONFIG.instagramUrl);
-      document.querySelectorAll(".ig-card.tiktok-card").forEach(card => card.href = CONFIG.tiktokUrl);
+
+      document.querySelectorAll(".ig-card").forEach(card => {
+        card.href = card.dataset.social === "tiktok" ? CONFIG.tiktokUrl : CONFIG.instagramUrl;
+      });
     }
 
     window.addEventListener("DOMContentLoaded", () => {
