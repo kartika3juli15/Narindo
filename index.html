@@ -6,7 +6,7 @@
   <title>Narendra Indonesia (Narindo)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- =====================================================================
        FUNGSI PLACEHOLDER GAMBAR LOKAL (Dimuat di <head> agar siap sebelum <img>)
@@ -44,24 +44,24 @@
        ===================================================================== -->
   <style>
     :root {
-      /* Palet Warna Utama */
-      --teal-deep: #1A4B56;                   /* Primary Blue: H1/H2, outline */
-      --footer-dark: #12343B;                 /* Warna latar footer gelap */
-      --green-agri: #6E9B14;                  /* Primary Green: CTA utama, Pesan WA, tab aktif */
-      --green-forest: #243B0B;                /* Dark Contrast: Hover tombol hijau */
-      --green-meadow: #688557;                /* Secondary Green: Mesin Pertanian */
-      --aqua-tambak: #4AB8C6;                 /* Secondary Blue: Plastik & Tambak, aksen */
-      --sage-soft: #EDF2E8;                   /* Soft Sage Tint: Trust Bar & Review */
-      --sage-border: rgba(171, 190, 153, 0.55);
+      /* Palet Warna Utama (Mughal Green, Prussian Blue, Teal Blue, Pastel Blue, Light Silver) */
+      --teal-deep: #103A57;                   /* Prussian Blue: H1/H2, outline */
+      --footer-dark: #103A57;                 /* Prussian Blue: Latar footer gelap */
+      --green-agri: #366B2B;                  /* Mughal Green: CTA utama, Pesan WA, tab aktif */
+      --green-forest: #24481D;                /* Mughal Green Gelap: Hover tombol hijau */
+      --green-meadow: #307B8E;                /* Teal Blue: Secondary accent */
+      --aqua-tambak: #307B8E;                 /* Teal Blue: Plastik & Tambak, aksen */
+      --sage-soft: #CEE5D6;                   /* Light Silver: Trust Bar & Review */
+      --sage-border: rgba(169, 211, 197, 0.85); /* Pastel Blue border */
       --wheat-warm: #E0B87E;                  /* Warm Wheat / Gold: Bintang & highlight */
-      --lime-accent: #D5DC66;                 /* Highlight aksen terang */
+      --lime-accent: #A9D3C5;                 /* Pastel Blue: Highlight aksen terang */
 
       /* Warna Netral */
       --white: #FFFFFF;
-      --bg-mist: #F7FAF8;
-      --text-main: #1F2F33;
-      --text-muted: #5A6E73;
-      --border-light: #E2ECEA;
+      --bg-mist: #F4F9F6;
+      --text-main: #103A57;
+      --text-muted: #4A6A74;
+      --border-light: #D4E6DC;
 
       /* Warna Kanal Eksternal */
       --wa-color: #25D366;
@@ -71,8 +71,8 @@
 
       /* Sudut Kotak Tegas (2px) & Shadow */
       --radius: 2px;
-      --shadow-sm: 0 2px 10px rgba(26, 75, 86, 0.06);
-      --shadow-md: 0 8px 24px rgba(26, 75, 86, 0.10);
+      --shadow-sm: 0 2px 10px rgba(16, 58, 87, 0.06);
+      --shadow-md: 0 8px 24px rgba(16, 58, 87, 0.10);
       --transition: all 0.25s ease;
     }
 
@@ -87,11 +87,15 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-mist);
       color: var(--text-main);
       line-height: 1.6;
       overflow-x: clip;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
     }
 
     h1, h2, h3 {
@@ -209,6 +213,7 @@
     .btn-primary {
       background-color: var(--green-agri);
       color: var(--white);
+      border-radius: 8px;
     }
 
     .btn-primary:hover {
@@ -220,6 +225,7 @@
       border: 1.5px solid var(--teal-deep);
       color: var(--teal-deep);
       background-color: var(--white);
+      border-radius: 8px;
     }
 
     .btn-outline-teal:hover {
@@ -470,10 +476,11 @@
 
     .section-eyebrow {
       display: inline-block;
-      font-size: 0.78rem;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       color: var(--aqua-tambak);
       margin-bottom: 6px;
     }
@@ -595,15 +602,20 @@
     }
 
     .trust-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius);
+      width: auto;
+      height: auto;
+      border-radius: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background-color: rgba(74, 184, 198, 0.14);
-      color: var(--teal-deep);
+      background-color: transparent;
+      color: var(--green-agri);
+    }
+
+    .trust-icon svg {
+      width: 34px;
+      height: 34px;
     }
 
     .trust-item h4 {
@@ -646,16 +658,16 @@
     }
 
     .category-card.mesin {
-      background-color: #243B0B;
+      background-color: #366B2B;
       background-image:
-        linear-gradient(135deg, rgba(36, 59, 11, 0.48) 0%, rgba(104, 133, 87, 0.34) 100%),
+        linear-gradient(135deg, rgba(54, 107, 43, 0.48) 0%, rgba(16, 58, 87, 0.34) 100%),
         url('images/kategori-mesin.jpg');
     }
 
     .category-card.plastik {
-      background-color: #1A4B56;
+      background-color: #103A57;
       background-image:
-        linear-gradient(135deg, rgba(26, 75, 86, 0.48) 0%, rgba(74, 184, 198, 0.34) 100%),
+        linear-gradient(135deg, rgba(16, 58, 87, 0.48) 0%, rgba(48, 123, 142, 0.34) 100%),
         url('images/kategori-plastik.jpeg');
     }
 
@@ -733,6 +745,20 @@
       font-size: 0.9rem;
       color: var(--lime-accent);
       align-self: flex-end;
+      padding: 9px 18px;
+      background: rgba(18, 52, 59, 0.55);
+      border: 1.5px solid rgba(213, 220, 102, 0.75);
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: var(--transition);
+    }
+
+    .category-card:hover .category-cta {
+      background-color: var(--green-agri);
+      border-color: var(--green-agri);
+      color: var(--white);
+      transform: translateX(3px);
     }
 
     /* 4. Produk Unggulan (Carousel Interaktif) */
@@ -920,11 +946,12 @@
     }
 
     .product-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
       color: var(--teal-deep);
-      line-height: 1.35;
+      line-height: 1.38;
+      letter-spacing: 0.01em;
       margin-bottom: 6px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -944,11 +971,13 @@
     }
 
     .product-price {
-      font-size: 0.88rem;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--green-agri);
       margin-top: auto;
       margin-bottom: 12px;
+      letter-spacing: -0.01em;
     }
 
     .product-actions {
@@ -1194,13 +1223,19 @@
     }
 
     .verified-badge {
-      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--green-meadow);
-      background-color: var(--sage-soft);
-      padding: 4px 10px;
-      border-radius: var(--radius);
+      color: #0D9488;
+      background-color: transparent;
+      padding: 0;
       white-space: nowrap;
+    }
+
+    .verified-badge svg {
+      flex-shrink: 0;
     }
 
     .review-stars {
@@ -1221,11 +1256,25 @@
     /* ==================== PAGE 2: KATALOG PRODUK ==================== */
     .page-header-strip {
       position: relative;
-      background-color: #1A4B56;
+      background-color: #103A57;
       background-size: cover;
       background-position: center;
       color: var(--white);
       padding: 132px 0 50px;
+    }
+
+    .page-header-strip.header-katalog {
+      background-image:
+        linear-gradient(135deg, rgba(16, 58, 87, 0.45) 0%, rgba(48, 123, 142, 0.32) 100%),
+        url('images/banner-katalog.jpg'),
+        linear-gradient(135deg, #103A57 0%, #307B8E 100%);
+    }
+
+    .page-header-strip.header-tentang {
+      background-image:
+        linear-gradient(135deg, rgba(16, 58, 87, 0.45) 0%, rgba(48, 123, 142, 0.32) 100%),
+        url('images/banner-tentang.jpg'),
+        linear-gradient(135deg, #103A57 0%, #307B8E 100%);
     }
 
     .page-header-strip.header-katalog {
@@ -2057,18 +2106,18 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      background-color: var(--green-agri);
+      background-color: var(--wa-color);
       color: var(--white);
       padding: 12px 20px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.88rem;
-      box-shadow: 0 10px 26px rgba(36, 59, 11, 0.32);
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38);
       transition: var(--transition);
     }
 
     .floating-wa:hover {
-      background-color: var(--green-forest);
+      background-color: #1EBE5D;
       transform: translateY(-2px);
     }
 
@@ -2278,7 +2327,6 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">Kategori Produk</span>
               <h2 class="section-title">Lini Produk Utama Kami</h2>
             </div>
           </div>
@@ -2324,7 +2372,6 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">Katalog Pilihan</span>
               <h2 class="section-title">Produk Unggulan Kami</h2>
               <p class="section-desc">Pilihan unit mesin pertanian, suku cadang, dan perlengkapan plastik tambak yang paling sering dipesan oleh pelanggan kami.</p>
             </div>
@@ -2356,8 +2403,7 @@
         <div class="container">
           <div class="section-header-inline">
             <div>
-              <span class="section-eyebrow">Testimoni</span>
-              <h2 class="section-title">Ulasan Pelanggan</h2>
+              <h2 class="section-title">Testimoni Ulasan Pelanggan</h2>
             </div>
             <button class="btn btn-outline-teal" onclick="goToAboutReviews()">Detail &rarr;</button>
           </div>
@@ -2373,7 +2419,6 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">Dokumentasi Lapangan</span>
               <h2 class="section-title">Aktivitas Media Sosial</h2>
               <p class="section-desc">Dokumentasi pengiriman barang, pemasangan plastik tambak, dan uji coba alat di lokasi melalui Instagram dan TikTok resmi kami.</p>
             </div>
@@ -2467,13 +2512,13 @@
               <div class="sidebar-cat-list" id="sidebar-cat-list">
                 <button type="button" class="sidebar-cat-btn active" data-cat="semua" onclick="setCategoryFilter('semua')">Semua Produk</button>
                 <button type="button" class="sidebar-cat-btn" data-cat="plastik-pertanian" onclick="setCategoryFilter('plastik-pertanian')">PLASTIK PERTANIAN</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="rubber-roll" onclick="setCategoryFilter('rubber-roll')">RUBBER ROLL GILING GABAH</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-arm1000" onclick="setCategoryFilter('sparepart-arm1000')">SPAREPART ARM1000</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-hc600" onclick="setCategoryFilter('sparepart-hc600')">SPAREPART HC600</button>
                 <button type="button" class="sidebar-cat-btn" data-cat="sparepart-kb40" onclick="setCategoryFilter('sparepart-kb40')">SPAREPART KB40 SATAKE AGR</button>
                 <button type="button" class="sidebar-cat-btn" data-cat="sparepart-pk-hu" onclick="setCategoryFilter('sparepart-pk-hu')">SPAREPART PK HU</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-arm1000" onclick="setCategoryFilter('sparepart-arm1000')">SPAREPART ARM1000</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="unit-komersial" onclick="setCategoryFilter('unit-komersial')">UNIT KOMERSIAL</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-hc600" onclick="setCategoryFilter('sparepart-hc600')">SPAREPART HC600</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="rubber-roll" onclick="setCategoryFilter('rubber-roll')">RUBBER ROLL GILING GABAH</button>
                 <button type="button" class="sidebar-cat-btn" data-cat="sparepart-sb10d" onclick="setCategoryFilter('sparepart-sb10d')">SPAREPART SB10D</button>
+                <button type="button" class="sidebar-cat-btn" data-cat="unit-komersial" onclick="setCategoryFilter('unit-komersial')">UNIT KOMERSIAL</button>
               </div>
 
               <span id="catalog-count" class="catalog-count">Menampilkan 61 produk</span>
@@ -2595,7 +2640,6 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">Testimoni</span>
               <h2 class="section-title">Ulasan Pelanggan Kami</h2>
               <p class="section-desc">Pengalaman petani, peternak, pengelola penggilingan padi, dan petambak yang bertransaksi melalui WhatsApp serta toko resmi CV Narendra Indonesia.</p>
             </div>
@@ -4323,7 +4367,13 @@
                     <div class="review-info">${r.role} &bull; ${r.product}</div>
                   </div>
                 </div>
-                <span class="verified-badge">&#10003; Terverifikasi</span>
+                <span class="verified-badge">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#0D9488" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M8.5 12.5l2.3 2.3 4.7-5.1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Terverifikasi
+                </span>
               </div>
               <div class="review-stars">${starStr(r.rating)}</div>
               <p class="review-quote">"${r.quote}"</p>
@@ -4437,32 +4487,21 @@
         btn.classList.toggle("active", btn.dataset.cat === currentFilter);
       });
       renderCatalog();
+      const catalogLayout = document.querySelector(".catalog-layout");
+      const katalogPage = document.getElementById("page-katalog");
+      if (catalogLayout && katalogPage && katalogPage.classList.contains("active")) {
+        const y = catalogLayout.getBoundingClientRect().top + window.pageYOffset - 102;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
     }
 
-    function setSortMode(mode) {
-      currentSort = mode;
+    function setPriceSort(sortValue) {
+      currentSort = sortValue || "populer";
       currentCatalogPage = 1;
-      document.querySelectorAll(".sort-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.sort === mode);
-      });
-      const priceSel = document.getElementById("catalog-price-sort");
-      if (priceSel) {
-        priceSel.value = "";
-        priceSel.classList.remove("active");
+      const selectEl = document.getElementById("catalog-price-sort");
+      if (selectEl) {
+        selectEl.classList.toggle("active", Boolean(sortValue));
       }
-      renderCatalog();
-    }
-
-    function setPriceSort(val) {
-      const priceSel = document.getElementById("catalog-price-sort");
-      if (!val) {
-        setSortMode("populer");
-        return;
-      }
-      currentSort = val;
-      currentCatalogPage = 1;
-      document.querySelectorAll(".sort-btn").forEach(btn => btn.classList.remove("active"));
-      if (priceSel) priceSel.classList.add("active");
       renderCatalog();
     }
 
@@ -4471,18 +4510,18 @@
       renderCatalog();
     }
 
-    function changeCatalogPage(delta) {
-      goToCatalogPage(currentCatalogPage + delta);
-    }
-
     function goToCatalogPage(pageNum) {
       currentCatalogPage = pageNum;
       renderCatalog();
-      const topbar = document.querySelector(".catalog-layout");
-      if (topbar) {
-        const y = topbar.getBoundingClientRect().top + window.pageYOffset - 102;
+      const catalogLayout = document.querySelector(".catalog-layout");
+      if (catalogLayout) {
+        const y = catalogLayout.getBoundingClientRect().top + window.pageYOffset - 102;
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       }
+    }
+
+    function changeCatalogPage(delta) {
+      goToCatalogPage(currentCatalogPage + delta);
     }
 
     function renderCatalog() {
