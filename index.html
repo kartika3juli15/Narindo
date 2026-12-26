@@ -642,7 +642,7 @@
       background-color: #1A4B56;
       background-image:
         linear-gradient(135deg, rgba(26, 75, 86, 0.84) 0%, rgba(74, 184, 198, 0.74) 100%),
-        url('images/kategori-plastik.jpg');
+        url('images/kategori-plastik.jpeg');
     }
 
     .category-pill {
@@ -660,6 +660,41 @@
       font-size: 1.5rem;
       font-weight: 800;
       margin-bottom: 4px;
+    }
+
+    .category-card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .category-logo-box {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      background-color: rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .category-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .category-head-text h3 {
+      margin-bottom: 2px;
+    }
+
+    .category-head-text h4 {
+      margin-bottom: 0;
     }
 
     .category-card h4 {
@@ -2075,10 +2110,10 @@
        ===================================================================== -->
   <header class="site-header">
     <div class="header-inner">
-      <!-- Kiri: Logo CV (images/logo-cv.png) -->
+      <!-- Kiri: Logo CV (images/logo-cv.jpeg) -->
       <div class="brand-logo" onclick="navigateTo('beranda')">
         <div class="brand-logo-box">
-          <img src="images/logo-cv.png" alt="Logo CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv.png', 'logo')" />
+          <img src="images/logo-cv.jpeg" alt="Logo CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv.jpeg', 'logo')" />
         </div>
         <div class="brand-text-wrap">
           <span class="brand-name">CV Narendra Indonesia</span>
@@ -2200,18 +2235,32 @@
             <div class="category-card mesin" onclick="openCatalogWithFilter('unit-komersial')">
               <span class="bg-file-badge">images/kategori-mesin.jpg</span>
               <div>
-                <h3>Agro Abadi Teknik</h3>
-                <h4>Mesin Pertanian</h4>
+                <div class="category-card-head">
+                  <div class="category-logo-box">
+                    <img src="images/logo-agro.jpeg" alt="Logo Agro Abadi Teknik" onerror="replaceWithFilePlaceholder(this, 'images/logo-agro.jpeg', 'logo')" />
+                  </div>
+                  <div class="category-head-text">
+                    <h3>Agro Abadi Teknik</h3>
+                    <h4>Mesin Pertanian</h4>
+                  </div>
+                </div>
                 <p>Cultivator, perontok padi, pompa irigasi, mesin pecah kulit, rubber roll, serta suku cadang penggilingan padi bergaransi.</p>
               </div>
               <span class="category-cta">Lihat Kategori Mesin &rarr;</span>
             </div>
 
             <div class="category-card plastik" onclick="openCatalogWithFilter('plastik-pertanian')">
-              <span class="bg-file-badge">images/kategori-plastik.jpg</span>
+              <span class="bg-file-badge">images/kategori-plastik.jpeg</span>
               <div>
-                <h3>Nareplast</h3>
-                <h4>Plastik Pertanian &amp; Tambak</h4>
+                <div class="category-card-head">
+                  <div class="category-logo-box">
+                    <img src="images/logo-nareplast.jpeg" alt="Logo Nareplast" onerror="replaceWithFilePlaceholder(this, 'images/logo-nareplast.jpeg', 'logo')" />
+                  </div>
+                  <div class="category-head-text">
+                    <h3>Nareplast</h3>
+                    <h4>Plastik Pertanian &amp; Tambak</h4>
+                  </div>
+                </div>
                 <p>Geomembran HDPE tambak udang, plastik mulsa hitam perak, dan plastik UV greenhouse dengan standar ketebalan terukur.</p>
               </div>
               <span class="category-cta">Lihat Kategori Plastik &rarr;</span>
@@ -2525,7 +2574,7 @@
                 <a id="cnt-wa" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-badge">
-                      <img src="images/logo-wa.png" alt="Logo WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" />
+                      <img src="images/logo-wa.jpeg" alt="Logo WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.jpeg', 'logo')" />
                     </div>
                     <div>
                       <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">WhatsApp Admin &amp; Grosir</strong>
@@ -2538,7 +2587,7 @@
                 <a id="cnt-ig" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-badge">
-                      <img src="images/logo-ig.png" alt="Logo Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" />
+                      <img src="images/logo-ig.jpeg" alt="Logo Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.jpeg', 'logo')" />
                     </div>
                     <div>
                       <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">Instagram Resmi</strong>
@@ -2551,7 +2600,7 @@
                 <a id="cnt-shopee" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-badge">
-                      <img src="images/logo-shopee.png" alt="Logo Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" />
+                      <img src="images/logo-shopee.jpeg" alt="Logo Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.jpeg', 'logo')" />
                     </div>
                     <div>
                       <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">Shopee Official Store</strong>
@@ -2564,7 +2613,7 @@
                 <a id="cnt-tiktok" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-badge">
-                      <img src="images/logo-tiktok.png" alt="Logo TikTok" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" />
+                      <img src="images/logo-tiktok.jpeg" alt="Logo TikTok" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.jpeg', 'logo')" />
                     </div>
                     <div>
                       <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">TikTok Shop Resmi</strong>
@@ -2624,7 +2673,7 @@
         <div>
           <div class="brand-logo" style="margin-bottom: 18px;" onclick="navigateTo('beranda')">
             <div class="brand-logo-box">
-              <img src="images/logo-cv-putih.png" alt="Logo Putih CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv-putih.png', 'logo-dark')" />
+              <img src="images/logo-cv-putih.jpeg" alt="Logo Putih CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv-putih.jpeg', 'logo-dark')" />
             </div>
             <div class="brand-text-wrap">
               <span class="brand-name" style="color: #FFFFFF; font-size: 1.05rem;">CV Narendra Indonesia</span>
