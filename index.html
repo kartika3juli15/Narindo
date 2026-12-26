@@ -1029,6 +1029,7 @@
     /* 6. Ulasan Pelanggan di Beranda — Vertical Auto-Scroll Marquee */
     .home-reviews-section {
       background-color: var(--sage-soft);
+      border-top: 1px solid var(--sage-border);
       border-bottom: 1px solid var(--sage-border);
     }
 
@@ -1160,38 +1161,6 @@
       line-height: 1.6;
     }
 
-    /* 7. Blok Tombol Cepat (CTA Banner) */
-    .cta-banner {
-      background: linear-gradient(135deg, #1A4B56 0%, #123740 100%);
-      border-radius: var(--radius);
-      padding: 40px 36px;
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow-md);
-    }
-
-    .cta-banner h3 {
-      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .cta-banner p {
-      font-size: 0.94rem;
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 600px;
-    }
-
-    .cta-banner-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
     /* ==================== PAGE 2: KATALOG PRODUK ==================== */
     .page-header-strip {
       position: relative;
@@ -1230,7 +1199,7 @@
       text-shadow: 0 1px 8px rgba(15, 36, 42, 0.4);
     }
 
-    /* Layout 2 Kolom Katalog: Sidebar Kategori Sticky (Kiri) + Topbar & Grid 5 Kolom (Kanan) */
+    /* Layout 2 Kolom Katalog: Sidebar Kategori Sticky (Kiri) + Topbar Static & Grid 5 Kolom (Kanan) */
     .catalog-layout {
       display: grid;
       grid-template-columns: 215px minmax(0, 1fr);
@@ -2223,7 +2192,6 @@
             <div class="category-card mesin" onclick="openCatalogWithFilter('unit-komersial')">
               <span class="bg-file-badge">images/kategori-mesin.jpg</span>
               <div>
-                <span class="category-pill">Unit Komersial &amp; Suku Cadang</span>
                 <h3>Mesin Pertanian</h3>
                 <p>Cultivator, perontok padi, pompa irigasi, mesin pecah kulit, rubber roll, serta suku cadang penggilingan padi bergaransi.</p>
               </div>
@@ -2233,7 +2201,6 @@
             <div class="category-card plastik" onclick="openCatalogWithFilter('plastik-pertanian')">
               <span class="bg-file-badge">images/kategori-plastik.jpg</span>
               <div>
-                <span class="category-pill">Produk Internal CV Narendra Indonesia</span>
                 <h3>Plastik Pertanian &amp; Tambak</h3>
                 <p>Geomembran HDPE tambak udang, plastik mulsa hitam perak, dan plastik UV greenhouse dengan standar ketebalan terukur.</p>
               </div>
@@ -2271,6 +2238,23 @@
             <div class="carousel-nav-row">
               <div class="carousel-dots" id="carousel-dots"></div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ulasan Pelanggan (Vertical Auto-Scroll Marquee) -->
+      <div class="section-pad home-reviews-section">
+        <div class="container">
+          <div class="section-header-inline">
+            <div>
+              <span class="section-eyebrow">Testimoni</span>
+              <h2 class="section-title">Ulasan Pelanggan</h2>
+            </div>
+            <button class="btn btn-outline-teal" onclick="goToAboutReviews()">Detail &rarr;</button>
+          </div>
+
+          <div class="v-review-viewport" id="v-review-viewport">
+            <div class="v-review-track" id="home-reviews-track"></div>
           </div>
         </div>
       </div>
@@ -2338,49 +2322,6 @@
                 </div>
               </div>
             </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Ulasan Pelanggan (Vertical Auto-Scroll Marquee) -->
-      <div class="section-pad home-reviews-section">
-        <div class="container">
-          <div class="section-header-inline">
-            <div>
-              <span class="section-eyebrow">Testimoni</span>
-              <h2 class="section-title">Ulasan Pelanggan</h2>
-            </div>
-            <button class="btn btn-outline-teal" onclick="goToAboutReviews()">Detail &rarr;</button>
-          </div>
-
-          <div class="v-review-viewport" id="v-review-viewport">
-            <div class="v-review-track" id="home-reviews-track"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Blok Tombol Cepat (CTA Banner) -->
-      <div class="section-pad">
-        <div class="container">
-          <div class="cta-banner">
-            <div>
-              <h3>Pemesanan Eceran maupun Partai Besar</h3>
-              <p>Untuk pembelian satuan, transaksi dapat dilakukan melalui Shopee atau TikTok Shop resmi kami. Untuk kebutuhan grosir, konsultasi spesifikasi, atau pengiriman gabungan, silakan hubungi admin WhatsApp.</p>
-            </div>
-            <div class="cta-banner-btns">
-              <a id="cta-wa" href="#" target="_blank" rel="noopener" class="btn btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.015c0 1.766.461 3.49 1.337 5.011L2 22l5.107-1.339a9.97 9.97 0 0 0 4.924 1.298h.004c5.522 0 10.015-4.493 10.015-10.016 0-2.675-1.042-5.19-2.934-7.082A9.953 9.953 0 0 0 12.031 2zm5.828 14.236c-.246.693-1.44 1.326-1.988 1.408-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.711-.633-3.011-1.3-4.977-4.342-5.128-4.544-.151-.202-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.507.275-.301.6-.376.8-.376.2 0 .4.002.575.011.184.009.431-.07.674.514.25.602.849 2.075.924 2.226.075.151.125.327.025.528-.1.201-.15.326-.3.502-.15.176-.315.393-.45.528-.15.15-.306.313-.131.614.175.301.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.151.475.126.65-.075.175-.201.75-.876.95-1.177.2-.301.4-.251.675-.15.275.1 1.749.825 2.049.976.3.151.5.226.575.351.075.126.075.728-.171 1.421z"/></svg>
-                <span>Pesan via WhatsApp</span>
-              </a>
-              <a id="cta-shopee" href="#" target="_blank" rel="noopener" class="btn btn-shopee">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 13.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 7z"/><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"/><path d="M14.2 11.4c-.4-.6-1.2-.9-2.2-.9-1.2 0-2 .6-2 1.5 0 .9.8 1.3 2.1 1.6 1.4.3 2.2.8 2.2 1.8 0 1.1-.9 1.8-2.3 1.8-1.1 0-2-.4-2.5-1.1"/></svg>
-                <span>Shopee Resmi</span>
-              </a>
-              <a id="cta-tiktok" href="#" target="_blank" rel="noopener" class="btn btn-tiktok">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.046.875.137V9.4a6.33 6.33 0 0 0-.875-.06A6.34 6.34 0 0 0 3.13 15.68a6.34 6.34 0 0 0 10.82 4.48 6.29 6.29 0 0 0 1.87-4.49V8.7a8.16 8.16 0 0 0 4.77 1.52V6.78a4.85 4.85 0 0 1-1-.09z"/></svg>
-                <span>TikTok Shop</span>
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -2949,62 +2890,66 @@
       // --- 4. SPAREPART ARM1000 (3 Produk) ---
       {
         id: "arm1000-1",
-        name: "Milling Roller & Screen Set ARM1000",
+        name: "SCREW ULIR HUSKER ARM1000",
         categoryKey: "sparepart-arm1000",
         categoryLabel: "SPAREPART ARM1000",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Paket Roller & Saringan Penggilingan ARM1000",
-        price: "Mulai dari Rp 560.000",
+        shortSpec: "ISEKI ARM 1000 • Material Besi Cor Tebal • Packing Kardus Tebal",
+        price: "Rp 828.000",
         featured: false,
         image: "images/arm1000-1.jpg",
-        description: "Paket suku cadang milling roller dan screen pengganti khusus mesin penggilingan padi ARM1000 untuk menjaga rendemen tetap optimal.",
+        shopeeUrl: "https://shopee.co.id/SCREW-ULIR-HUSKER-ARM1000-i.767710089.25476148840",
+        description: "Screw Ulir yang berfungsi untuk membawa beras yang sudah pecah kulit menuju ke batu pemutih atau milling",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART ARM1000",
-          "Kompatibilitas": "Unit Penggilingan ARM1000",
-          "Ketersediaan": "Ready Stock"
+          "Kualitas": "Kualitas bagus dan tidak mudah pecah",
+          "Material": "Besi cor dan tebal",
+          "Packing": "Packing kardus tebal"
         }
       },
       {
         id: "arm1000-2",
-        name: "Resistance Bar / Besi Penahan ARM1000",
+        name: "Batu Poles Pemutih Husker Arm1000 Untuk Beras Pecah Kulit",
         categoryKey: "sparepart-arm1000",
         categoryLabel: "SPAREPART ARM1000",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Besi Penahan Gesek Baja Keras untuk ARM1000",
-        price: "Mulai dari Rp 165.000",
+        shortSpec: "ISEKI ARM 1000 • Material Besi Cor Tebal • Packing Kardus Tebal",
+        price: "Rp 954.500",
         featured: false,
         image: "images/arm1000-2.jpg",
-        description: "Resistance bar pengganti untuk mengatur tekanan penggilingan pada ruang poles ARM1000 sehingga hasil beras bersih merata.",
+        shopeeUrl: "https://shopee.co.id/Batu-Poles-Pemutih-Husker-Arm1000-Untuk-Beras-Pecah-Kulit-i.767710089.25726148483",
+        description: "Batu Pemoles atau Pemutih yang berfungsi untuk memutihkan beras yang sudah pecah kulit saat proses penggilingan padi",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART ARM1000",
-          "Material": "Baja Tahan Gesek",
-          "Ketersediaan": "Ready Stock"
+          "Kualitas": "Kualitas bagus dan tidak mudah pecah",
+          "Material": "Besi cor dan tebal",
+          "Packing": "Packing kardus tebal"
         }
       },
       {
         id: "arm1000-3",
-        name: "Blower Fan / Kipas Sekam ARM1000",
+        name: "Saringan Baja Karbon Isesi Arm1000 - Yasa",
         categoryKey: "sparepart-arm1000",
         categoryLabel: "SPAREPART ARM1000",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Kipas Pembuang Sekam Seimbang untuk ARM1000",
-        price: "Mulai dari Rp 295.000",
+        shortSpec: "YASA ARM 1000 • Harga Sudah 1 Set (2 pcs) • Asli Yasa",
+        price: "Rp 315.000",
         featured: false,
         image: "images/arm1000-3.jpg",
-        description: "Kipas blower penghisap sekam dan dedak untuk mesin ARM1000. Sudah melalui penyeimbangan putaran agar getaran mesin minimal.",
+        shopeeUrl: "https://shopee.co.id/Saringan-Baja-Karbon-Isesi-Arm1000-Yasa-i.767710089.28122933106",
+        description: "Screen/Saringan yang berfungsi untuk menyaring pecah kulit gabah atau kulit ari menjadi halus saat proses penggilingan.",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART ARM1000",
-          "Material": "Plat Baja Balancing",
-          "Ketersediaan": "Ready Stock"
+          "Isi Paket": "Harga Sudah 1 Set 2 pcs",
+          "Kualitas": "Kualitas bagus dan Asli Yasa",
+          "Material": "Besi/baja cor dan tebal",
+          "Packing": "Packing kardus tebal"
         }
       },
 
@@ -3173,102 +3118,107 @@
       // --- 6. SPAREPART HC600 (5 Produk) ---
       {
         id: "hc600-1",
-        name: "Pisau & Rotor Assembly HC600",
+        name: "BOSH DRUM HEAD HC600 Untuk Mesin Pecah Kulit",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Pisau Baja Keras Presisi untuk Unit HC600",
-        price: "Mulai dari Rp 295.000",
+        shortSpec: "ISEKI HC600 • Material Besi Cor Tebal • Packing Kardus Tebal",
+        price: "Rp 161.000",
         featured: false,
         image: "images/hc600-1.jpg",
-        description: "Set pisau dan rotor pengganti untuk unit HC600. Tahan benturan, tajam, dan siap langsung dipasang pada mesin.",
+        shopeeUrl: "https://shopee.co.id/BOSH-DRUM-HEAD-HC600-Untuk-Mesin-Pecah-Kulit-i.767710089.23855457225",
+        description: "Bosh Drum yaitu tempat dudukannya rubber roll giling pada mesin pecah kulit HC600",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Material": "Baja Paduan Keras",
-          "Ketersediaan": "Ready Stock"
+          "Kualitas": "Kualitas bagus dan tidak mudah pecah",
+          "Material": "Besi cor dan tebal",
+          "Packing": "Packing kardus tebal"
         }
       },
       {
         id: "hc600-2",
-        name: "Saringan / Mesh Screen HC600",
+        name: "AS UTAMA / AS PANJANG HEAD HC600",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Plat Saringan Lubang Presisi Seri HC600",
-        price: "Mulai dari Rp 185.000",
+        shortSpec: "ISEKI HC600 • Material Besi Cor Tebal • Packing Kardus Tebal",
+        price: "Rp 327.750",
         featured: false,
         image: "images/hc600-2.jpg",
-        description: "Plat saringan pengganti untuk mesin HC600 dengan ketebalan standar pabrikan agar tidak mudah robek saat operasional beban penuh.",
+        shopeeUrl: "https://shopee.co.id/AS-UTAMA-AS-PANJANG-HEAD-HC600-i.767710089.22254974274",
+        description: "As Utama atau biasa disebut As pendek yang digunakan untuk mentranmisikan energi gerak ke bagian Roll utama",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Material": "Plat Baja Tebal",
-          "Ketersediaan": "Ready Stock"
+          "Kualitas": "Kualitas bagus dan tidak mudah pecah",
+          "Material": "Besi cor dan tebal",
+          "Packing": "Packing kardus tebal"
         }
       },
       {
         id: "hc600-3",
-        name: "Pulley & V-Belt Set HC600",
+        name: "As Pendek Head Hc600 Untuk Roll Utama",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Paket Pulley Besi Cor & V-Belt Heavy Duty HC600",
-        price: "Mulai dari Rp 240.000",
+        shortSpec: "ISEKI HC600 • Material Besi Cor Tebal • Packing Kardus Tebal",
+        price: "Rp 200.000",
         featured: false,
         image: "images/hc600-3.jpg",
-        description: "Set pulley dan sabuk penggerak untuk transmisi tenaga mesin HC600 agar putaran tetap stabil tanpa selip.",
+        shopeeUrl: "https://shopee.co.id/As-Pendek-Head-Hc600-Untuk-Roll-Utama-i.767710089.14398158892",
+        description: "As rollarm atau As Pendek digunakan untuk mentranmisikan energi gerak di bagian roll utama",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Kompatibilitas": "Unit HC600",
-          "Ketersediaan": "Ready Stock"
+          "Kualitas": "Kualitas bagus dan tidak mudah pecah",
+          "Material": "Besi cor dan tebal",
+          "Packing": "Packing kardus tebal"
         }
       },
       {
         id: "hc600-4",
-        name: "Poros As Utama / Main Shaft HC600",
+        name: "Seal Roll Arm / Seal Press Head HC600 ISEKI",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "As Baja Solid Bubut Presisi untuk HC600",
-        price: "Mulai dari Rp 335.000",
+        shortSpec: "ISEKI HC600 • Karet Khusus Tahan Panas & Tidak Mudah Melar",
+        price: "Rp 25.000",
         featured: false,
         image: "images/hc600-4.jpg",
-        description: "Poros as utama pengganti untuk mesin HC600, diproses dengan akurasi tinggi untuk menjaga keselarasan putaran rotor.",
+        shopeeUrl: "https://shopee.co.id/Seal-Roll-Arm-Seal-Press-Head-HC600-ISEKI-i.767710089.14485051357",
+        description: "Seal Press atau disebut Karet Roll Arm yang berfungsi untuk mencegah terjadinya kebocoran oli pada part metal swing saat proses as utama berputar pada mesin HEAD HC600.",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Material": "Baja Solid Hardened",
-          "Ketersediaan": "Ready Stock"
+          "Kualitas": "Kualitas bagus, tahan panas dan tidak mudah melar",
+          "Material": "Karet khusus untuk menahan panas",
+          "Packing": "Packing kardus dan dilapisi plastik wrap untuk melindungi produk"
         }
       },
       {
         id: "hc600-5",
-        name: "Rumah Bearing / Pillow Block HC600",
+        name: "Seal Gear Box / Seal Slide Head HC600 ISEKI",
         categoryKey: "sparepart-hc600",
         categoryLabel: "SPAREPART HC600",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Dudukan Laher Besi Cor Tebal Seri HC600",
-        price: "Mulai dari Rp 195.000",
+        shortSpec: "ISEKI HC600 • Karet Khusus Tahan Panas & Tidak Mudah Melar",
+        price: "Rp 35.500",
         featured: false,
         image: "images/hc600-5.jpg",
-        description: "Pillow block / rumah bearing penopang poros HC600 dengan pelumasan grease nipple agar laher lebih awet.",
+        shopeeUrl: "https://shopee.co.id/Seal-Gear-Box-Seal-Slide-Head-HC600-ISEKI-i.767710089.16769553000",
+        description: "Seal Slide atau disebut Karet Gear Box yang berfungsi untuk mencegah terjadinya kebocoran oli pada part cover gear box saat proses as utama berputar pada mesin HEAD HC600.",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART HC600",
-          "Material": "Besi Cor & Bearing Baja",
-          "Ketersediaan": "Ready Stock"
+          "Kualitas": "Kualitas bagus, tahan panas dan tidak mudah melar",
+          "Material": "Karet khusus untuk menahan panas",
+          "Packing": "Packing kardus dan dilapisi plastik wrap untuk melindungi produk"
         }
       },
 
