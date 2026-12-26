@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV Narendra Indonesia - Katalog Mesin Pertanian &amp; Plastik Tambak</title>
+  <title>Narendra Indonesia (Narindo)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -366,27 +366,41 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--bg-mist);
+      background-color: var(--white);
       color: var(--teal-deep);
       border: 1px solid var(--border-light);
+      overflow: hidden;
+      padding: 4px;
       transition: var(--transition);
     }
 
-    .social-icon-btn.wa:hover { background-color: var(--wa-color); color: var(--white); border-color: var(--wa-color); }
-    .social-icon-btn.ig:hover { background-color: var(--ig-color); color: var(--white); border-color: var(--ig-color); }
-    .social-icon-btn.shopee:hover { background-color: var(--shopee-color); color: var(--white); border-color: var(--shopee-color); }
-    .social-icon-btn.tiktok:hover { background-color: var(--tiktok-color); color: var(--white); border-color: var(--tiktok-color); }
+    .social-icon-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 2px;
+    }
+
+    .social-icon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(26, 75, 86, 0.12);
+    }
+
+    .social-icon-btn.wa:hover { border-color: var(--wa-color); }
+    .social-icon-btn.ig:hover { border-color: var(--ig-color); }
+    .social-icon-btn.shopee:hover { border-color: var(--shopee-color); }
+    .social-icon-btn.tiktok:hover { border-color: var(--tiktok-color); }
 
     .mobile-menu-btn {
       display: none;
       width: 38px;
       height: 38px;
       border-radius: var(--radius);
-      border: 1px solid var(--border-light);
       align-items: center;
       justify-content: center;
       color: var(--teal-deep);
-      background-color: var(--white);
+      background-color: var(--bg-mist);
+      border: 1px solid var(--border-light);
     }
 
     .mobile-nav {
@@ -1965,6 +1979,28 @@
     .footer-links a {
       color: rgba(235, 244, 245, 0.88);
       transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-link-logo {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: var(--radius);
+      background-color: var(--white);
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .footer-link-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .footer-links a:hover {
@@ -2131,16 +2167,16 @@
       <!-- Kanan: Ikon Medsos & Marketplace + Tombol Menu Mobile -->
       <div class="header-socials">
         <a id="hdr-wa" href="#" target="_blank" rel="noopener" class="social-icon-btn wa" title="WhatsApp Resmi" aria-label="WhatsApp">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <img src="images/logo-wa.png" alt="WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" />
         </a>
         <a id="hdr-ig" href="#" target="_blank" rel="noopener" class="social-icon-btn ig" title="Instagram Resmi" aria-label="Instagram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <img src="images/logo-ig.png" alt="Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" />
         </a>
         <a id="hdr-shopee" href="#" target="_blank" rel="noopener" class="social-icon-btn shopee" title="Shopee Official Store" aria-label="Shopee">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <img src="images/logo-shopee.png" alt="Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" />
         </a>
         <a id="hdr-tiktok" href="#" target="_blank" rel="noopener" class="social-icon-btn tiktok" title="TikTok Shop Resmi" aria-label="TikTok Shop">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          <img src="images/logo-tiktok.png" alt="TikTok Shop" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" />
         </a>
         <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -2163,7 +2199,6 @@
     <section id="page-beranda" class="page-section active">
       <!-- Banner Utama (Latar: images/banner-hero.jpg) -->
       <div class="hero-banner">
-        <span class="bg-file-badge">images/banner-hero.jpg</span>
         <div class="container">
           <div class="hero-content-left">
             <h1 class="hero-title">PENGADAAN MESIN PERTANIAN<br />&amp; PLASTIK TAMBAK</h1>
@@ -2233,7 +2268,6 @@
 
           <div class="category-grid">
             <div class="category-card mesin" onclick="openCatalogWithFilter('unit-komersial')">
-              <span class="bg-file-badge">images/kategori-mesin.jpg</span>
               <div>
                 <div class="category-card-head">
                   <div class="category-logo-box">
@@ -2250,7 +2284,6 @@
             </div>
 
             <div class="category-card plastik" onclick="openCatalogWithFilter('plastik-pertanian')">
-              <span class="bg-file-badge">images/kategori-plastik.jpeg</span>
               <div>
                 <div class="category-card-head">
                   <div class="category-logo-box">
@@ -2391,7 +2424,6 @@
          =================================================================== -->
     <section id="page-katalog" class="page-section">
       <div class="page-header-strip header-katalog">
-        <span class="bg-file-badge">images/banner-katalog.jpg</span>
         <div class="container">
           <h1>Katalog Produk</h1>
           <p>Daftar lengkap unit mesin pertanian, suku cadang penggilingan padi, rubber roll, serta plastik pertanian dan tambak dari CV Narendra Indonesia.</p>
@@ -2487,7 +2519,6 @@
          =================================================================== -->
     <section id="page-tentang" class="page-section">
       <div class="page-header-strip header-tentang">
-        <span class="bg-file-badge">images/banner-tentang.jpg</span>
         <div class="container">
           <h1>Tentang Kami &amp; Kontak</h1>
           <p>Profil CV Narendra Indonesia, dokumentasi pengiriman, ulasan pembeli, serta kanal kontak resmi kami.</p>
@@ -2669,35 +2700,58 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <!-- Kolom 1: Logo & Alamat Kantor -->
+        <!-- Kolom 1: Logo & Info Perusahaan -->
         <div>
-          <div class="brand-logo" style="margin-bottom: 18px;" onclick="navigateTo('beranda')">
-            <div class="brand-logo-box">
-              <img src="images/logo-cv-putih.jpeg" alt="Logo Putih CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv-putih.jpeg', 'logo-dark')" />
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+            <div class="brand-logo-box" style="background: rgba(255,255,255,0.12); padding: 4px;">
+              <img src="images/logo-cv.jpeg" alt="Logo CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv.jpeg', 'logo-dark')" />
             </div>
-            <div class="brand-text-wrap">
-              <span class="brand-name" style="color: #FFFFFF; font-size: 1.05rem;">CV Narendra Indonesia</span>
-              <span class="brand-sub" style="color: #B4C9CE;">MESIN PERTANIAN &amp; PLASTIK TAMBAK</span>
+            <div>
+              <strong style="display: block; font-family: 'Montserrat', sans-serif; font-size: 0.96rem; color: #FFFFFF;">CV Narendra Indonesia</strong>
+              <span style="font-size: 0.68rem; color: var(--lime-accent); font-weight: 700; letter-spacing: 0.05em;">MESIN TANI &amp; PLASTIK TAMBAK</span>
             </div>
           </div>
           <p class="footer-text">
-            <strong style="color: #FFFFFF;">Kantor &amp; Gudang Utama:</strong><br />
-            Jl. Raya Industri Pertanian No. 88, Kec. Waru, Kab. Sidoarjo, Jawa Timur 61256<br />
-            Email: halo@narendraindonesia.co.id
+            Penyedia resmi unit mesin pertanian, suku cadang penggilingan padi, rubber roll, serta plastik pertanian dan tambak berkualitas untuk kebutuhan eceran maupun partai besar.
           </p>
         </div>
 
-        <!-- Kolom 2: Navigasi & Kanal Resmi -->
+        <!-- Kolom 2: Kanal Resmi -->
         <div>
-          <h4 class="footer-title">NAVIGASI &amp; KANAL RESMI</h4>
+          <h4 class="footer-title">KANAL RESMI</h4>
           <ul class="footer-links">
-            <li><a href="#beranda" onclick="navigateTo('beranda'); return false;">Beranda</a></li>
-            <li><a href="#katalog" onclick="navigateTo('katalog'); return false;">Katalog Produk</a></li>
-            <li><a href="#tentang" onclick="navigateTo('tentang'); return false;">Tentang Kami &amp; Kontak</a></li>
-            <li><a id="ftr-wa" href="#" target="_blank" rel="noopener">WhatsApp Resmi</a></li>
-            <li><a id="ftr-ig" href="#" target="_blank" rel="noopener">Instagram (@cvnarendraindonesia)</a></li>
-            <li><a id="ftr-shopee" href="#" target="_blank" rel="noopener">Shopee Official Store</a></li>
-            <li><a id="ftr-tiktok" href="#" target="_blank" rel="noopener">TikTok Shop Resmi</a></li>
+            <li>
+              <a id="ftr-wa" href="#" target="_blank" rel="noopener">
+                <span class="footer-link-logo">
+                  <img src="images/logo-wa.png" alt="Logo WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" />
+                </span>
+                <span>WhatsApp Resmi</span>
+              </a>
+            </li>
+            <li>
+              <a id="ftr-ig" href="#" target="_blank" rel="noopener">
+                <span class="footer-link-logo">
+                  <img src="images/logo-ig.png" alt="Logo Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" />
+                </span>
+                <span>Instagram (@cvnarendraindonesia)</span>
+              </a>
+            </li>
+            <li>
+              <a id="ftr-shopee" href="#" target="_blank" rel="noopener">
+                <span class="footer-link-logo">
+                  <img src="images/logo-shopee.png" alt="Logo Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" />
+                </span>
+                <span>Shopee Official Store</span>
+              </a>
+            </li>
+            <li>
+              <a id="ftr-tiktok" href="#" target="_blank" rel="noopener">
+                <span class="footer-link-logo">
+                  <img src="images/logo-tiktok.png" alt="Logo TikTok Shop" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" />
+                </span>
+                <span>TikTok Shop Resmi</span>
+              </a>
+            </li>
           </ul>
         </div>
 
