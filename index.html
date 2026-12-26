@@ -648,14 +648,14 @@
     .category-card.mesin {
       background-color: #243B0B;
       background-image:
-        linear-gradient(135deg, rgba(36, 59, 11, 0.84) 0%, rgba(104, 133, 87, 0.76) 100%),
+        linear-gradient(135deg, rgba(36, 59, 11, 0.48) 0%, rgba(104, 133, 87, 0.34) 100%),
         url('images/kategori-mesin.jpg');
     }
 
     .category-card.plastik {
       background-color: #1A4B56;
       background-image:
-        linear-gradient(135deg, rgba(26, 75, 86, 0.84) 0%, rgba(74, 184, 198, 0.74) 100%),
+        linear-gradient(135deg, rgba(26, 75, 86, 0.48) 0%, rgba(74, 184, 198, 0.34) 100%),
         url('images/kategori-plastik.jpeg');
     }
 
@@ -1475,6 +1475,10 @@
       gap: 12px;
     }
 
+    .catalog-main .badge-cat {
+      display: none;
+    }
+
     .catalog-main .product-body {
       padding: 11px;
     }
@@ -2089,6 +2093,19 @@
     .toast-notif.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================== EFEK MUNCUL SAAT DI-SCROLL (SCROLL REVEAL) ==================== */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ==================== RESPONSIF (TABLET & MOBILE) ==================== */
@@ -4384,6 +4401,10 @@
         setTimeout(updateCarouselLayout, 50);
       }
 
+      if (pageKey === "beranda" || pageKey === "tentang") {
+        setTimeout(refreshScrollReveal, 60);
+      }
+
       if (scrollToTop) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -4655,12 +4676,59 @@
       });
     }
 
+    /* =====================================================================
+       SCROLL REVEAL — Efek Muncul Halus Saat Halaman Di-Scroll ke Bawah
+       (Khusus diterapkan di halaman Beranda & Tentang Kami)
+       ===================================================================== */
+    let scrollRevealObserver = null;
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll(
+        "#page-beranda .trust-item, #page-beranda .category-card, #page-beranda .section-header, #page-beranda .section-header-inline, #page-beranda .carousel-wrapper, #page-beranda .v-review-viewport, #page-beranda .ig-card, #page-tentang .section-header, #page-tentang .about-card, #page-tentang .doc-card, #page-tentang .h-review-viewport, .footer-grid > div"
+      );
+
+      if (!("IntersectionObserver" in window)) {
+        targets.forEach(el => el.classList.add("is-visible"));
+        return;
+      }
+
+      scrollRevealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px"
+      });
+
+      targets.forEach((el, idx) => {
+        el.classList.add("scroll-reveal");
+        // Beri jeda halus berurutan pada elemen yang berjajar
+        if (el.matches(".trust-item, .ig-card, .doc-card, .footer-grid > div")) {
+          const delay = (idx % 4) * 80;
+          el.style.transitionDelay = `${delay}ms`;
+        }
+        scrollRevealObserver.observe(el);
+      });
+    }
+
+    function refreshScrollReveal() {
+      if (!scrollRevealObserver) return;
+      document.querySelectorAll(".scroll-reveal:not(.is-visible)").forEach(el => {
+        scrollRevealObserver.observe(el);
+      });
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
       initLinks();
       renderFeaturedCarousel();
       initCarouselEvents();
       renderReviews();
       renderCatalog();
+      initScrollReveal();
     });
   </script>
 </body>
