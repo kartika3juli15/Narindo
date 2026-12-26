@@ -659,7 +659,14 @@
     .category-card h3 {
       font-size: 1.5rem;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
+    }
+
+    .category-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--lime-accent);
+      margin-bottom: 10px;
     }
 
     .category-card p {
@@ -676,6 +683,7 @@
       font-weight: 700;
       font-size: 0.9rem;
       color: var(--lime-accent);
+      align-self: flex-end;
     }
 
     /* 4. Produk Unggulan (Carousel Interaktif) */
@@ -2192,7 +2200,8 @@
             <div class="category-card mesin" onclick="openCatalogWithFilter('unit-komersial')">
               <span class="bg-file-badge">images/kategori-mesin.jpg</span>
               <div>
-                <h3>Mesin Pertanian</h3>
+                <h3>Agro Abadi Teknik</h3>
+                <h4>Mesin Pertanian</h4>
                 <p>Cultivator, perontok padi, pompa irigasi, mesin pecah kulit, rubber roll, serta suku cadang penggilingan padi bergaransi.</p>
               </div>
               <span class="category-cta">Lihat Kategori Mesin &rarr;</span>
@@ -2201,7 +2210,8 @@
             <div class="category-card plastik" onclick="openCatalogWithFilter('plastik-pertanian')">
               <span class="bg-file-badge">images/kategori-plastik.jpg</span>
               <div>
-                <h3>Plastik Pertanian &amp; Tambak</h3>
+                <h3>Nareplast</h3>
+                <h4>Plastik Pertanian &amp; Tambak</h4>
                 <p>Geomembran HDPE tambak udang, plastik mulsa hitam perak, dan plastik UV greenhouse dengan standar ketebalan terukur.</p>
               </div>
               <span class="category-cta">Lihat Kategori Plastik &rarr;</span>
@@ -2376,9 +2386,6 @@
               <div class="catalog-topbar">
                 <div class="catalog-sort-group">
                   <span class="sort-label">Urutkan</span>
-                  <button type="button" class="sort-btn active" data-sort="populer" onclick="setSortMode('populer')">Populer</button>
-                  <button type="button" class="sort-btn" data-sort="terbaru" onclick="setSortMode('terbaru')">Terbaru</button>
-                  <button type="button" class="sort-btn" data-sort="terlaris" onclick="setSortMode('terlaris')">Terlaris</button>
                   <select id="catalog-price-sort" class="sort-select" onchange="setPriceSort(this.value)" aria-label="Urutkan Harga">
                     <option value="">Harga</option>
                     <option value="harga-asc">Harga: Rendah ke Tinggi</option>
@@ -3225,82 +3232,89 @@
       // --- 7. RUBBER ROLL GILING GABAH (4 Produk) ---
       {
         id: "rubber-1",
-        name: "Rubber Roll Giling Gabah 6 Inch (Tipe 6\")",
+        name: "Agrindo Wallet 4 Inch Rubber Roll Super Camel",
         categoryKey: "rubber-roll",
         categoryLabel: "RUBBER ROLL GILING GABAH",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Karet Kompon NBR Anti-Panas, Ukuran 6 Inch",
-        price: "Mulai dari Rp 320.000",
+        shortSpec: "AGRINDO WALLET 4 Inch (SB10D) • Karet SBR Lunak • 1 Dus = 1 Set = 2 PCS",
+        price: "Rp 780.000",
         featured: false,
         image: "images/rubber-1.jpg",
-        description: "Rubber roll ukuran 6 inch untuk mesin pecah kulit gabah. Menggunakan kompon karet tahan panas agar pengupasan merata dan tidak mudah retak.",
+        shopeeUrl: "https://shopee.co.id/Agrindo-Wallet-4-Inch-Rubber-Roll-Super-Camel-i.767710089.26237149426",
+        description: "Rubber Roll Agrindo Wallet adalah pergantian merk dari Super Camel dengan ukuran 4 Inch yaitu bawaan dari mesin satake SB10D.",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "RUBBER ROLL GILING GABAH",
-          "Ukuran": "6 Inch (Standar Mesin Pecah Kulit)",
-          "Keunggulan": "Elastis, Tahan Panas, Rendemen Tinggi"
+          "Ukuran": "4 Inch (bawaan mesin Satake SB10D)",
+          "Material": "Karet berbahan SBR yaitu lunak",
+          "Kualitas": "Kualitas Asli Super Camel SB10D (Merk baru pengganti Super Camel)",
+          "Isi Paket": "1 DUS = 1 SET = 2 PCS"
         }
       },
       {
         id: "rubber-2",
-        name: "Rubber Roll Giling Gabah 10 Inch (Tipe 10\")",
+        name: "Rubber Roll Giling Gabah Agr XL 6 Inch",
         categoryKey: "rubber-roll",
         categoryLabel: "RUBBER ROLL GILING GABAH",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Ukuran 10 Inch Heavy Duty, Tahan Gesek Tinggi",
-        price: "Mulai dari Rp 540.000",
+        shortSpec: "AGRINDO XL 6 Inch • Karet SBR Lunak • 1 Dus isi 1 Set (2 PCS)",
+        price: "Rp 880.000",
         featured: false,
         image: "images/rubber-2.jpg",
-        description: "Rubber roll kapasitas besar ukuran 10 inch untuk mesin penggilingan gabah komersial. Daya cengkeram optimal dan umur pakai lebih panjang.",
+        shopeeUrl: "https://shopee.co.id/Rubber-Roll-Giling-Gabah-Agr-XL-6-Inch-i.767710089.29801551605",
+        description: "Rubber Roll Giling Gabah yang berfungsi untuk memecah gabah/padi pada mesin pecah kulit",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "RUBBER ROLL GILING GABAH",
-          "Ukuran": "10 Inch (Komersial Heavy Duty)",
-          "Keunggulan": "Kompon Padat, Minim Pecah Beras"
+          "Ukuran": "6 Inch (mesin pecah kulit LM, HC600, HW60 AN)",
+          "Material": "Karet berbahan SBR yaitu lunak",
+          "Kualitas": "Kualitas bagus pada hasil gilingnya",
+          "Isi Paket": "1 Dus isi 1 set (2 PCS)"
         }
       },
       {
         id: "rubber-3",
-        name: "Rubber Roll Giling Gabah 4 Inch (Tipe 4\")",
+        name: "RUBBER ROLL SUPER CAMEL 10 INCH",
         categoryKey: "rubber-roll",
         categoryLabel: "RUBBER ROLL GILING GABAH",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Ukuran 4 Inch untuk Mesin Pecah Kulit Mini",
-        price: "Mulai dari Rp 210.000",
+        shortSpec: "SUPER CAMEL 10 Inch • Karet SBR Lunak • *1 SET (2 BH)",
+        price: "Rp 1.750.000",
         featured: false,
         image: "images/rubber-3.jpg",
-        description: "Rubber roll ukuran 4 inch yang dirancang khusus untuk unit pecah kulit gabah skala kecil dan rumahan.",
+        shopeeUrl: "https://shopee.co.id/RUBBER-ROLL-SUPER-CAMEL-10-INCH-i.767710089.55912252390",
+        description: "Rubber Roll Super Camel ukuran 10 Inch dapat digunakan pada mesin PK tipe 10\" seperti HU10PP, HU10MPC, Merk Lainnya. Fungsi untuk mengupas kulit pada gabah/padi",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "RUBBER ROLL GILING GABAH",
-          "Ukuran": "4 Inch (Unit Mini / Kecil)",
-          "Keunggulan": "Presisi & Mudah Dipasang"
+          "Ukuran": "10 Inch (HU10PP, HU10MPC, Merk Lainnya)",
+          "Material": "Karet berbahan SBR yaitu lunak",
+          "Isi Paket": "*1 SET (2 BH)",
+          "Packing": "Packing aman pakai kardus"
         }
       },
       {
         id: "rubber-4",
-        name: "Rubber Roll Giling Gabah 6 Inch Extra Tebal",
+        name: "AGRINDO XL SBR RUBBER ROLL PECAH KULIT 10 INCH",
         categoryKey: "rubber-roll",
         categoryLabel: "RUBBER ROLL GILING GABAH",
         badgeClass: "mesin",
         brandType: "cva",
         brandLabel: "CV Narendra",
-        shortSpec: "Karet Extra Tebal 6 Inch, Masa Pakai Lebih Lama",
-        price: "Mulai dari Rp 365.000",
+        shortSpec: "AGRINDO XL 10 Inch (HU10PP, HU10MPC, dll.) • Karet SBR",
+        price: "Rp 1.860.000",
         featured: false,
         image: "images/rubber-4.jpg",
-        description: "Varian extra tebal ukuran 6 inch dengan lapisan karet lebih padat untuk intensitas giling tinggi di musim panen.",
+        shopeeUrl: "https://shopee.co.id/AGRINDO-XL-SBR-RUBBER-ROLL-PECAH-KULIT-10-INCH-i.767710089.53505035750",
+        description: "Rubber Roll XL ukuran 10 Inch biasa di pakai pada mesin pecah kulit HU10PP, HU10MPC, dan Lainnya",
         specs: {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "RUBBER ROLL GILING GABAH",
-          "Ukuran": "6 Inch Extra Tebal",
-          "Keunggulan": "Tahan Operasional Nonstop"
+          "Ukuran": "10 Inch (HU10PP, HU10MPC, dan Lainnya)",
+          "Material": "Karet SBR",
+          "Kualitas": "AGRINDO XL"
         }
       }
     ];
