@@ -591,6 +591,83 @@
         margin-top: auto; padding-top: 10px; border-top: 1px solid #D4E6DC;
         font-size: 7.8pt; color: #4A6A74; display: flex; justify-content: space-between; align-items: center;
       }
+
+      /* Cover Page PDF */
+      .pdf-cover {
+        position: relative; display: flex; flex-direction: column; min-height: 265mm;
+        background: #FFFFFF; page-break-after: always; break-after: page; overflow: hidden;
+        border: 1px solid #D4E6DC; box-sizing: border-box;
+      }
+      .pdf-cover-top-bar {
+        position: relative; height: 22px; background: #103A57; display: flex;
+      }
+      .pdf-cover-top-accent {
+        width: 48%; background: #366B2B; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+      }
+      .pdf-cover-head {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 28px 34px 18px;
+      }
+      .pdf-cover-brand { display: flex; align-items: center; gap: 14px; }
+      .pdf-cover-brand img { width: 64px; height: 64px; object-fit: contain; }
+      .pdf-cover-brand-text h1 {
+        font-family: 'Montserrat', sans-serif; font-size: 20pt; font-weight: 800;
+        color: #103A57; margin: 0; line-height: 1.1; letter-spacing: 0.02em;
+      }
+      .pdf-cover-brand-text p {
+        font-size: 9.5pt; font-weight: 700; color: #307B8E;
+        margin: 4px 0 0; text-transform: uppercase; letter-spacing: 0.05em;
+      }
+      .pdf-cover-band {
+        position: relative; margin: 18px 0 28px; background: #103A57;
+        min-height: 390px; display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+      }
+      .pdf-cover-diagonal {
+        position: relative; z-index: 2; width: 64%; height: 100%; min-height: 390px;
+        background: linear-gradient(135deg, #366B2B 0%, #24481D 100%);
+        transform: skewX(-14deg); display: flex; flex-direction: column;
+        align-items: center; justify-content: center; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+        border-left: 8px solid #CEE5D6; border-right: 8px solid #CEE5D6;
+      }
+      .pdf-cover-diagonal-inner {
+        transform: skewX(14deg); text-align: center; color: #FFFFFF; padding: 20px;
+      }
+      .pdf-cover-diagonal-inner .katalog-title {
+        font-family: 'Montserrat', sans-serif; font-size: 38pt; font-weight: 800;
+        line-height: 1.08; letter-spacing: 0.04em; margin: 0;
+      }
+      .pdf-cover-divider {
+        width: 150px; height: 5px; background: #E0B87E; margin: 16px auto 14px; border-radius: 2px;
+      }
+      .pdf-cover-year {
+        font-family: 'Montserrat', sans-serif; font-size: 26pt; font-weight: 800;
+        letter-spacing: 0.08em; color: #FFFFFF; margin: 0;
+      }
+      .pdf-cover-subtitle {
+        font-size: 9pt; font-weight: 600; color: #CEE5D6;
+        letter-spacing: 0.14em; text-transform: uppercase; margin-top: 10px;
+      }
+      .pdf-cover-products {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 18px 34px;
+        padding: 4px 38px 26px; font-size: 9.8pt; font-weight: 700; color: #103A57;
+      }
+      .pdf-cover-products ul { list-style: none; margin: 0; padding: 0; }
+      .pdf-cover-products li {
+        padding: 6px 0; border-bottom: 1px dashed #D4E6DC;
+        display: flex; align-items: center; gap: 8px;
+      }
+      .pdf-cover-products li::before {
+        content: '▸'; color: #366B2B; font-size: 10pt;
+      }
+      .pdf-cover-social-bar {
+        margin-top: auto; background: #103A57; color: #FFFFFF;
+        padding: 13px 24px; display: flex; align-items: center; justify-content: space-between;
+        gap: 10px; font-size: 7.5pt; font-weight: 600; flex-wrap: nowrap;
+      }
+      .pdf-cover-social-item {
+        display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      }
     }
 
     /* Scroll Reveal */
@@ -2341,7 +2418,60 @@
 
       const activeBtn = document.querySelector(`.sidebar-cat-btn[data-cat="${currentFilter}"]`);
       const catTitle = activeBtn ? activeBtn.textContent.trim() : "Semua Produk";
-      const todayStr = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      const todayDate = new Date();
+      const currentYear = todayDate.getFullYear();
+      const todayStr = todayDate.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
+      const coverHTML = `
+        <div class="pdf-cover">
+          <div class="pdf-cover-top-bar">
+            <div class="pdf-cover-top-accent"></div>
+          </div>
+
+          <div class="pdf-cover-head">
+            <div class="pdf-cover-brand">
+              <img src="images/logo-cv.jpeg" alt="Logo CV Narendra Indonesia" onerror="this.style.display='none';" />
+              <div class="pdf-cover-brand-text">
+                <h1>${CONFIG.companyName.toUpperCase()}</h1>
+                <p>Alat Mesin Pertanian &amp; Plastik Pertanian</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pdf-cover-band">
+            <div class="pdf-cover-diagonal">
+              <div class="pdf-cover-diagonal-inner">
+                <div class="katalog-title">KATALOG<br/>PRODUK</div>
+                <div class="pdf-cover-divider"></div>
+                <div class="pdf-cover-year">${currentYear}</div>
+                <div class="pdf-cover-subtitle">${catTitle}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pdf-cover-products">
+            <ul>
+              <li>Plastik Pertanian &amp; Mulsa</li>
+              <li>Rubber Roll Giling Gabah</li>
+              <li>Sparepart SB10D</li>
+              <li>Sparepart HC600</li>
+            </ul>
+            <ul>
+              <li>Sparepart KB40 Satake AGR</li>
+              <li>Sparepart PK HU</li>
+              <li>Sparepart ARM1000</li>
+              <li>Unit Komersial Mesin Pertanian</li>
+            </ul>
+          </div>
+
+          <div class="pdf-cover-social-bar">
+            <span class="pdf-cover-social-item">WA: +62 813-2542-722</span>
+            <span class="pdf-cover-social-item">IG: @cvnarendraindonesia</span>
+            <span class="pdf-cover-social-item">TikTok: @cvnarindo.id</span>
+            <span class="pdf-cover-social-item">${CONFIG.email}</span>
+          </div>
+        </div>
+      `;
 
       const pagesHTML = sorted.map((p, idx) => {
         const extMatch = p.image.match(/(\.[^./]+)$/);
@@ -2395,7 +2525,7 @@
         `;
       }).join("");
 
-      container.innerHTML = pagesHTML;
+      container.innerHTML = coverHTML + pagesHTML;
 
       setTimeout(() => { window.print(); }, 250);
     }
