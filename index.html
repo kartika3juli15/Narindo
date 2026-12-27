@@ -844,20 +844,23 @@
 
             <div class="about-card">
               <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 16px;">Formulir Permintaan &amp; Penawaran</h2>
-              <form id="contact-email-form" onsubmit="handleEmailForm(event)">
-                <div class="form-group"><label for="f-nama">Nama Lengkap</label><input type="text" id="f-nama" class="form-control" required /></div>
-                <div class="form-group"><label for="f-kontak">Email / No. WhatsApp</label><input type="text" id="f-kontak" class="form-control" required /></div>
+              <form id="contact-email-form" action="https://formsubmit.co/kartikatranaa@gmail.com" method="POST" onsubmit="handleEmailForm(event)">
+                <input type="hidden" name="_subject" value="Permintaan Penawaran - Website CV Narendra Indonesia" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
+                <div class="form-group"><label for="f-nama">Nama Lengkap</label><input type="text" id="f-nama" name="Nama Lengkap" class="form-control" required /></div>
+                <div class="form-group"><label for="f-kontak">Email / No. WhatsApp</label><input type="text" id="f-kontak" name="Kontak (Email/WA)" class="form-control" required /></div>
                 <div class="form-group">
                   <label for="f-kategori">Kategori Kebutuhan</label>
-                  <select id="f-kategori" class="form-control" required>
+                  <select id="f-kategori" name="Kategori Kebutuhan" class="form-control" required>
                     <option value="Plastik Pertanian & Tambak">Plastik Pertanian &amp; Tambak</option>
                     <option value="Unit Komersial & Mesin Pertanian">Unit Komersial &amp; Mesin Pertanian</option>
                     <option value="Sparepart & Rubber Roll Penggilingan Padi">Sparepart &amp; Rubber Roll Penggilingan Padi</option>
                     <option value="Pembelian Grosir / Penawaran Harga">Pembelian Grosir / Penawaran Harga</option>
                   </select>
                 </div>
-                <div class="form-group"><label for="f-pesan">Pesan</label><textarea id="f-pesan" rows="4" class="form-control" required></textarea></div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">Kirim Pesan ke Email &rarr;</button>
+                <div class="form-group"><label for="f-pesan">Pesan</label><textarea id="f-pesan" name="Pesan" rows="4" class="form-control" required></textarea></div>
+                <button type="submit" id="btn-submit-email" class="btn btn-primary" style="width: 100%; padding: 13px;">Kirim Pesan ke Email &rarr;</button>
               </form>
             </div>
           </div>
@@ -2184,6 +2187,10 @@
       navigateTo("katalog");
     }
 
+    function setPriceSort(val) { currentSort = val || "populer"; currentCatalogPage = 1; renderCatalog(); }
+    function handleCatalogSearch() { currentCatalogPage = 1; renderCatalog(); }
+    function parsePrice(str) { return parseInt((str || "").replace(/[^0-9]/g, ""), 10) || 0; }
+
     function goToCatalogPage(pageNum) {
       currentCatalogPage = pageNum;
       renderCatalog();
@@ -2192,50 +2199,115 @@
         window.scrollTo({ top: Math.max(0, layout.getBoundingClientRect().top + window.pageYOffset - 102), behavior: "smooth" });
       }
     }
-    function changeCatalogPage(delta) {
-      goToCatalogPage(currentCatalogPage + delta);
-    }
-    function renderCatalog() {
-      const q = (document.getElementById("catalog-search")?.value || "").toLowerCase().trim();
-      const filtered = PRODUCTS.filter(p => (currentFilter === "semua" || p.categoryKey === currentFilter) && (!q || p.name.toLowerCase().includes(q) || p.shortSpec.toLowerCase().includes(q) || p.categoryLabel.toLowerCase().includes(q)));
-      if (currentSort === "harga-asc") filtered.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
-      if (currentSort === "harga-desc") filtered.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
-      const count = document.getElementById("catalog-count");
-      if (count) count.textContent = `Menampilkan ${filtered.length} produk`;
-      const grid = document.getElementById("catalog-grid");
-      const bottomPager = document.getElementById("catalog-pagination");
-      if (!grid) return;
 
-      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+    function renderCatalog() {
+      const query = (document.getElementById("catalog-search")?.value || "").toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentFilter === "semua" || p.categoryKey === currentFilter;
+        const matchSearch = !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.categoryLabel.toLowerCase().includes(query) ||
+          p.shortSpec.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      const sorted = [...filtered];
+      if (currentSort === "harga-asc") sorted.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+      else if (currentSort === "harga-desc") sorted.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+
+      const grid = document.getElementById("catalog-grid");
+      const countEl = document.getElementById("catalog-count");
+      const bottomPager = document.getElementById("catalog-pagination");
+      if (!grid || !countEl) return;
+
+      const totalPages = Math.max(1, Math.ceil(sorted.length / ITEMS_PER_PAGE));
       if (currentCatalogPage > totalPages) currentCatalogPage = totalPages;
       if (currentCatalogPage < 1) currentCatalogPage = 1;
+      countEl.textContent = `Menampilkan ${sorted.length} produk`;
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; background:#fff;">Produk tidak ditemukan.</div>`;
+      if (sorted.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; background:#fff; border:1px dashed var(--sage-border);">Produk tidak ditemukan.</div>`;
         if (bottomPager) bottomPager.innerHTML = "";
         return;
       }
 
       const startIdx = (currentCatalogPage - 1) * ITEMS_PER_PAGE;
-      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+      const pageItems = sorted.slice(startIdx, startIdx + ITEMS_PER_PAGE);
       grid.innerHTML = pageItems.map(createProductCardHTML).join("");
 
       if (bottomPager) {
         if (totalPages <= 1) {
           bottomPager.innerHTML = "";
         } else {
-          let html = `<button type="button" class="page-num-btn" ${currentCatalogPage <= 1 ? "disabled" : ""} onclick="changeCatalogPage(-1)">&lsaquo;</button>`;
+          let html = `<button type="button" class="page-num-btn" ${currentCatalogPage <= 1 ? "disabled" : ""} onclick="goToCatalogPage(${currentCatalogPage - 1})">&lsaquo;</button>`;
           for (let i = 1; i <= totalPages; i++) {
             html += `<button type="button" class="page-num-btn ${i === currentCatalogPage ? "active" : ""}" onclick="goToCatalogPage(${i})">${i}</button>`;
           }
-          html += `<button type="button" class="page-num-btn" ${currentCatalogPage >= totalPages ? "disabled" : ""} onclick="changeCatalogPage(1)">&rsaquo;</button>`;
+          html += `<button type="button" class="page-num-btn" ${currentCatalogPage >= totalPages ? "disabled" : ""} onclick="goToCatalogPage(${currentCatalogPage + 1})">&rsaquo;</button>`;
           bottomPager.innerHTML = html;
         }
       }
     }
-    function setPriceSort(val) { currentSort = val || "populer"; currentCatalogPage = 1; renderCatalog(); }
-    function handleCatalogSearch() { currentCatalogPage = 1; renderCatalog(); }
-    function parsePrice(str) { return parseInt((str || "").replace(/[^0-9]/g, ""), 10) || 0; }
+
+    async function handleEmailForm(e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = document.getElementById("btn-submit-email");
+      const toast = document.getElementById("toast");
+
+      const showToastMsg = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 4000);
+      };
+
+      const nama = document.getElementById("f-nama").value.trim();
+      const kontak = document.getElementById("f-kontak").value.trim();
+      const kategori = document.getElementById("f-kategori").value;
+      const pesan = document.getElementById("f-pesan").value.trim();
+
+      const originalText = submitBtn ? submitBtn.innerHTML : "Kirim Pesan ke Email &rarr;";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Mengirim pesan...";
+      }
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            _subject: `[CV Narendra Indonesia] ${kategori} - ${nama}`,
+            _template: "table",
+            "Nama Lengkap": nama,
+            "Kontak (Email/WA)": kontak,
+            "Kategori Kebutuhan": kategori,
+            "Pesan": pesan
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && (data.success === "true" || data.success === true)) {
+          showToastMsg("Pesan berhasil dikirim ke email CV Narendra Indonesia!");
+          form.reset();
+        } else {
+          showToastMsg("Gagal mengirim pesan. Coba lagi atau hubungi WhatsApp kami.");
+        }
+      } catch (err) {
+        console.error("FormSubmit error:", err);
+        showToastMsg("Koneksi bermasalah. Silakan coba lagi atau chat WhatsApp.");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      }
+    }
 
     function openProductDetail(id) {
       const p = PRODUCTS.find(x => x.id === id);
@@ -2265,17 +2337,6 @@
     function goToAboutReviews() {
       navigateTo("tentang", false);
       setTimeout(() => document.getElementById("about-reviews")?.scrollIntoView({ behavior: "smooth" }), 80);
-    }
-
-    function handleEmailForm(e) {
-      e.preventDefault();
-      const nama = document.getElementById("f-nama").value.trim();
-      const pesan = document.getElementById("f-pesan").value.trim();
-      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("[CV Narendra] " + nama)}&body=${encodeURIComponent(pesan)}`;
-      const t = document.getElementById("toast");
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3000);
-      e.target.reset();
     }
 
     function initLinks() {
