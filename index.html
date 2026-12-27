@@ -8,16 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- =====================================================================
-       FUNGSI PLACEHOLDER GAMBAR LOKAL (Dimuat di <head> agar siap sebelum <img>)
-       ===================================================================== -->
   <script>
     window.replaceWithFilePlaceholder = function (imgEl, filePath, mode = 'default', initials = '') {
       try {
         if (!imgEl || !imgEl.parentElement) return;
         const box = document.createElement('div');
         box.className = 'file-placeholder';
-
         if (mode === 'logo') {
           box.classList.add('is-logo');
           box.textContent = filePath;
@@ -31,7 +27,6 @@
         } else {
           box.textContent = filePath;
         }
-
         imgEl.replaceWith(box);
       } catch (err) {
         console.error('Gagal membuat placeholder gambar:', err);
@@ -39,53 +34,35 @@
     };
   </script>
 
-  <!-- =====================================================================
-       STYLESHEET UTAMA — Palet Biru-Hijau Pertanian & Tambak, Sudut Tegas 2px
-       ===================================================================== -->
   <style>
     :root {
-      /* Palet Warna Utama (Mughal Green, Prussian Blue, Teal Blue, Pastel Blue, Light Silver) */
-      --teal-deep: #103A57;                   /* Prussian Blue: H1/H2, outline */
-      --footer-dark: #103A57;                 /* Prussian Blue: Latar footer gelap */
-      --green-agri: #366B2B;                  /* Mughal Green: CTA utama, Pesan WA, tab aktif */
-      --green-forest: #24481D;                /* Mughal Green Gelap: Hover tombol hijau */
-      --green-meadow: #307B8E;                /* Teal Blue: Secondary accent */
-      --aqua-tambak: #307B8E;                 /* Teal Blue: Plastik & Tambak, aksen */
-      --sage-soft: #CEE5D6;                   /* Light Silver: Trust Bar & Review */
-      --sage-border: rgba(169, 211, 197, 0.85); /* Pastel Blue border */
-      --wheat-warm: #E0B87E;                  /* Warm Wheat / Gold: Bintang & highlight */
-      --lime-accent: #A9D3C5;                 /* Pastel Blue: Highlight aksen terang */
-
-      /* Warna Netral */
+      --teal-deep: #103A57;
+      --footer-dark: #103A57;
+      --green-agri: #366B2B;
+      --green-forest: #24481D;
+      --green-meadow: #307B8E;
+      --aqua-tambak: #307B8E;
+      --sage-soft: #CEE5D6;
+      --sage-border: rgba(169, 211, 197, 0.85);
+      --wheat-warm: #E0B87E;
+      --lime-accent: #A9D3C5;
       --white: #FFFFFF;
       --bg-mist: #F4F9F6;
       --text-main: #103A57;
       --text-muted: #4A6A74;
       --border-light: #D4E6DC;
-
-      /* Warna Kanal Eksternal */
       --wa-color: #25D366;
       --ig-color: #E1306C;
       --shopee-color: #EE4D2D;
       --tiktok-color: #111111;
-
-      /* Sudut Kotak Tegas (2px) & Shadow */
       --radius: 2px;
       --shadow-sm: 0 2px 10px rgba(16, 58, 87, 0.06);
       --shadow-md: 0 8px 24px rgba(16, 58, 87, 0.10);
       --transition: all 0.25s ease;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-mist);
@@ -93,2117 +70,461 @@
       line-height: 1.6;
       overflow-x: clip;
     }
+    h1, h2, h3 { font-family: 'Montserrat', 'Inter', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img, svg { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 20px; }
 
-    h1, h2, h3 {
-      font-family: 'Montserrat', 'Inter', sans-serif;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    img, svg {
-      display: block;
-      max-width: 100%;
-    }
-
-    ul {
-      list-style: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* ==================== PLACEHOLDER FILE LOKAL OTOMATIS ==================== */
+    /* Placeholder file lokal */
     .file-placeholder {
-      width: 100%;
-      height: 100%;
-      background-color: #EBF1F0;
-      border: 1px dashed #B4C8C5;
-      border-radius: var(--radius);
-      color: var(--teal-deep);
-      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      line-height: 1.35;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-      word-break: break-all;
+      width: 100%; height: 100%; background-color: #EBF1F0; border: 1px dashed #B4C8C5;
+      border-radius: var(--radius); color: var(--teal-deep); font-family: monospace;
+      font-size: 0.72rem; font-weight: 600; line-height: 1.35; display: flex;
+      flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      padding: 8px; word-break: break-all;
     }
-
-    .file-placeholder.is-logo {
-      font-size: 0.54rem;
-      padding: 3px;
-      line-height: 1.15;
-    }
-
+    .file-placeholder.is-logo { font-size: 0.54rem; padding: 3px; line-height: 1.15; }
     .file-placeholder.is-logo-dark {
       background-color: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.35);
-      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35); color: #FFFFFF;
     }
-
     .file-placeholder.is-avatar {
-      border-radius: 50%;
-      background-color: var(--teal-deep);
-      border: 2px solid var(--aqua-tambak);
-      color: #FFFFFF;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px;
+      border-radius: 50%; background-color: var(--teal-deep); border: 2px solid var(--aqua-tambak);
+      color: #FFFFFF; font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; padding: 2px;
     }
+    .file-placeholder.is-avatar span { font-family: monospace; font-size: 0.44rem; opacity: 0.85; margin-top: 1px; }
 
-    .file-placeholder.is-avatar span {
-      font-family: 'SFMono-Regular', Consolas, monospace;
-      font-size: 0.44rem;
-      opacity: 0.85;
-      margin-top: 1px;
-    }
-
-    .bg-file-badge {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      z-index: 3;
-      background-color: rgba(26, 75, 86, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: #EBF4F5;
-      font-family: 'SFMono-Regular', Consolas, monospace;
-      font-size: 0.68rem;
-      padding: 3px 8px;
-      border-radius: var(--radius);
-      pointer-events: none;
-    }
-
-    /* ==================== TOMBOL GLOBAL (RADIUS 2px) ==================== */
+    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: var(--radius);
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: var(--transition);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: var(--radius); font-weight: 600; font-size: 0.92rem;
+      transition: var(--transition); white-space: nowrap;
     }
-
-    .btn-primary {
-      background-color: var(--green-agri);
-      color: var(--white);
-      border-radius: 8px;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--green-forest);
-      transform: translateY(-1px);
-    }
-
+    .btn-primary { background-color: var(--green-agri); color: var(--white); border-radius: 8px; }
+    .btn-primary:hover { background-color: var(--green-forest); transform: translateY(-1px); }
     .btn-outline-teal {
-      border: 1.5px solid var(--teal-deep);
-      color: var(--teal-deep);
-      background-color: var(--white);
-      border-radius: 8px;
+      border: 1.5px solid var(--teal-deep); color: var(--teal-deep);
+      background-color: var(--white); border-radius: 8px;
     }
+    .btn-outline-teal:hover { background-color: var(--teal-deep); color: var(--white); }
+    .btn-shopee { background-color: var(--shopee-color); color: var(--white); border-radius: 8px; }
+    .btn-shopee:hover { filter: brightness(0.92); transform: translateY(-1px); }
+    .btn-tiktok { background-color: var(--tiktok-color); color: var(--white); border-radius: 8px; }
+    .btn-tiktok:hover { background-color: #2B2B2B; transform: translateY(-1px); }
 
-    .btn-outline-teal:hover {
-      background-color: var(--teal-deep);
-      color: var(--white);
-    }
-
-    .btn-shopee {
-      background-color: var(--shopee-color);
-      color: var(--white);
-    }
-
-    .btn-shopee:hover {
-      filter: brightness(0.92);
-      transform: translateY(-1px);
-    }
-
-    .btn-tiktok {
-      background-color: var(--tiktok-color);
-      color: var(--white);
-    }
-
-    .btn-tiktok:hover {
-      background-color: #2B2B2B;
-      transform: translateY(-1px);
-    }
-
-    /* ==================== 1. HEADER FLOATING CENTERED FIXED ==================== */
+    /* Header */
     .site-header {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 1180px;
-      z-index: 1000;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: var(--radius);
-      border: 1px solid rgba(26, 75, 86, 0.10);
-      box-shadow: 0 8px 24px rgba(26, 75, 86, 0.12);
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 1180px; z-index: 1000;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); border-radius: var(--radius);
+      border: 1px solid rgba(16, 58, 87, 0.10); box-shadow: 0 8px 24px rgba(16, 58, 87, 0.12);
     }
-
     .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-      padding: 0 22px;
-      gap: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; padding: 0 22px; gap: 16px;
     }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .brand-logo-box {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .brand-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .brand-text-wrap {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-name {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--teal-deep);
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--green-meadow);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .main-nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-link {
-      position: relative;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-main);
-      padding: 8px 2px;
-      transition: var(--transition);
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--teal-deep);
-    }
-
+    .brand-logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand-logo-box { width: 42px; height: 42px; flex-shrink: 0; border-radius: var(--radius); overflow: hidden; }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-text-wrap { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-family: 'Montserrat', sans-serif; font-size: 0.98rem; font-weight: 800; color: var(--teal-deep); }
+    .brand-sub { font-size: 0.66rem; font-weight: 700; color: var(--green-meadow); text-transform: uppercase; letter-spacing: 0.05em; }
+    .main-nav { display: flex; align-items: center; gap: 28px; }
+    .nav-link { position: relative; font-size: 0.92rem; font-weight: 600; color: var(--text-main); padding: 8px 2px; transition: var(--transition); }
+    .nav-link:hover, .nav-link.active { color: var(--teal-deep); }
     .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 3px;
-      border-radius: var(--radius);
-      background-color: var(--green-agri);
-      transition: var(--transition);
+      content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 3px;
+      border-radius: var(--radius); background-color: var(--green-agri); transition: var(--transition);
     }
-
-    .nav-link.active::after,
-    .nav-link:hover::after {
-      width: 100%;
-    }
-
-    .header-socials {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .nav-link.active::after, .nav-link:hover::after { width: 100%; }
+    .header-socials { display: flex; align-items: center; gap: 8px; }
     .social-icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--white);
-      color: var(--teal-deep);
-      border: 1px solid var(--border-light);
-      overflow: hidden;
-      padding: 4px;
-      transition: var(--transition);
+      width: 38px; height: 38px; border-radius: var(--radius); display: inline-flex;
+      align-items: center; justify-content: center; background-color: var(--white);
+      border: 1px solid var(--border-light); overflow: hidden; padding: 4px; transition: var(--transition);
     }
-
-    .social-icon-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 2px;
-    }
-
-    .social-icon-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(26, 75, 86, 0.12);
-    }
-
-    .social-icon-btn.wa:hover { border-color: var(--wa-color); }
-    .social-icon-btn.ig:hover { border-color: var(--ig-color); }
-    .social-icon-btn.shopee:hover { border-color: var(--shopee-color); }
-    .social-icon-btn.tiktok:hover { border-color: var(--tiktok-color); }
-
+    .social-icon-btn img { width: 100%; height: 100%; object-fit: contain; border-radius: 2px; }
+    .social-icon-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(16, 58, 87, 0.12); }
     .mobile-menu-btn {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius);
-      align-items: center;
-      justify-content: center;
-      color: var(--teal-deep);
-      background-color: var(--bg-mist);
-      border: 1px solid var(--border-light);
+      display: none; width: 38px; height: 38px; border-radius: var(--radius);
+      align-items: center; justify-content: center; color: var(--teal-deep);
+      background-color: var(--bg-mist); border: 1px solid var(--border-light);
     }
-
     .mobile-nav {
-      display: none;
-      background-color: rgba(255, 255, 255, 0.98);
-      border-top: 1px solid var(--border-light);
-      border-radius: 0 0 var(--radius) var(--radius);
-      padding: 12px 18px 16px;
-      flex-direction: column;
-      gap: 6px;
+      display: none; background-color: rgba(255, 255, 255, 0.98);
+      border-top: 1px solid var(--border-light); padding: 12px 18px 16px;
+      flex-direction: column; gap: 6px;
     }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav .nav-link { padding: 10px 12px; border-radius: var(--radius); }
+    .mobile-nav .nav-link.active { background-color: var(--sage-soft); }
+    .mobile-nav .nav-link::after { display: none; }
 
-    .mobile-nav.open {
-      display: flex;
+    /* Pages */
+    .page-section { display: none; animation: fadeIn 0.25s ease; }
+    .page-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .section-pad { padding: 64px 0; }
+    .section-header, .section-header-inline {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 30px; flex-wrap: wrap;
     }
+    .section-header-inline { align-items: center; }
+    .section-title { font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 800; color: var(--teal-deep); line-height: 1.25; }
+    .section-desc { color: var(--text-muted); font-size: 0.95rem; max-width: 620px; margin-top: 6px; }
 
-    .mobile-nav .nav-link {
-      padding: 10px 12px;
-      border-radius: var(--radius);
-    }
-
-    .mobile-nav .nav-link.active {
-      background-color: var(--sage-soft);
-    }
-
-    .mobile-nav .nav-link::after {
-      display: none;
-    }
-
-    /* ==================== PAGE SWITCHING ==================== */
-    .page-section {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .page-section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ==================== SECTION HEADINGS ==================== */
-    .section-pad {
-      padding: 64px 0;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-    }
-
-    .section-header-inline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      font-family: 'Montserrat', 'Inter', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--aqua-tambak);
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-size: clamp(1.45rem, 2.5vw, 2rem);
-      font-weight: 800;
-      color: var(--teal-deep);
-      line-height: 1.25;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 620px;
-      margin-top: 6px;
-    }
-
-    /* ==================== PAGE 1: BERANDA ==================== */
+    /* Hero */
     .hero-banner {
-      position: relative;
-      min-height: 580px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 140px 0 88px;
-      background-color: #243B0B;
+      position: relative; min-height: 580px; display: flex; align-items: center;
+      padding: 140px 0 88px; background-color: #103A57;
       background-image:
-        linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.90) 0%,
-          rgba(255, 255, 255, 0.42) 28%,
-          rgba(26, 75, 86, 0.30) 65%,
-          rgba(20, 45, 30, 0.62) 100%
-        ),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.42) 28%, rgba(16, 58, 87, 0.35) 65%, rgba(16, 58, 87, 0.72) 100%),
         url('images/banner-hero.jpg'),
-        linear-gradient(135deg, #E8F1F2 0%, #688557 52%, #1A4B56 100%);
-      background-size: cover;
-      background-position: center;
-      overflow: hidden;
+        linear-gradient(135deg, #CEE5D6 0%, #366B2B 52%, #103A57 100%);
+      background-size: cover; background-position: center; overflow: hidden;
     }
-
-    .hero-content-left {
-      position: relative;
-      max-width: 680px;
-      text-align: left;
-      z-index: 2;
-    }
-
+    .hero-content-left { position: relative; max-width: 680px; z-index: 2; }
     .hero-title {
-      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-      margin-bottom: 18px;
-      text-shadow:
-        0 4px 24px rgba(20, 45, 30, 0.55),
-        0 0 24px rgba(255, 255, 255, 0.20);
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem); font-weight: 800; text-transform: uppercase;
+      line-height: 1.1; color: #FFFFFF; margin-bottom: 18px;
+      text-shadow: 0 4px 24px rgba(16, 58, 87, 0.55);
     }
-
     .hero-subtitle {
-      font-size: clamp(0.98rem, 1.55vw, 1.16rem);
-      font-weight: 500;
-      line-height: 1.6;
-      color: #FFFFFF;
-      margin-bottom: 28px;
-      text-shadow: 0 2px 14px rgba(20, 45, 30, 0.62);
+      font-size: clamp(0.98rem, 1.55vw, 1.16rem); font-weight: 500; line-height: 1.6;
+      color: #FFFFFF; margin-bottom: 28px; text-shadow: 0 2px 14px rgba(16, 58, 87, 0.62);
     }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      gap: 12px;
-    }
-
     .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      color: #FFFFFF;
-      border-radius: var(--radius);
-      padding: 13px 24px;
-      font-weight: 700;
-      text-shadow: 0 1px 4px rgba(20, 45, 30, 0.35);
+      background: rgba(255, 255, 255, 0.28); backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #FFFFFF; border-radius: 8px; padding: 13px 24px; font-weight: 700;
     }
+    .btn-hero-glass:hover { background-color: var(--green-agri); border-color: var(--green-agri); transform: translateY(-2px); }
 
-    .btn-hero-glass:hover {
-      background-color: var(--green-agri);
-      border-color: var(--green-agri);
-      transform: translateY(-2px);
-    }
-
-    /* 2. Trust Bar */
-    .trust-bar {
-      background-color: var(--sage-soft);
-      border-bottom: 1px solid var(--sage-border);
-      padding: 26px 0;
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
+    /* Trust Bar */
+    .trust-bar { background-color: var(--sage-soft); border-bottom: 1px solid var(--sage-border); padding: 26px 0; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background-color: var(--white);
-      padding: 16px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; gap: 14px; background-color: var(--white);
+      padding: 16px; border-radius: var(--radius); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
     }
+    .trust-icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--green-agri); }
+    .trust-icon svg { width: 34px; height: 34px; }
+    .trust-item h4 { font-size: 0.9rem; font-weight: 700; color: var(--teal-deep); }
+    .trust-item p { font-size: 0.78rem; color: var(--text-muted); }
 
-    .trust-icon {
-      width: auto;
-      height: auto;
-      border-radius: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background-color: transparent;
-      color: var(--green-agri);
-    }
-
-    .trust-icon svg {
-      width: 34px;
-      height: 34px;
-    }
-
-    .trust-item h4 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--teal-deep);
-    }
-
-    .trust-item p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* 3. Kategori Produk */
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
+    /* Kategori */
+    .category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .category-card {
-      position: relative;
-      border-radius: var(--radius);
-      padding: 32px;
-      color: var(--white);
-      overflow: hidden;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 225px;
-      background-size: cover;
-      background-position: center;
-      box-shadow: var(--shadow-md);
+      position: relative; border-radius: var(--radius); padding: 32px; color: var(--white);
+      overflow: hidden; cursor: pointer; transition: var(--transition);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 225px;
+      background-size: cover; background-position: center; box-shadow: var(--shadow-md);
     }
-
-    .category-card:hover {
-      transform: translateY(-4px);
-    }
-
+    .category-card:hover { transform: translateY(-4px); }
     .category-card.mesin {
       background-color: #366B2B;
-      background-image:
-        linear-gradient(135deg, rgba(54, 107, 43, 0.48) 0%, rgba(16, 58, 87, 0.34) 100%),
-        url('images/kategori-mesin.jpg');
+      background-image: linear-gradient(135deg, rgba(54, 107, 43, 0.52) 0%, rgba(16, 58, 87, 0.42) 100%), url('images/kategori-mesin.jpg');
     }
-
     .category-card.plastik {
       background-color: #103A57;
-      background-image:
-        linear-gradient(135deg, rgba(16, 58, 87, 0.48) 0%, rgba(48, 123, 142, 0.34) 100%),
-        url('images/kategori-plastik.jpeg');
+      background-image: linear-gradient(135deg, rgba(16, 58, 87, 0.52) 0%, rgba(48, 123, 142, 0.42) 100%), url('images/kategori-plastik.jpeg');
     }
-
-    .category-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 5px 12px;
-      border-radius: var(--radius);
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      width: fit-content;
-    }
-
-    .category-card h3 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .category-card-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-
+    .category-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
     .category-logo-box {
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-      background-color: rgba(255, 255, 255, 0.94);
-      border-radius: 10px;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      width: 56px; height: 56px; flex-shrink: 0; background-color: rgba(255, 255, 255, 0.94);
+      border-radius: 10px; padding: 4px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
-
-    .category-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .category-head-text h3 {
-      margin-bottom: 2px;
-    }
-
-    .category-head-text h4 {
-      margin-bottom: 0;
-    }
-
-    .category-card h4 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #F4D35E;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-      margin-bottom: 10px;
-    }
-
-    .category-card p {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.96);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
-      max-width: 440px;
-      margin-bottom: 20px;
-    }
-
+    .category-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .category-card h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 2px; }
+    .category-card h4 { font-size: 1.05rem; font-weight: 700; color: #F4D35E; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
+    .category-card p { font-size: 0.92rem; font-weight: 700; color: rgba(255, 255, 255, 0.96); max-width: 440px; margin-bottom: 20px; }
     .category-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: #FFFFFF;
-      align-self: flex-end;
-      padding: 9px 18px;
-      background: rgba(255, 255, 255, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-      border-radius: 8px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      text-shadow: 0 1px 4px rgba(20, 45, 30, 0.35);
-      transition: var(--transition);
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem;
+      color: #FFFFFF; align-self: flex-end; padding: 9px 18px;
+      background: rgba(255, 255, 255, 0.28); border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 8px; backdrop-filter: blur(10px); transition: var(--transition);
     }
+    .category-card:hover .category-cta { background-color: var(--green-agri); border-color: var(--green-agri); transform: translateX(3px); }
 
-    .category-card:hover .category-cta {
-      background-color: var(--green-agri);
-      border-color: var(--green-agri);
-      color: var(--white);
-      transform: translateX(3px);
-    }
-
-    /* 4. Produk Unggulan (Carousel Interaktif) */
-    .carousel-wrapper {
-      position: relative;
-      padding: 0 8px;
-    }
-
-    .carousel-viewport {
-      overflow: hidden;
-      border-radius: var(--radius);
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-      padding: 6px 2px 14px;
-    }
-
-    .carousel-viewport:active {
-      cursor: grabbing;
-    }
-
-    .carousel-track {
-      display: flex;
-      gap: 18px;
-      transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-      will-change: transform;
-    }
-
-    .carousel-track.is-dragging {
-      transition: none;
-    }
-
-    .carousel-slide {
-      flex: 0 0 calc((100% - 54px) / 4);
-      min-width: 0;
-    }
-
+    /* Carousel */
+    .carousel-wrapper { position: relative; padding: 0 8px; }
+    .carousel-viewport { overflow: hidden; border-radius: var(--radius); cursor: grab; user-select: none; padding: 6px 2px 14px; }
+    .carousel-track { display: flex; gap: 18px; transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); will-change: transform; }
+    .carousel-track.is-dragging { transition: none; }
+    .carousel-slide { flex: 0 0 calc((100% - 54px) / 4); min-width: 0; }
     .carousel-arrow-btn {
-      position: absolute;
-      top: 34%;
-      transform: translateY(-50%);
-      z-index: 20;
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius);
-      background-color: rgba(255, 255, 255, 0.96);
-      border: 1.5px solid var(--border-light);
-      color: var(--teal-deep);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(26, 75, 86, 0.18);
-      transition: var(--transition);
+      position: absolute; top: 34%; transform: translateY(-50%); z-index: 20; width: 42px; height: 42px;
+      border-radius: var(--radius); background-color: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--border-light); color: var(--teal-deep);
+      display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(16, 58, 87, 0.18);
     }
-
     .carousel-arrow-btn.prev { left: -14px; }
     .carousel-arrow-btn.next { right: -14px; }
+    .carousel-arrow-btn:hover { background-color: var(--teal-deep); color: var(--white); }
+    .carousel-nav-row { display: flex; align-items: center; justify-content: center; margin-top: 16px; }
+    .carousel-dots { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .carousel-dot { width: 10px; height: 7px; border-radius: var(--radius); background-color: var(--sage-border); transition: var(--transition); }
+    .carousel-dot.active { width: 26px; background-color: var(--green-agri); }
 
-    .carousel-arrow-btn:hover {
-      background-color: var(--teal-deep);
-      color: var(--white);
-      border-color: var(--teal-deep);
-      transform: translateY(-50%) scale(1.04);
-    }
-
-    .carousel-nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 16px;
-    }
-
-    .carousel-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .carousel-dot {
-      width: 10px;
-      height: 7px;
-      border-radius: var(--radius);
-      background-color: var(--sage-border);
-      transition: var(--transition);
-    }
-
-    .carousel-dot.active {
-      width: 26px;
-      background-color: var(--green-agri);
-    }
-
-    /* Kartu Produk (Dipakai di Carousel & Katalog 5 Kolom) */
-    .product-grid-5 {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
-    }
-
+    /* Products */
+    .product-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
     .product-card {
-      background-color: var(--white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      transition: var(--transition);
-      box-shadow: var(--shadow-sm);
+      background-color: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; height: 100%;
+      transition: var(--transition); box-shadow: var(--shadow-sm);
     }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 26px rgba(26, 75, 86, 0.16);
-      border-color: var(--teal-deep);
-      background-color: #DCE8E5;
-    }
-
-    .product-card:hover .product-thumb {
-      background-color: #D2E2DF;
-    }
-
-    .product-card:hover .product-thumb img,
-    .product-card:hover .product-thumb .file-placeholder {
-      filter: brightness(0.92);
-    }
-
-    .product-thumb {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background-color: #EEF5F4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .product-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(16, 58, 87, 0.16); border-color: var(--teal-deep); }
+    .product-thumb { position: relative; aspect-ratio: 1 / 1; background-color: #EEF5F4; overflow: hidden; }
+    .product-thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
     .badge-cat {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      padding: 4px 10px;
-      border-radius: var(--radius);
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.02em;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      position: absolute; top: 10px; left: 10px; z-index: 2; padding: 4px 10px;
+      border-radius: var(--radius); font-size: 0.66rem; font-weight: 700; color: var(--white);
     }
-
     .badge-cat.mesin { background-color: var(--green-agri); }
     .badge-cat.plastik { background-color: var(--aqua-tambak); }
-
-    .badge-brand {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      z-index: 2;
-      padding: 3px 8px;
-      border-radius: var(--radius);
-      font-size: 0.64rem;
-      font-weight: 700;
-    }
-
-    .badge-brand.cva {
-      background-color: #EBF7F8;
-      color: var(--teal-deep);
-      border: 1px solid rgba(74, 184, 198, 0.5);
-    }
-
-    .product-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
+    .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
     .product-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--teal-deep);
-      line-height: 1.38;
-      letter-spacing: 0.01em;
-      margin-bottom: 6px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 2.4em;
+      font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 600; color: var(--teal-deep);
+      line-height: 1.38; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden; min-height: 2.4em;
     }
+    .product-spec-short { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .product-price { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 800; color: var(--green-agri); margin-top: auto; margin-bottom: 12px; }
+    .product-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .product-actions .btn { padding: 8px 10px; font-size: 0.8rem; }
 
-    .product-spec-short {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .product-price {
-      font-family: 'Montserrat', 'Inter', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--green-agri);
-      margin-top: auto;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-
-    .product-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .product-actions .btn {
-      padding: 8px 10px;
-      font-size: 0.8rem;
-    }
-
-    /* 5. Aktivitas Media Sosial (Instagram & TikTok) */
-    .ig-section {
-      background-color: var(--white);
-      border-top: 1px solid var(--border-light);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .ig-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
+    /* Social Section */
+    .ig-section { background-color: var(--white); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+    .ig-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .ig-card {
-      background-color: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid #E2ECE6;
-      box-shadow: 0 6px 20px rgba(26, 75, 86, 0.06);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      background-color: var(--white); border-radius: var(--radius); overflow: hidden;
+      border: 1px solid #E2ECE6; box-shadow: 0 6px 20px rgba(16, 58, 87, 0.06);
+      display: flex; flex-direction: column; transition: var(--transition);
     }
-
-    .ig-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px rgba(26, 75, 86, 0.12);
-      border-color: var(--aqua-tambak);
-    }
-
-    .ig-card-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background-color: #EBF1F0;
-    }
-
-    .ig-card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
-    }
-
-    .ig-card:hover .ig-card-media img {
-      transform: scale(1.04);
-    }
-
+    .ig-card:hover { transform: translateY(-4px); border-color: var(--aqua-tambak); }
+    .ig-card-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background-color: #EBF1F0; }
+    .ig-card-media img { width: 100%; height: 100%; object-fit: cover; }
     .ig-card-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      background: rgba(26, 75, 86, 0.9);
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: var(--radius);
-      letter-spacing: 0.02em;
+      position: absolute; top: 12px; left: 12px; background: rgba(16, 58, 87, 0.9);
+      color: #FFFFFF; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius);
     }
-
-    .ig-card-body {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 12px;
-    }
-
-    .ig-card-caption {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--teal-deep);
-      line-height: 1.45;
-    }
-
-    .ig-card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      padding-top: 10px;
-      border-top: 1px solid var(--border-light);
-    }
-
-    .ig-card-link {
-      font-weight: 700;
-      color: var(--green-agri);
-    }
-
-    .social-header-btns {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .ig-card-body { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 12px; }
+    .ig-card-caption { font-size: 0.94rem; font-weight: 700; color: var(--teal-deep); line-height: 1.45; }
+    .ig-card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); padding-top: 10px; border-top: 1px solid var(--border-light); }
+    .ig-card-link { font-weight: 700; color: var(--green-agri); }
+    .social-header-btns { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .ig-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: var(--radius);
-      border: 1.5px solid var(--teal-deep);
-      color: var(--teal-deep);
-      background-color: var(--white);
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: var(--transition);
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+      border-radius: 8px; border: 1.5px solid var(--teal-deep); color: var(--teal-deep);
+      background-color: var(--white); font-weight: 700; font-size: 0.9rem; transition: var(--transition);
     }
+    .ig-pill-btn:hover { background-color: var(--teal-deep); color: var(--white); }
 
-    .ig-pill-btn:hover {
-      background-color: var(--teal-deep);
-      color: var(--white);
-      transform: translateY(-2px);
-    }
-
-    /* 6. Ulasan Pelanggan di Beranda — Vertical Auto-Scroll Marquee */
-    .home-reviews-section {
-      background-color: var(--sage-soft);
-      border-top: 1px solid var(--sage-border);
-      border-bottom: 1px solid var(--sage-border);
-    }
-
+    /* Reviews */
+    .home-reviews-section, .reviews-section { background-color: var(--sage-soft); border-top: 1px solid var(--sage-border); border-bottom: 1px solid var(--sage-border); }
     .v-review-viewport {
-      position: relative;
-      overflow: hidden;
-      height: 410px;
-      border-radius: var(--radius);
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        #000000 10%,
-        #000000 90%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        #000000 10%,
-        #000000 90%,
-        transparent 100%
-      );
-    }
-
-    .v-review-track {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding: 8px 2px;
-      will-change: transform;
-      animation: vReviewAutoScroll 48s linear infinite;
-    }
-
-    .v-review-viewport:hover .v-review-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes vReviewAutoScroll {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-50%); }
-    }
-
-    .v-review-slide {
-      flex-shrink: 0;
-    }
-
-    .review-card {
-      background-color: var(--white);
-      border: 1px solid rgba(26, 75, 86, 0.10);
-      border-radius: var(--radius);
-      padding: 22px 26px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 4px 16px rgba(26, 75, 86, 0.06);
-      transition: var(--transition);
-    }
-
-    .review-card:hover {
-      box-shadow: var(--shadow-md);
-    }
-
-    .review-meta {
-      border-bottom: 1px solid var(--border-light);
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .review-author-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .review-avatar-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .review-avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--aqua-tambak);
-      background-color: var(--sage-soft);
-    }
-
-    .review-author {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--teal-deep);
-    }
-
-    .review-info {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .verified-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #0D9488;
-      background-color: transparent;
-      padding: 0;
-      white-space: nowrap;
-    }
-
-    .verified-badge svg {
-      flex-shrink: 0;
-    }
-
-    .review-stars {
-      color: var(--wheat-warm);
-      font-size: 1.05rem;
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
-
-    .review-quote {
-      font-size: 0.92rem;
-      color: var(--text-main);
-      margin-bottom: 0;
-      flex: 1;
-      line-height: 1.6;
-    }
-
-    /* ==================== PAGE 2: KATALOG PRODUK ==================== */
-    .page-header-strip {
-      position: relative;
-      background-color: #103A57;
-      background-size: cover;
-      background-position: center;
-      color: var(--white);
-      padding: 132px 0 50px;
-    }
-
-    .page-header-strip.header-katalog {
-      background-image:
-        linear-gradient(135deg, rgba(16, 58, 87, 0.45) 0%, rgba(48, 123, 142, 0.32) 100%),
-        url('images/banner-katalog.jpg'),
-        linear-gradient(135deg, #103A57 0%, #307B8E 100%);
-    }
-
-    .page-header-strip.header-tentang {
-      background-image:
-        linear-gradient(135deg, rgba(16, 58, 87, 0.45) 0%, rgba(48, 123, 142, 0.32) 100%),
-        url('images/banner-tentang.jpg'),
-        linear-gradient(135deg, #103A57 0%, #307B8E 100%);
-    }
-
-    .page-header-strip.header-katalog {
-      background-image:
-        linear-gradient(135deg, rgba(26, 75, 86, 0.45) 0%, rgba(36, 95, 108, 0.32) 100%),
-        url('images/banner-katalog.jpg'),
-        linear-gradient(135deg, #1A4B56 0%, #245F6C 100%);
-    }
-
-    .page-header-strip.header-tentang {
-      background-image:
-        linear-gradient(135deg, rgba(26, 75, 86, 0.45) 0%, rgba(36, 95, 108, 0.32) 100%),
-        url('images/banner-tentang.jpg'),
-        linear-gradient(135deg, #1A4B56 0%, #245F6C 100%);
-    }
-
-    .page-header-strip h1 {
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
-      font-weight: 800;
-      margin-bottom: 8px;
-      text-shadow: 0 2px 12px rgba(15, 36, 42, 0.45);
-    }
-
-    .page-header-strip p {
-      font-size: 0.96rem;
-      color: rgba(255, 255, 255, 0.92);
-      max-width: 680px;
-      text-shadow: 0 1px 8px rgba(15, 36, 42, 0.4);
-    }
-
-    /* Layout 2 Kolom Katalog: Sidebar Kategori Sticky (Kiri) + Topbar Static & Grid 5 Kolom (Kanan) */
-    .catalog-layout {
-      display: grid;
-      grid-template-columns: 215px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    /* Sidebar Kategori di Kiri (Sticky saat Scroll) */
-    .catalog-sidebar {
-      position: sticky;
-      top: 100px;
-      max-height: calc(100vh - 120px);
-      overflow-y: auto;
-      padding: 4px 6px 12px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .sidebar-cat-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--teal-deep);
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .sidebar-cat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .sidebar-cat-btn {
-      position: relative;
-      width: 100%;
-      text-align: left;
-      padding: 8px 8px 8px 18px;
-      border-radius: var(--radius);
-      font-size: 0.84rem;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--text-main);
-      transition: var(--transition);
-      display: flex;
-      align-items: flex-start;
-    }
-
-    .sidebar-cat-btn::before {
-      content: '▸';
-      position: absolute;
-      left: 4px;
-      top: 7px;
-      font-size: 0.88rem;
-      color: var(--green-agri);
-      opacity: 0;
-      transform: translateX(-3px);
-      transition: var(--transition);
-    }
-
-    .sidebar-cat-btn:hover {
-      color: var(--teal-deep);
-      background-color: rgba(26, 75, 86, 0.05);
-    }
-
-    .sidebar-cat-btn.active {
-      color: var(--green-agri);
-      font-weight: 700;
-    }
-
-    .sidebar-cat-btn.active::before {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .catalog-count {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding-top: 12px;
-      border-top: 1px solid var(--border-light);
-    }
-
-    /* Area Utama Katalog (Bar Urutkan Static + Search + Grid 5 Kolom) */
-    .catalog-main {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-width: 0;
-    }
-
-    .catalog-topbar {
-      position: static;
-      background-color: #EDF2EF;
-      border: 1px solid var(--border-light);
-      border-radius: 4px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .catalog-sort-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sort-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-right: 4px;
-    }
-
-    .sort-btn {
-      padding: 8px 14px;
-      border-radius: var(--radius);
-      background-color: var(--white);
-      border: 1px solid var(--border-light);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-main);
-      transition: var(--transition);
-    }
-
-    .sort-btn:hover {
-      border-color: var(--teal-deep);
-      color: var(--teal-deep);
-    }
-
-    .sort-btn.active {
-      background-color: var(--green-agri);
-      border-color: var(--green-agri);
-      color: var(--white);
-    }
-
-    .sort-select {
-      padding: 8px 32px 8px 12px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-light);
-      background-color: var(--white);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-main);
-      cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231A4B56' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      transition: var(--transition);
-    }
-
-    .sort-select:focus {
-      outline: none;
-      border-color: var(--teal-deep);
-    }
-
-    .sort-select.active {
-      border-color: var(--green-agri);
-      color: var(--green-agri);
-    }
-
-    .catalog-topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-left: auto;
-    }
-
-    .search-box {
-      position: relative;
-      width: 230px;
-      max-width: 100%;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 8px 14px 8px 36px;
-      border-radius: 20px;
-      border: 1px solid var(--border-light);
-      font-family: inherit;
-      font-size: 0.84rem;
-      color: var(--text-main);
-      background-color: var(--white);
-      transition: var(--transition);
-    }
-
-    .search-box input:focus {
-      outline: none;
-      border-color: var(--teal-deep);
-    }
-
-    /* Penyesuaian Grid 5 Kolom di Dalam Area Katalog agar Proporsional */
-    .catalog-main .product-grid-5 {
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
-
-    .catalog-main .badge-cat {
-      display: none;
-    }
-
-    .catalog-main .product-body {
-      padding: 11px;
-    }
-
-    .catalog-main .product-title {
-      font-size: 0.83rem;
-      margin-bottom: 5px;
-    }
-
-    .catalog-main .product-spec-short {
-      font-size: 0.72rem;
-      margin-bottom: 8px;
-    }
-
-    .catalog-main .product-price {
-      font-size: 0.82rem;
-      margin-bottom: 10px;
-    }
-
-    .catalog-main .product-actions {
-      gap: 6px;
-    }
-
-    .catalog-main .product-actions .btn {
-      padding: 7px 6px;
-      font-size: 0.75rem;
-      gap: 4px;
-    }
-
-    /* Paginasi Bawah Katalog */
-    .catalog-pagination {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .page-num-btn {
-      min-width: 36px;
-      height: 36px;
-      padding: 0 10px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border-light);
-      background-color: var(--white);
-      color: var(--teal-deep);
-      font-size: 0.86rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: var(--transition);
-    }
-
-    .page-num-btn:hover:not(:disabled) {
-      border-color: var(--teal-deep);
-      background-color: var(--bg-mist);
-    }
-
-    .page-num-btn.active {
-      background-color: var(--green-agri);
-      border-color: var(--green-agri);
-      color: var(--white);
-    }
-
-    .page-num-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .empty-state {
-      background-color: var(--white);
-      border: 1px dashed var(--sage-border);
-      border-radius: var(--radius);
-      padding: 48px 20px;
-      text-align: center;
-      color: var(--text-muted);
-    }
-
-    /* ==================== PAGE 4: DETAIL PRODUK ==================== */
-    .detail-page-wrap {
-      padding: 118px 0 68px;
-    }
-
-    .breadcrumb-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .breadcrumb-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-    }
-
-    .breadcrumb-links a:hover {
-      color: var(--green-agri);
-      text-decoration: underline;
-    }
-
-    .detail-layout {
-      background-color: var(--white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 32px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .gallery-main {
-      aspect-ratio: 4 / 3;
-      border-radius: var(--radius);
-      overflow: hidden;
-      background-color: #EEF5F4;
-      border: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-
-    .gallery-main img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .gallery-thumbs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .gallery-thumb-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 6px;
-      border-radius: var(--radius);
-      border: 1.5px solid var(--border-light);
-      background-color: var(--bg-mist);
-      transition: var(--transition);
-    }
-
-    .gallery-thumb-btn.active,
-    .gallery-thumb-btn:hover {
-      border-color: var(--green-agri);
-      background-color: var(--white);
-    }
-
-    .gallery-thumb-media {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border-radius: var(--radius);
-    }
-
-    .gallery-thumb-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .gallery-thumb-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--teal-deep);
-    }
-
-    .detail-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .detail-badges .badge-cat,
-    .detail-badges .badge-brand {
-      position: static;
-    }
-
-    .detail-title {
-      font-size: clamp(1.45rem, 2.4vw, 2rem);
-      font-weight: 800;
-      color: var(--teal-deep);
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-
-    .detail-price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--green-agri);
-      margin-bottom: 16px;
-    }
-
-    .detail-desc {
-      font-size: 0.94rem;
-      color: var(--text-main);
-      margin-bottom: 22px;
-      line-height: 1.7;
-    }
-
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 26px;
-      font-size: 0.88rem;
-    }
-
-    .spec-table th,
-    .spec-table td {
-      padding: 11px 14px;
-      border: 1px solid var(--border-light);
-      text-align: left;
-    }
-
-    .spec-table th {
-      width: 38%;
-      background-color: var(--bg-mist);
-      color: var(--teal-deep);
-      font-weight: 700;
-    }
-
-    .detail-cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .detail-cta-main {
-      width: 100%;
-      padding: 14px 20px;
-      font-size: 0.96rem;
-    }
-
-    .detail-cta-market {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* ==================== PAGE 3: TENTANG KAMI & KONTAK ==================== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .about-card {
-      background-color: var(--white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      padding: 30px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .about-card p {
-      font-size: 0.94rem;
-      color: var(--text-main);
-      margin-bottom: 14px;
-      line-height: 1.7;
-    }
-
-    .doc-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .doc-card {
-      background-color: var(--white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .doc-media {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background-color: #E8F1F2;
-    }
-
-    .doc-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .doc-caption {
-      padding: 11px 14px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--teal-deep);
-      text-align: center;
-    }
-
-    .reviews-section {
-      background-color: var(--sage-soft);
-      border-top: 1px solid var(--sage-border);
-      border-bottom: 1px solid var(--sage-border);
-    }
-
-    /* Ulasan Pelanggan di Halaman Tentang Kami — Horizontal Auto-Scroll Marquee */
+      position: relative; overflow: hidden; height: 410px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .v-review-track { display: flex; flex-direction: column; gap: 16px; animation: vReviewAutoScroll 48s linear infinite; }
+    .v-review-viewport:hover .v-review-track { animation-play-state: paused; }
+    @keyframes vReviewAutoScroll { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
     .h-review-viewport {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      padding: 6px 0 12px;
-      -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        #000000 4%,
-        #000000 96%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        #000000 4%,
-        #000000 96%,
-        transparent 100%
-      );
+      position: relative; overflow: hidden; width: 100%; padding: 6px 0 12px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
     }
-
-    .h-review-track {
-      display: flex;
-      width: max-content;
-      will-change: transform;
-      animation: hReviewAutoScroll 55s linear infinite;
+    .h-review-track { display: flex; width: max-content; animation: hReviewAutoScroll 55s linear infinite; }
+    .h-review-viewport:hover .h-review-track { animation-play-state: paused; }
+    @keyframes hReviewAutoScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .h-review-slide { flex: 0 0 360px; margin-right: 20px; display: flex; }
+    .review-card {
+      background-color: var(--white); border: 1px solid rgba(16, 58, 87, 0.10);
+      border-radius: var(--radius); padding: 22px 26px; display: flex; flex-direction: column;
+      box-shadow: 0 4px 16px rgba(16, 58, 87, 0.06); width: 100%;
     }
-
-    .h-review-viewport:hover .h-review-track {
-      animation-play-state: paused;
+    .review-meta {
+      border-bottom: 1px solid var(--border-light); padding-bottom: 12px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-
-    @keyframes hReviewAutoScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    .review-author-wrap { display: flex; align-items: center; gap: 12px; }
+    .review-avatar-box { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+    .review-avatar { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 2px solid var(--aqua-tambak); }
+    .review-author { font-size: 0.9rem; font-weight: 700; color: var(--teal-deep); }
+    .review-info { font-size: 0.78rem; color: var(--text-muted); }
+    .verified-badge {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem;
+      font-weight: 700; color: #0D9488; background-color: transparent; padding: 0; white-space: nowrap;
     }
+    .review-stars { color: var(--wheat-warm); font-size: 1.05rem; letter-spacing: 2px; margin-bottom: 8px; }
+    .review-quote { font-size: 0.92rem; color: var(--text-main); line-height: 1.6; }
 
-    .h-review-slide {
-      flex: 0 0 360px;
-      margin-right: 20px;
-      display: flex;
+    /* Catalog & Headers */
+    .page-header-strip {
+      background-color: #103A57; background-size: cover; background-position: center;
+      color: var(--white); padding: 132px 0 50px;
     }
-
-    .h-review-slide .review-card {
-      width: 100%;
-      height: 100%;
+    .page-header-strip.header-katalog {
+      background-image: linear-gradient(135deg, rgba(16, 58, 87, 0.55) 0%, rgba(48, 123, 142, 0.42) 100%), url('images/banner-katalog.jpg');
     }
-
-    @keyframes highlightPulse {
-      0% { box-shadow: inset 0 0 0 0 rgba(110, 155, 20, 0.35); }
-      40% { box-shadow: inset 0 0 0 6px rgba(110, 155, 20, 0.35); }
-      100% { box-shadow: inset 0 0 0 0 rgba(110, 155, 20, 0); }
+    .page-header-strip.header-tentang {
+      background-image: linear-gradient(135deg, rgba(16, 58, 87, 0.55) 0%, rgba(48, 123, 142, 0.42) 100%), url('images/banner-tentang.jpg');
     }
-
-    .highlight-pulse {
-      animation: highlightPulse 1.4s ease;
+    .page-header-strip h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 8px; }
+    .page-header-strip p { font-size: 0.96rem; color: rgba(255, 255, 255, 0.92); max-width: 680px; }
+    .catalog-layout { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .catalog-sidebar { position: sticky; top: 100px; max-height: calc(100vh - 120px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .sidebar-cat-header {
+      display: flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif;
+      font-size: 1rem; font-weight: 800; color: var(--teal-deep); padding-bottom: 12px; border-bottom: 1px solid var(--border-light);
     }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 28px;
-      align-items: start;
+    .sidebar-cat-list { display: flex; flex-direction: column; gap: 4px; }
+    .sidebar-cat-btn {
+      position: relative; width: 100%; text-align: left; padding: 8px 8px 8px 18px;
+      border-radius: var(--radius); font-size: 0.84rem; font-weight: 600; color: var(--text-main); transition: var(--transition);
     }
-
-    .channel-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 18px;
+    .sidebar-cat-btn::before {
+      content: '▸'; position: absolute; left: 4px; top: 7px; color: var(--green-agri);
+      opacity: 0; transform: translateX(-3px); transition: var(--transition);
     }
+    .sidebar-cat-btn:hover { background-color: rgba(16, 58, 87, 0.05); }
+    .sidebar-cat-btn.active { color: var(--green-agri); font-weight: 700; }
+    .sidebar-cat-btn.active::before { opacity: 1; transform: translateX(0); }
+    .catalog-count { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); padding-top: 12px; border-top: 1px solid var(--border-light); }
+    .catalog-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .catalog-topbar {
+      background-color: #EDF2EF; border: 1px solid var(--border-light); border-radius: 4px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .catalog-sort-group { display: flex; align-items: center; gap: 8px; }
+    .sort-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+    .sort-select {
+      padding: 8px 28px 8px 12px; border-radius: var(--radius); border: 1px solid var(--border-light);
+      background-color: var(--white); font-size: 0.84rem; font-weight: 600; color: var(--text-main);
+    }
+    .search-box { position: relative; width: 230px; }
+    .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+    .search-box input {
+      width: 100%; padding: 8px 14px 8px 36px; border-radius: 20px; border: 1px solid var(--border-light);
+      font-size: 0.84rem; background-color: var(--white);
+    }
+    .catalog-main .badge-cat { display: none; }
+    .catalog-main .product-grid-5 { gap: 12px; }
+    .catalog-pagination { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; }
+    .page-num-btn {
+      min-width: 36px; height: 36px; padding: 0 10px; border-radius: var(--radius);
+      border: 1px solid var(--border-light); background-color: var(--white); color: var(--teal-deep); font-weight: 700;
+    }
+    .page-num-btn.active { background-color: var(--green-agri); border-color: var(--green-agri); color: var(--white); }
 
+    /* Detail */
+    .detail-page-wrap { padding: 118px 0 68px; }
+    .breadcrumb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .breadcrumb-links { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-muted); flex-wrap: wrap; }
+    .detail-layout {
+      background-color: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius);
+      padding: 32px; box-shadow: var(--shadow-sm); display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px;
+    }
+    .gallery-main { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background-color: #EEF5F4; border: 1px solid var(--border-light); margin-bottom: 14px; }
+    .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .gallery-thumb-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px;
+      border-radius: var(--radius); border: 1.5px solid var(--border-light); background-color: var(--bg-mist);
+    }
+    .gallery-thumb-btn.active { border-color: var(--green-agri); background-color: var(--white); }
+    .gallery-thumb-media { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+    .gallery-thumb-media img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-thumb-label { font-size: 0.7rem; font-weight: 700; color: var(--teal-deep); }
+    .detail-badges .badge-cat { position: static; margin-bottom: 12px; display: inline-block; }
+    .detail-title { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 800; color: var(--teal-deep); margin-bottom: 10px; }
+    .detail-price { font-size: 1.35rem; font-weight: 800; color: var(--green-agri); margin-bottom: 16px; }
+    .detail-desc { font-size: 0.94rem; margin-bottom: 22px; line-height: 1.7; }
+    .spec-table { width: 100%; border-collapse: collapse; margin-bottom: 26px; font-size: 0.88rem; }
+    .spec-table th, .spec-table td { padding: 11px 14px; border: 1px solid var(--border-light); text-align: left; }
+    .spec-table th { width: 38%; background-color: var(--bg-mist); color: var(--teal-deep); font-weight: 700; }
+    .detail-cta-stack { display: flex; flex-direction: column; gap: 10px; }
+    .detail-cta-market { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* About & Contact */
+    .about-grid, .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .about-card {
+      background-color: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius);
+      padding: 30px; box-shadow: var(--shadow-sm);
+    }
+    .about-card p { font-size: 0.94rem; margin-bottom: 14px; line-height: 1.7; }
+    .doc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .doc-card { background-color: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); overflow: hidden; }
+    .doc-media { aspect-ratio: 4 / 3; overflow: hidden; background-color: #E8F1F2; }
+    .doc-media img { width: 100%; height: 100%; object-fit: cover; }
+    .doc-caption { padding: 11px 14px; font-size: 0.84rem; font-weight: 700; color: var(--teal-deep); text-align: center; }
+    .channel-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
     .channel-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius);
-      border: 1.5px solid var(--border-light);
-      background-color: var(--bg-mist);
-      transition: var(--transition);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; border-radius: var(--radius); border: 1.5px solid var(--border-light); background-color: var(--bg-mist);
     }
-
-    .channel-item:hover {
-      border-color: var(--aqua-tambak);
-      background-color: var(--white);
-      transform: translateX(3px);
-    }
-
-    .channel-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .channel-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--white);
-    }
-
-    .channel-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--teal-deep);
-      margin-bottom: 6px;
-    }
-
+    .channel-left { display: flex; align-items: center; gap: 12px; }
+    .channel-badge { width: 42px; height: 42px; border-radius: var(--radius); overflow: hidden; background-color: var(--white); flex-shrink: 0; }
+    .channel-badge img { width: 100%; height: 100%; object-fit: contain; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--teal-deep); margin-bottom: 6px; }
     .form-control {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius);
-      border: 1.5px solid var(--border-light);
-      background-color: var(--bg-mist);
-      font-family: inherit;
-      font-size: 0.92rem;
-      color: var(--text-main);
-      transition: var(--transition);
+      width: 100%; padding: 11px 14px; border-radius: var(--radius); border: 1.5px solid var(--border-light);
+      background-color: var(--bg-mist); font-family: inherit; font-size: 0.92rem;
     }
 
-    .form-control:focus {
-      outline: none;
-      border-color: var(--aqua-tambak);
-      background-color: var(--white);
-    }
+    /* Footer */
+    .site-footer { background-color: var(--footer-dark); color: #EBF4F5; padding: 52px 0 26px; }
+    .footer-grid { display: grid; grid-template-columns: 1.15fr 0.95fr 1.2fr; gap: 44px; margin-bottom: 34px; }
+    .footer-title { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 800; text-transform: uppercase; color: var(--white); margin-bottom: 16px; }
+    .footer-text { font-size: 0.86rem; color: rgba(235, 244, 245, 0.85); line-height: 1.7; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; font-size: 0.87rem; }
+    .footer-links a { display: inline-flex; align-items: center; gap: 10px; color: rgba(235, 244, 245, 0.88); }
+    .footer-link-logo { width: 34px; height: 34px; border-radius: var(--radius); background-color: var(--white); padding: 3px; flex-shrink: 0; }
+    .footer-link-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .footer-hours li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.85rem; }
+    .footer-map { width: 100%; height: 155px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--radius); margin-top: 16px; }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 20px; text-align: center; font-size: 0.84rem; color: rgba(235, 244, 245, 0.76); }
 
-    /* ==================== FOOTER GLOBAL 3 KOLOM (#12343B) ==================== */
-    .site-footer {
-      background-color: var(--footer-dark);
-      color: #EBF4F5;
-      padding: 52px 0 26px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.95fr 1.2fr;
-      gap: 44px;
-      margin-bottom: 34px;
-      align-items: start;
-    }
-
-    .footer-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--white);
-      margin-bottom: 16px;
-    }
-
-    .footer-text {
-      font-size: 0.86rem;
-      color: rgba(235, 244, 245, 0.85);
-      line-height: 1.7;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.87rem;
-    }
-
-    .footer-links a {
-      color: rgba(235, 244, 245, 0.88);
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .footer-link-logo {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      border-radius: var(--radius);
-      background-color: var(--white);
-      padding: 3px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .footer-link-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .footer-links a:hover {
-      color: var(--white);
-      text-decoration: underline;
-    }
-
-    .footer-hours {
-      display: flex;
-      flex-direction: column;
-      font-size: 0.85rem;
-      margin-bottom: 16px;
-    }
-
-    .footer-hours li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(235, 244, 245, 0.92);
-    }
-
-    .footer-hours li:first-child {
-      padding-top: 0;
-    }
-
-    .footer-map {
-      width: 100%;
-      height: 155px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
-    }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 20px;
-      text-align: center;
-      font-size: 0.84rem;
-      color: rgba(235, 244, 245, 0.76);
-    }
-
-    /* ==================== FLOATING WA (MELENGKUNG) & TOAST ==================== */
+    /* Floating WA & Toast */
     .floating-wa {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 950;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background-color: var(--wa-color);
-      color: var(--white);
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38);
-      transition: var(--transition);
+      position: fixed; right: 22px; bottom: 22px; z-index: 950; display: inline-flex; align-items: center; gap: 9px;
+      background-color: var(--wa-color); color: var(--white); padding: 12px 20px; border-radius: 999px;
+      font-weight: 700; font-size: 0.88rem; box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38); transition: var(--transition);
     }
-
-    .floating-wa:hover {
-      background-color: #1EBE5D;
-      transform: translateY(-2px);
-    }
-
+    .floating-wa:hover { background-color: #1EBE5D; transform: translateY(-2px); }
     .toast-notif {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translateX(-50%) translateY(90px);
-      background-color: var(--teal-deep);
-      color: var(--white);
-      padding: 12px 22px;
-      border-radius: var(--radius);
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
-      z-index: 2100;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.3s ease;
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(90px);
+      background-color: var(--teal-deep); color: var(--white); padding: 12px 22px; border-radius: var(--radius);
+      font-size: 0.88rem; font-weight: 600; z-index: 2100; opacity: 0; transition: all 0.3s ease;
     }
+    .toast-notif.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast-notif.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ==================== EFEK MUNCUL SAAT DI-SCROLL (SCROLL REVEAL) ==================== */
-    .scroll-reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
-    }
-
-    .scroll-reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ==================== RESPONSIF (TABLET & MOBILE) ==================== */
-    @media (max-width: 1180px) {
-      .catalog-main .product-grid-5 { grid-template-columns: repeat(4, 1fr); }
-    }
+    /* Scroll Reveal */
+    .scroll-reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 1100px) {
-      .product-grid-5 { grid-template-columns: repeat(3, 1fr); }
-      .catalog-main .product-grid-5 { grid-template-columns: repeat(3, 1fr); }
+      .product-grid-5, .catalog-main .product-grid-5 { grid-template-columns: repeat(3, 1fr); }
       .carousel-slide { flex: 0 0 calc((100% - 36px) / 3); }
       .trust-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
     @media (max-width: 860px) {
       .main-nav { display: none; }
       .mobile-menu-btn { display: inline-flex; }
-      .header-socials .social-icon-btn:not(.wa) { display: none; }
-      .category-grid,
-      .about-grid,
-      .contact-grid,
-      .detail-layout,
-      .catalog-layout,
-      .footer-grid { grid-template-columns: 1fr; }
-      .footer-grid { gap: 30px; }
-      .catalog-sidebar { position: static; max-height: none; padding-right: 0; }
-      .catalog-topbar-right { margin-left: 0; width: 100%; justify-content: space-between; }
-      .search-box { flex: 1 1 200px; }
-      .ig-grid-3 { grid-template-columns: 1fr; }
+      .category-grid, .about-grid, .contact-grid, .detail-layout, .catalog-layout, .footer-grid, .ig-grid-3 { grid-template-columns: 1fr; }
+      .catalog-sidebar { position: static; max-height: none; }
       .carousel-slide { flex: 0 0 calc((100% - 18px) / 2); }
-      .carousel-arrow-btn.prev { left: 2px; }
-      .carousel-arrow-btn.next { right: 2px; }
     }
-
     @media (max-width: 680px) {
-      .site-header { top: 10px; width: calc(100% - 20px); }
-      .header-inner { height: 62px; padding: 0 14px; }
-      .brand-name { font-size: 0.88rem; }
-      .hero-banner { min-height: 500px; padding: 118px 0 64px; }
       .trust-grid { grid-template-columns: 1fr; }
-      .product-grid-5,
-      .catalog-main .product-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .product-grid-5, .catalog-main .product-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .carousel-slide { flex: 0 0 100%; }
-      .h-review-slide { flex: 0 0 300px; }
-      .cta-banner { padding: 28px 22px; }
       .floating-wa span { display: none; }
       .floating-wa { padding: 14px; }
     }
@@ -2211,12 +532,9 @@
 </head>
 <body>
 
-  <!-- =====================================================================
-       1. HEADER GLOBAL FLOATING CENTERED FIXED
-       ===================================================================== -->
+  <!-- HEADER -->
   <header class="site-header">
     <div class="header-inner">
-      <!-- Kiri: Logo CV (images/logo-cv.jpeg) -->
       <div class="brand-logo" onclick="navigateTo('beranda')">
         <div class="brand-logo-box">
           <img src="images/logo-cv.jpeg" alt="Logo CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv.jpeg', 'logo')" />
@@ -2227,125 +545,77 @@
         </div>
       </div>
 
-      <!-- Tengah: Menu Navigasi -->
       <nav class="main-nav" aria-label="Navigasi Utama">
         <a href="#beranda" class="nav-link active" data-page="beranda" onclick="navigateTo('beranda'); return false;">Beranda</a>
-        <a href="#katalog" class="nav-link" data-page="katalog" onclick="navigateTo('katalog'); return false;">Katalog Produk</a>
+        <a href="#katalog" class="nav-link" data-page="katalog" onclick="openCatalogDefault(); return false;">Katalog Produk</a>
         <a href="#tentang" class="nav-link" data-page="tentang" onclick="navigateTo('tentang'); return false;">Tentang Kami &amp; Kontak</a>
       </nav>
 
-      <!-- Kanan: Ikon Medsos & Marketplace + Tombol Menu Mobile -->
       <div class="header-socials">
-        <a id="hdr-wa" href="#" target="_blank" rel="noopener" class="social-icon-btn wa" title="WhatsApp Resmi" aria-label="WhatsApp">
-          <img src="images/logo-wa.png" alt="WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" />
-        </a>
-        <a id="hdr-ig" href="#" target="_blank" rel="noopener" class="social-icon-btn ig" title="Instagram Resmi" aria-label="Instagram">
-          <img src="images/logo-ig.png" alt="Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" />
-        </a>
-        <a id="hdr-shopee" href="#" target="_blank" rel="noopener" class="social-icon-btn shopee" title="Shopee Official Store" aria-label="Shopee">
-          <img src="images/logo-shopee.png" alt="Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" />
-        </a>
-        <a id="hdr-tiktok" href="#" target="_blank" rel="noopener" class="social-icon-btn tiktok" title="TikTok Shop Resmi" aria-label="TikTok Shop">
-          <img src="images/logo-tiktok.png" alt="TikTok Shop" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" />
-        </a>
+        <a id="hdr-wa" href="#" target="_blank" rel="noopener" class="social-icon-btn wa" title="WhatsApp Resmi"><img src="images/logo-wa.png" alt="WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" /></a>
+        <a id="hdr-ig" href="#" target="_blank" rel="noopener" class="social-icon-btn ig" title="Instagram Resmi"><img src="images/logo-ig.png" alt="Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" /></a>
+        <a id="hdr-shopee" href="#" target="_blank" rel="noopener" class="social-icon-btn shopee" title="Shopee Official Store"><img src="images/logo-shopee.png" alt="Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" /></a>
+        <a id="hdr-tiktok" href="#" target="_blank" rel="noopener" class="social-icon-btn tiktok" title="TikTok Shop Resmi"><img src="images/logo-tiktok.png" alt="TikTok Shop" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" /></a>
         <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Menu Mobile -->
     <nav id="mobileNav" class="mobile-nav" aria-label="Navigasi Mobile">
       <a href="#beranda" class="nav-link active" data-page="beranda" onclick="navigateTo('beranda'); toggleMobileMenu(false); return false;">Beranda</a>
-      <a href="#katalog" class="nav-link" data-page="katalog" onclick="navigateTo('katalog'); toggleMobileMenu(false); return false;">Katalog Produk</a>
+      <a href="#katalog" class="nav-link" data-page="katalog" onclick="openCatalogDefault(); toggleMobileMenu(false); return false;">Katalog Produk</a>
       <a href="#tentang" class="nav-link" data-page="tentang" onclick="navigateTo('tentang'); toggleMobileMenu(false); return false;">Tentang Kami &amp; Kontak</a>
     </nav>
   </header>
 
   <main>
-    <!-- ===================================================================
-         2. PAGE 1 — BERANDA (HOME)
-         =================================================================== -->
+    <!-- PAGE 1: BERANDA -->
     <section id="page-beranda" class="page-section active">
-      <!-- Banner Utama (Latar: images/banner-hero.jpg) -->
       <div class="hero-banner">
         <div class="container">
           <div class="hero-content-left">
             <h1 class="hero-title">PENGADAAN MESIN PERTANIAN<br />&amp; PLASTIK TAMBAK</h1>
-            <p class="hero-subtitle">
-              CV Narendra Indonesia melayani pengadaan unit mesin pertanian, suku cadang penggilingan padi, serta plastik pertanian, peternakan, dan tambak untuk kebutuhan eceran maupun partai besar.
-            </p>
+            <p class="hero-subtitle">CV Narendra Indonesia melayani pengadaan unit mesin pertanian, suku cadang penggilingan padi, serta plastik pertanian, peternakan, dan tambak untuk kebutuhan eceran maupun partai besar.</p>
             <div class="hero-actions">
-              <button class="btn btn-hero-glass" onclick="navigateTo('katalog')">Lihat Detail Katalog &rarr;</button>
+              <button class="btn btn-hero-glass" onclick="openCatalogDefault()">Lihat Detail Katalog &rarr;</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Trust Bar -->
       <div class="trust-bar">
         <div class="container">
           <div class="trust-grid">
             <div class="trust-item">
-              <div class="trust-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-              </div>
-              <div>
-                <h4>Badan Usaha Resmi</h4>
-                <p>Transaksi &amp; nota resmi CV Narendra Indonesia</p>
-              </div>
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+              <div><h4>Badan Usaha Resmi</h4><p>Transaksi &amp; nota resmi CV Narendra Indonesia</p></div>
             </div>
             <div class="trust-item">
-              <div class="trust-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
-              </div>
-              <div>
-                <h4>Suku Cadang Lengkap</h4>
-                <p>Tersedia sparepart SB10D, KB40, PK HU, ARM1000 &amp; HC600</p>
-              </div>
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+              <div><h4>Suku Cadang Lengkap</h4><p>Tersedia sparepart SB10D, KB40, PK HU, ARM1000 &amp; HC600</p></div>
             </div>
             <div class="trust-item">
-              <div class="trust-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              </div>
-              <div>
-                <h4>Original &amp; Bergaransi</h4>
-                <p>Unit asli bergaransi &amp; mutu plastik terjamin</p>
-              </div>
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div><h4>Original &amp; Bergaransi</h4><p>Unit asli bergaransi &amp; mutu plastik terjamin</p></div>
             </div>
             <div class="trust-item">
-              <div class="trust-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-              </div>
-              <div>
-                <h4>Eceran &amp; Partai Besar</h4>
-                <p>Layanan marketplace &amp; pengiriman ekspedisi</p>
-              </div>
+              <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+              <div><h4>Eceran &amp; Partai Besar</h4><p>Layanan marketplace &amp; pengiriman ekspedisi</p></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Kategori Produk -->
       <div class="section-pad">
         <div class="container">
-          <div class="section-header">
-            <div>
-              <h2 class="section-title">Lini Produk Utama Kami</h2>
-            </div>
-          </div>
-
+          <div class="section-header"><h2 class="section-title">Lini Produk Utama Kami</h2></div>
           <div class="category-grid">
             <div class="category-card mesin" onclick="openCatalogWithFilter('unit-komersial')">
               <div>
                 <div class="category-card-head">
-                  <div class="category-logo-box">
-                    <img src="images/logo-agro.jpeg" alt="Logo Agro Abadi Teknik" onerror="replaceWithFilePlaceholder(this, 'images/logo-agro.jpeg', 'logo')" />
-                  </div>
-                  <div class="category-head-text">
-                    <h3>Agro Abadi Teknik</h3>
-                    <h4>Mesin Pertanian</h4>
-                  </div>
+                  <div class="category-logo-box"><img src="images/logo-agro.jpeg" alt="Logo Agro Abadi Teknik" onerror="replaceWithFilePlaceholder(this, 'images/logo-agro.jpeg', 'logo')" /></div>
+                  <div><h3>Agro Abadi Teknik</h3><h4>Mesin Pertanian</h4></div>
                 </div>
                 <p>Cultivator, perontok padi, pompa irigasi, mesin pecah kulit, rubber roll, serta suku cadang penggilingan padi bergaransi.</p>
               </div>
@@ -2355,13 +625,8 @@
             <div class="category-card plastik" onclick="openCatalogWithFilter('plastik-pertanian')">
               <div>
                 <div class="category-card-head">
-                  <div class="category-logo-box">
-                    <img src="images/logo-nareplast.jpeg" alt="Logo Nareplast" onerror="replaceWithFilePlaceholder(this, 'images/logo-nareplast.jpeg', 'logo')" />
-                  </div>
-                  <div class="category-head-text">
-                    <h3>Nareplast</h3>
-                    <h4>Plastik Pertanian &amp; Tambak</h4>
-                  </div>
+                  <div class="category-logo-box"><img src="images/logo-nareplast.jpeg" alt="Logo Nareplast" onerror="replaceWithFilePlaceholder(this, 'images/logo-nareplast.jpeg', 'logo')" /></div>
+                  <div><h3>Nareplast</h3><h4>Plastik Pertanian &amp; Tambak</h4></div>
                 </div>
                 <p>Geomembran HDPE tambak udang, plastik mulsa hitam perak, dan plastik UV greenhouse dengan standar ketebalan terukur.</p>
               </div>
@@ -2371,7 +636,6 @@
         </div>
       </div>
 
-      <!-- Produk Unggulan (Carousel Interaktif) -->
       <div class="section-pad" style="padding-top: 8px;">
         <div class="container">
           <div class="section-header">
@@ -2379,46 +643,31 @@
               <h2 class="section-title">Produk Unggulan Kami</h2>
               <p class="section-desc">Pilihan unit mesin pertanian, suku cadang, dan perlengkapan plastik tambak yang paling sering dipesan oleh pelanggan kami.</p>
             </div>
-            <button class="btn btn-outline-teal" onclick="navigateTo('katalog')">Lihat Seluruh Katalog &rarr;</button>
+            <button class="btn btn-outline-teal" onclick="openCatalogDefault()">Lihat Seluruh Katalog &rarr;</button>
           </div>
-
           <div class="carousel-wrapper" id="featured-carousel">
             <button class="carousel-arrow-btn prev" id="carousel-prev" aria-label="Produk Sebelumnya">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-
-            <div class="carousel-viewport" id="carousel-viewport">
-              <div class="carousel-track" id="featured-track"></div>
-            </div>
-
+            <div class="carousel-viewport" id="carousel-viewport"><div class="carousel-track" id="featured-track"></div></div>
             <button class="carousel-arrow-btn next" id="carousel-next" aria-label="Produk Berikutnya">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
-
-            <div class="carousel-nav-row">
-              <div class="carousel-dots" id="carousel-dots"></div>
-            </div>
+            <div class="carousel-nav-row"><div class="carousel-dots" id="carousel-dots"></div></div>
           </div>
         </div>
       </div>
 
-      <!-- Ulasan Pelanggan (Vertical Auto-Scroll Marquee) -->
       <div class="section-pad home-reviews-section">
         <div class="container">
           <div class="section-header-inline">
-            <div>
-              <h2 class="section-title">Testimoni Ulasan Pelanggan</h2>
-            </div>
+            <h2 class="section-title">Testimoni Ulasan Pelanggan</h2>
             <button class="btn btn-outline-teal" onclick="goToAboutReviews()">Detail &rarr;</button>
           </div>
-
-          <div class="v-review-viewport" id="v-review-viewport">
-            <div class="v-review-track" id="home-reviews-track"></div>
-          </div>
+          <div class="v-review-viewport"><div class="v-review-track" id="home-reviews-track"></div></div>
         </div>
       </div>
 
-      <!-- Aktivitas Media Sosial (Instagram & TikTok) -->
       <div class="section-pad ig-section">
         <div class="container">
           <div class="section-header">
@@ -2427,67 +676,29 @@
               <p class="section-desc">Dokumentasi pengiriman barang, pemasangan plastik tambak, dan uji coba alat di lokasi melalui Instagram dan TikTok resmi kami.</p>
             </div>
             <div class="social-header-btns">
-              <a id="ig-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-                <span>@cvnarendraindonesia</span>
-              </a>
-              <a id="tiktok-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.046.875.137V9.4a6.33 6.33 0 0 0-.875-.06A6.34 6.34 0 0 0 3.13 15.68a6.34 6.34 0 0 0 10.82 4.48 6.29 6.29 0 0 0 1.87-4.49V8.7a8.16 8.16 0 0 0 4.77 1.52V6.78a4.85 4.85 0 0 1-1-.09z"/></svg>
-                <span>@cvnarendraindonesia</span>
-              </a>
+              <a id="ig-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">@cvnarendraindonesia (IG)</a>
+              <a id="tiktok-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">@cvnarendraindonesia (TikTok)</a>
             </div>
           </div>
-
           <div class="ig-grid-3">
             <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
-              <div class="ig-card-media">
-                <img src="images/ig-1.jpg" alt="Pengiriman Mesin Pertanian" onerror="replaceWithFilePlaceholder(this, 'images/ig-1.jpg')" />
-                <span class="ig-card-tag">Pengiriman</span>
-              </div>
-              <div class="ig-card-body">
-                <p class="ig-card-caption">Pengiriman Unit Mesin Pertanian ke Kelompok Tani Jawa Timur</p>
-                <div class="ig-card-meta">
-                  <span>18 Des 2026</span>
-                  <span class="ig-card-link">Lihat di Instagram &rarr;</span>
-                </div>
-              </div>
+              <div class="ig-card-media"><img src="images/ig-1.jpg" alt="Pengiriman Mesin" onerror="replaceWithFilePlaceholder(this, 'images/ig-1.jpg')" /><span class="ig-card-tag">Pengiriman</span></div>
+              <div class="ig-card-body"><p class="ig-card-caption">Pengiriman Unit Mesin Pertanian ke Kelompok Tani Jawa Timur</p><div class="ig-card-meta"><span>18 Des 2026</span><span class="ig-card-link">Lihat di Instagram &rarr;</span></div></div>
             </a>
-
             <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
-              <div class="ig-card-media">
-                <img src="images/ig-2.jpg" alt="Pemasangan Geomembran Tambak" onerror="replaceWithFilePlaceholder(this, 'images/ig-2.jpg')" />
-                <span class="ig-card-tag">Pemasangan</span>
-              </div>
-              <div class="ig-card-body">
-                <p class="ig-card-caption">Pemasangan Geomembran HDPE 500 Micron untuk Tambak Udang Vaname</p>
-                <div class="ig-card-meta">
-                  <span>14 Des 2026</span>
-                  <span class="ig-card-link">Lihat di Instagram &rarr;</span>
-                </div>
-              </div>
+              <div class="ig-card-media"><img src="images/ig-2.jpg" alt="Pemasangan Geomembran" onerror="replaceWithFilePlaceholder(this, 'images/ig-2.jpg')" /><span class="ig-card-tag">Pemasangan</span></div>
+              <div class="ig-card-body"><p class="ig-card-caption">Pemasangan Geomembran HDPE 500 Micron untuk Tambak Udang Vaname</p><div class="ig-card-meta"><span>14 Des 2026</span><span class="ig-card-link">Lihat di Instagram &rarr;</span></div></div>
             </a>
-
             <a class="ig-card" data-social="tiktok" href="#" target="_blank" rel="noopener">
-              <div class="ig-card-media">
-                <img src="images/ig-3.jpg" alt="Uji Coba Mesin di Lahan" onerror="replaceWithFilePlaceholder(this, 'images/ig-3.jpg')" />
-                <span class="ig-card-tag">Uji Coba</span>
-              </div>
-              <div class="ig-card-body">
-                <p class="ig-card-caption">Uji Coba Cultivator Mini &amp; Mesin Perontok Padi di Lokasi</p>
-                <div class="ig-card-meta">
-                  <span>10 Des 2026</span>
-                  <span class="ig-card-link">Lihat di TikTok &rarr;</span>
-                </div>
-              </div>
+              <div class="ig-card-media"><img src="images/ig-3.jpg" alt="Uji Coba Mesin" onerror="replaceWithFilePlaceholder(this, 'images/ig-3.jpg')" /><span class="ig-card-tag">Uji Coba</span></div>
+              <div class="ig-card-body"><p class="ig-card-caption">Uji Coba Cultivator Mini &amp; Mesin Perontok Padi di Lokasi</p><div class="ig-card-meta"><span>10 Des 2026</span><span class="ig-card-link">Lihat di TikTok &rarr;</span></div></div>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         3. PAGE 2 — KATALOG PRODUK (SIDEBAR STICKY + TOPBAR STATIC + GRID 5 KOLOM)
-         =================================================================== -->
+    <!-- PAGE 2: KATALOG PRODUK -->
     <section id="page-katalog" class="page-section">
       <div class="page-header-strip header-katalog">
         <div class="container">
@@ -2495,25 +706,12 @@
           <p>Daftar lengkap unit mesin pertanian, suku cadang penggilingan padi, rubber roll, serta plastik pertanian dan tambak dari CV Narendra Indonesia.</p>
         </div>
       </div>
-
       <div class="section-pad">
         <div class="container">
           <div class="catalog-layout">
-            <!-- Samping Kiri: Daftar Kategori Sticky saat Scroll -->
             <aside class="catalog-sidebar" aria-label="Kategori Produk">
-              <div class="sidebar-cat-header">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <line x1="8" y1="6" x2="21" y2="6" />
-                  <line x1="8" y1="12" x2="21" y2="12" />
-                  <line x1="8" y1="18" x2="21" y2="18" />
-                  <circle cx="4" cy="6" r="1.2" fill="currentColor" stroke="none" />
-                  <circle cx="4" cy="12" r="1.2" fill="currentColor" stroke="none" />
-                  <circle cx="4" cy="18" r="1.2" fill="currentColor" stroke="none" />
-                </svg>
-                <span>Kategori</span>
-              </div>
-
-              <div class="sidebar-cat-list" id="sidebar-cat-list">
+              <div class="sidebar-cat-header"><span>Kategori</span></div>
+              <div class="sidebar-cat-list">
                 <button type="button" class="sidebar-cat-btn active" data-cat="semua" onclick="setCategoryFilter('semua')">Semua Produk</button>
                 <button type="button" class="sidebar-cat-btn" data-cat="plastik-pertanian" onclick="setCategoryFilter('plastik-pertanian')">PLASTIK PERTANIAN</button>
                 <button type="button" class="sidebar-cat-btn" data-cat="rubber-roll" onclick="setCategoryFilter('rubber-roll')">RUBBER ROLL GILING GABAH</button>
@@ -2524,30 +722,24 @@
                 <button type="button" class="sidebar-cat-btn" data-cat="sparepart-sb10d" onclick="setCategoryFilter('sparepart-sb10d')">SPAREPART SB10D</button>
                 <button type="button" class="sidebar-cat-btn" data-cat="unit-komersial" onclick="setCategoryFilter('unit-komersial')">UNIT KOMERSIAL</button>
               </div>
-
-              <span id="catalog-count" class="catalog-count">Menampilkan 61 produk</span>
+              <span id="catalog-count" class="catalog-count">Menampilkan produk</span>
             </aside>
 
-            <!-- Samping Kanan: Bar Urutkan Static + Search & Grid 5 Kolom -->
             <div class="catalog-main">
               <div class="catalog-topbar">
                 <div class="catalog-sort-group">
                   <span class="sort-label">Urutkan</span>
-                  <select id="catalog-price-sort" class="sort-select" onchange="setPriceSort(this.value)" aria-label="Urutkan Harga">
+                  <select id="catalog-price-sort" class="sort-select" onchange="setPriceSort(this.value)">
                     <option value="">Harga</option>
                     <option value="harga-asc">Harga: Rendah ke Tinggi</option>
                     <option value="harga-desc">Harga: Tinggi ke Rendah</option>
                   </select>
                 </div>
-
-                <div class="catalog-topbar-right">
-                  <div class="search-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="text" id="catalog-search" placeholder="Cari produk, sparepart..." oninput="handleCatalogSearch()" />
-                  </div>
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="catalog-search" placeholder="Cari produk, sparepart..." oninput="handleCatalogSearch()" />
                 </div>
               </div>
-
               <div id="catalog-grid" class="product-grid-5"></div>
               <div id="catalog-pagination" class="catalog-pagination"></div>
             </div>
@@ -2556,33 +748,25 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         4. PAGE 4 — DETAIL PRODUK
-         =================================================================== -->
+    <!-- PAGE 4: DETAIL PRODUK -->
     <section id="page-detail" class="page-section">
       <div class="detail-page-wrap">
         <div class="container">
           <div class="breadcrumb-bar">
             <div class="breadcrumb-links">
-              <a href="#beranda" onclick="navigateTo('beranda'); return false;">Beranda</a>
-              <span>&rsaquo;</span>
-              <a href="#katalog" onclick="navigateTo('katalog'); return false;">Katalog Produk</a>
-              <span>&rsaquo;</span>
-              <span id="bc-category">Kategori</span>
-              <span>&rsaquo;</span>
+              <a href="#beranda" onclick="navigateTo('beranda'); return false;">Beranda</a> &rsaquo;
+              <a href="#katalog" onclick="openCatalogDefault(); return false;">Katalog Produk</a> &rsaquo;
+              <span id="bc-category">Kategori</span> &rsaquo;
               <strong id="bc-name" style="color: var(--teal-deep);">Nama Produk</strong>
             </div>
             <button class="btn btn-outline-teal" onclick="navigateTo('katalog')">&larr; Kembali ke Katalog</button>
           </div>
-
           <div id="detail-content" class="detail-layout"></div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         5. PAGE 3 — TENTANG KAMI & KONTAK
-         =================================================================== -->
+    <!-- PAGE 3: TENTANG KAMI & KONTAK -->
     <section id="page-tentang" class="page-section">
       <div class="page-header-strip header-tentang">
         <div class="container">
@@ -2590,148 +774,79 @@
           <p>Profil CV Narendra Indonesia, dokumentasi pengiriman, ulasan pembeli, serta kanal kontak resmi kami.</p>
         </div>
       </div>
-
-      <!-- Profil Singkat & Dokumentasi -->
       <div class="section-pad">
         <div class="container">
           <div class="about-grid">
             <div class="about-card">
-              <span class="section-eyebrow">Profil Perusahaan</span>
               <h2 class="section-title" style="font-size: 1.65rem; margin-bottom: 14px;">Tentang CV Narendra Indonesia</h2>
-              <p>
-                <strong>CV Narendra Indonesia</strong> adalah perusahaan penyalur alat mesin pertanian, suku cadang penggilingan padi, serta perlengkapan plastik untuk sektor pertanian, peternakan, dan tambak.
-              </p>
-              <p>
-                Kami menyediakan unit komersial mesin pertanian, rubber roll giling gabah, hingga sparepart lengkap (KB40, PK HU, ARM1000, HC600, dan SB10D). Di samping itu, kami memproduksi dan menyalurkan lini plastik pertanian seperti geomembran HDPE, plastik mulsa, serta plastik UV greenhouse dengan kontrol mutu terukur.
-              </p>
-              <p style="margin-bottom: 0;">
-                Pembelian satuan maupun pengadaan partai besar ditangani langsung oleh tim kami dengan nota resmi perusahaan, dukungan teknis, serta pengiriman ke berbagai daerah.
-              </p>
+              <p><strong>CV Narendra Indonesia</strong> adalah perusahaan penyalur alat mesin pertanian, suku cadang penggilingan padi, serta perlengkapan plastik untuk sektor pertanian, peternakan, dan tambak.</p>
+              <p>Kami menyediakan unit komersial mesin pertanian, rubber roll giling gabah, hingga sparepart lengkap (KB40, PK HU, ARM1000, HC600, dan SB10D). Di samping itu, kami memproduksi dan menyalurkan lini plastik pertanian seperti geomembran HDPE, plastik mulsa, serta plastik UV greenhouse.</p>
+              <p style="margin-bottom: 0;">Pembelian satuan maupun pengadaan partai besar ditangani langsung oleh tim kami dengan nota resmi perusahaan, dukungan teknis, serta pengiriman ke berbagai daerah.</p>
             </div>
-
             <div class="doc-grid">
-              <div class="doc-card">
-                <div class="doc-media">
-                  <img src="images/dok-1.jpg" alt="Gudang Stok Ready" onerror="replaceWithFilePlaceholder(this, 'images/dok-1.jpg')" />
-                </div>
-                <div class="doc-caption">Gudang Penyimpanan Stok</div>
-              </div>
-              <div class="doc-card">
-                <div class="doc-media">
-                  <img src="images/dok-2.jpg" alt="Pengecekan & Pengemasan" onerror="replaceWithFilePlaceholder(this, 'images/dok-2.jpg')" />
-                </div>
-                <div class="doc-caption">Pengecekan &amp; Pengemasan</div>
-              </div>
-              <div class="doc-card">
-                <div class="doc-media">
-                  <img src="images/dok-3.jpg" alt="Serah Terima Unit Mesin" onerror="replaceWithFilePlaceholder(this, 'images/dok-3.jpg')" />
-                </div>
-                <div class="doc-caption">Serah Terima Unit Mesin</div>
-              </div>
-              <div class="doc-card">
-                <div class="doc-media">
-                  <img src="images/dok-4.jpg" alt="Pengiriman ke Lokasi Pembeli" onerror="replaceWithFilePlaceholder(this, 'images/dok-4.jpg')" />
-                </div>
-                <div class="doc-caption">Pengiriman ke Lokasi Pembeli</div>
-              </div>
+              <div class="doc-card"><div class="doc-media"><img src="images/dok-1.jpg" alt="Gudang Stok Ready" onerror="replaceWithFilePlaceholder(this, 'images/dok-1.jpg')" /></div><div class="doc-caption">Gudang Penyimpanan Stok</div></div>
+              <div class="doc-card"><div class="doc-media"><img src="images/dok-2.jpg" alt="Pengecekan" onerror="replaceWithFilePlaceholder(this, 'images/dok-2.jpg')" /></div><div class="doc-caption">Pengecekan &amp; Pengemasan</div></div>
+              <div class="doc-card"><div class="doc-media"><img src="images/dok-3.jpg" alt="Serah Terima" onerror="replaceWithFilePlaceholder(this, 'images/dok-3.jpg')" /></div><div class="doc-caption">Serah Terima Unit Mesin</div></div>
+              <div class="doc-card"><div class="doc-media"><img src="images/dok-4.jpg" alt="Pengiriman" onerror="replaceWithFilePlaceholder(this, 'images/dok-4.jpg')" /></div><div class="doc-caption">Pengiriman ke Lokasi Pembeli</div></div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Ulasan Pelanggan Lengkap (Geser Otomatis ke Samping) -->
       <div id="about-reviews" class="section-pad reviews-section">
         <div class="container">
           <div class="section-header">
             <div>
               <h2 class="section-title">Ulasan Pelanggan Kami</h2>
-              <p class="section-desc">Pengalaman petani, peternak, pengelola penggilingan padi, dan petambak yang bertransaksi melalui WhatsApp serta toko resmi CV Narendra Indonesia.</p>
+              <p class="section-desc">Pengalaman petani, peternak, pengelola penggilingan padi, dan petambak yang bertransaksi bersama kami.</p>
             </div>
           </div>
-
-          <div class="h-review-viewport">
-            <div id="about-reviews-track" class="h-review-track"></div>
-          </div>
+          <div class="h-review-viewport"><div id="about-reviews-track" class="h-review-track"></div></div>
         </div>
       </div>
 
-      <!-- Kontak Resmi & Form Email -->
       <div class="section-pad">
         <div class="container">
           <div class="contact-grid">
             <div class="about-card">
               <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 10px;">Kontak &amp; Toko Resmi</h2>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
-                Transaksi resmi CV Narendra Indonesia hanya dilakukan melalui daftar kanal di bawah ini.
-              </p>
-
               <div class="channel-list">
                 <a id="cnt-wa" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
-                    <div class="channel-badge">
-                      <img src="images/logo-wa.jpeg" alt="Logo WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.jpeg', 'logo')" />
-                    </div>
-                    <div>
-                      <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">WhatsApp Admin &amp; Grosir</strong>
-                      <span style="font-size: 0.8rem; color: var(--text-muted);">+62 812-3456-7890 (Konsultasi &amp; Partai Besar)</span>
-                    </div>
+                    <div class="channel-badge"><img src="images/logo-wa.jpeg" alt="Logo WA" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.jpeg', 'logo')" /></div>
+                    <div><strong style="display:block; color:var(--teal-deep);">WhatsApp Admin &amp; Grosir</strong><span style="font-size:0.8rem; color:var(--text-muted);">+62 895-4101-58885 (Konsultasi &amp; Partai Besar)</span></div>
                   </div>
-                  <span style="font-weight: 700; color: var(--green-agri); font-size: 0.84rem;">Chat &rarr;</span>
+                  <span style="font-weight:700; color:var(--green-agri);">Chat &rarr;</span>
                 </a>
-
                 <a id="cnt-ig" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
-                    <div class="channel-badge">
-                      <img src="images/logo-ig.jpeg" alt="Logo Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.jpeg', 'logo')" />
-                    </div>
-                    <div>
-                      <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">Instagram Resmi</strong>
-                      <span style="font-size: 0.8rem; color: var(--text-muted);">@cvnarendraindonesia (Dokumentasi &amp; Stok)</span>
-                    </div>
+                    <div class="channel-badge"><img src="images/logo-ig.jpeg" alt="Logo IG" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.jpeg', 'logo')" /></div>
+                    <div><strong style="display:block; color:var(--teal-deep);">Instagram Resmi</strong><span style="font-size:0.8rem; color:var(--text-muted);">@cvnarendraindonesia</span></div>
                   </div>
-                  <span style="font-weight: 700; color: var(--teal-deep); font-size: 0.84rem;">Kunjungi &rarr;</span>
+                  <span style="font-weight:700; color:var(--teal-deep);">Kunjungi &rarr;</span>
                 </a>
-
                 <a id="cnt-shopee" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
-                    <div class="channel-badge">
-                      <img src="images/logo-shopee.jpeg" alt="Logo Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.jpeg', 'logo')" />
-                    </div>
-                    <div>
-                      <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">Shopee Official Store</strong>
-                      <span style="font-size: 0.8rem; color: var(--text-muted);">CV Narendra Indonesia Official (Eceran &amp; COD)</span>
-                    </div>
+                    <div class="channel-badge"><img src="images/logo-shopee.jpeg" alt="Logo Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.jpeg', 'logo')" /></div>
+                    <div><strong style="display:block; color:var(--teal-deep);">Shopee Official Store</strong><span style="font-size:0.8rem; color:var(--text-muted);">CV Narendra Indonesia Official</span></div>
                   </div>
-                  <span style="font-weight: 700; color: var(--shopee-color); font-size: 0.84rem;">Buka Toko &rarr;</span>
+                  <span style="font-weight:700; color:var(--shopee-color);">Buka Toko &rarr;</span>
                 </a>
-
                 <a id="cnt-tiktok" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
-                    <div class="channel-badge">
-                      <img src="images/logo-tiktok.jpeg" alt="Logo TikTok" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.jpeg', 'logo')" />
-                    </div>
-                    <div>
-                      <strong style="display: block; color: var(--teal-deep); font-size: 0.92rem;">TikTok Shop Resmi</strong>
-                      <span style="font-size: 0.8rem; color: var(--text-muted);">@cvnarendraindonesia (Promo &amp; Video Produk)</span>
-                    </div>
+                    <div class="channel-badge"><img src="images/logo-tiktok.jpeg" alt="Logo TikTok" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.jpeg', 'logo')" /></div>
+                    <div><strong style="display:block; color:var(--teal-deep);">TikTok Shop Resmi</strong><span style="font-size:0.8rem; color:var(--text-muted);">@cvnarendraindonesia</span></div>
                   </div>
-                  <span style="font-weight: 700; color: var(--tiktok-color); font-size: 0.84rem;">Buka Toko &rarr;</span>
+                  <span style="font-weight:700; color:var(--tiktok-color);">Buka Toko &rarr;</span>
                 </a>
               </div>
             </div>
 
             <div class="about-card">
               <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 16px;">Formulir Permintaan &amp; Penawaran</h2>
-
               <form id="contact-email-form" onsubmit="handleEmailForm(event)">
-                <div class="form-group">
-                  <label for="f-nama">Nama Lengkap</label>
-                  <input type="text" id="f-nama" class="form-control" placeholder="Contoh: Budi Santoso" required />
-                </div>
-                <div class="form-group">
-                  <label for="f-kontak">Email / No. WhatsApp</label>
-                  <input type="text" id="f-kontak" class="form-control" placeholder="Contoh: budi@email.com / 0812xxx" required />
-                </div>
+                <div class="form-group"><label for="f-nama">Nama Lengkap</label><input type="text" id="f-nama" class="form-control" required /></div>
+                <div class="form-group"><label for="f-kontak">Email / No. WhatsApp</label><input type="text" id="f-kontak" class="form-control" required /></div>
                 <div class="form-group">
                   <label for="f-kategori">Kategori Kebutuhan</label>
                   <select id="f-kategori" class="form-control" required>
@@ -2739,16 +854,10 @@
                     <option value="Unit Komersial & Mesin Pertanian">Unit Komersial &amp; Mesin Pertanian</option>
                     <option value="Sparepart & Rubber Roll Penggilingan Padi">Sparepart &amp; Rubber Roll Penggilingan Padi</option>
                     <option value="Pembelian Grosir / Penawaran Harga">Pembelian Grosir / Penawaran Harga</option>
-                    <option value="Lainnya">Lainnya</option>
                   </select>
                 </div>
-                <div class="form-group">
-                  <label for="f-pesan">Pesan</label>
-                  <textarea id="f-pesan" rows="4" class="form-control" placeholder="Tuliskan nama produk, jumlah kebutuhan, atau alamat pengiriman..." required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">
-                  Kirim Pesan ke Email &rarr;
-                </button>
+                <div class="form-group"><label for="f-pesan">Pesan</label><textarea id="f-pesan" rows="4" class="form-control" required></textarea></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">Kirim Pesan ke Email &rarr;</button>
               </form>
             </div>
           </div>
@@ -2757,68 +866,33 @@
     </section>
   </main>
 
-  <!-- =====================================================================
-       6. FOOTER GLOBAL 3 KOLOM (#12343B)
-       ===================================================================== -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <!-- Kolom 1: Logo & Info Perusahaan -->
         <div>
-          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
-            <div class="brand-logo-box" style="background: rgba(255,255,255,0.12); padding: 4px;">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div class="brand-logo-box" style="background:rgba(255,255,255,0.12); padding:4px;">
               <img src="images/logo-cv.jpeg" alt="Logo CV Narendra Indonesia" onerror="replaceWithFilePlaceholder(this, 'images/logo-cv.jpeg', 'logo-dark')" />
             </div>
             <div>
-              <strong style="display: block; font-family: 'Montserrat', sans-serif; font-size: 0.96rem; color: #FFFFFF;">CV Narendra Indonesia</strong>
-              <span style="font-size: 0.68rem; color: var(--lime-accent); font-weight: 700; letter-spacing: 0.05em;">MESIN TANI &amp; PLASTIK TAMBAK</span>
+              <strong style="display:block; font-family:'Montserrat',sans-serif; color:#FFFFFF;">CV Narendra Indonesia</strong>
+              <span style="font-size:0.68rem; color:var(--lime-accent); font-weight:700;">MESIN TANI &amp; PLASTIK TAMBAK</span>
             </div>
           </div>
-          <p class="footer-text">
-            Penyedia resmi unit mesin pertanian, suku cadang penggilingan padi, rubber roll, serta plastik pertanian dan tambak berkualitas untuk kebutuhan eceran maupun partai besar.
-          </p>
+          <p class="footer-text">Penyedia resmi unit mesin pertanian, suku cadang penggilingan padi, rubber roll, serta plastik pertanian dan tambak berkualitas.</p>
         </div>
 
-        <!-- Kolom 2: Kanal Resmi -->
         <div>
           <h4 class="footer-title">KANAL RESMI</h4>
           <ul class="footer-links">
-            <li>
-              <a id="ftr-wa" href="#" target="_blank" rel="noopener">
-                <span class="footer-link-logo">
-                  <img src="images/logo-wa.png" alt="Logo WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" />
-                </span>
-                <span>WhatsApp Resmi</span>
-              </a>
-            </li>
-            <li>
-              <a id="ftr-ig" href="#" target="_blank" rel="noopener">
-                <span class="footer-link-logo">
-                  <img src="images/logo-ig.png" alt="Logo Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" />
-                </span>
-                <span>Instagram (@cvnarendraindonesia)</span>
-              </a>
-            </li>
-            <li>
-              <a id="ftr-shopee" href="#" target="_blank" rel="noopener">
-                <span class="footer-link-logo">
-                  <img src="images/logo-shopee.png" alt="Logo Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" />
-                </span>
-                <span>Shopee Official Store</span>
-              </a>
-            </li>
-            <li>
-              <a id="ftr-tiktok" href="#" target="_blank" rel="noopener">
-                <span class="footer-link-logo">
-                  <img src="images/logo-tiktok.png" alt="Logo TikTok Shop" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" />
-                </span>
-                <span>TikTok Shop Resmi</span>
-              </a>
-            </li>
+            <li><a id="ftr-wa" href="#" target="_blank" rel="noopener"><span class="footer-link-logo"><img src="images/logo-wa.png" alt="WA" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" /></span><span>WhatsApp Resmi</span></a></li>
+            <li><a id="ftr-ig" href="#" target="_blank" rel="noopener"><span class="footer-link-logo"><img src="images/logo-ig.png" alt="IG" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" /></span><span>Instagram (@cvnarendraindonesia)</span></a></li>
+            <li><a id="ftr-shopee" href="#" target="_blank" rel="noopener"><span class="footer-link-logo"><img src="images/logo-shopee.png" alt="Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" /></span><span>Shopee Official Store</span></a></li>
+            <li><a id="ftr-tiktok" href="#" target="_blank" rel="noopener"><span class="footer-link-logo"><img src="images/logo-tiktok.png" alt="TikTok" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" /></span><span>TikTok Shop Resmi</span></a></li>
           </ul>
         </div>
 
-        <!-- Kolom 3: Jam Operasional & Lokasi -->
         <div>
           <h4 class="footer-title">JAM OPERASIONAL &amp; LOKASI</h4>
           <ul class="footer-hours">
@@ -2826,60 +900,30 @@
             <li><span>Sabtu</span><span>08.00 – 14.00 WIB</span></li>
             <li><span>Minggu / Hari Libur</span><span>Tutup</span></li>
           </ul>
-          <iframe
-            class="footer-map"
-            title="Lokasi Kantor CV Narendra Indonesia"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Waru,Sidoarjo,Jawa+Timur&output=embed">
-          </iframe>
+          <iframe class="footer-map" title="Lokasi Kantor CV Narendra Indonesia - Kota Gresik" loading="lazy" src="https://www.google.com/maps?q=Kota+Gresik,Jawa+Timur&output=embed"></iframe>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        &copy; 2026 CV Narendra Indonesia. All Rights Reserved.
-      </div>
+      <div class="footer-bottom">&copy; 2026 CV Narendra Indonesia. All Rights Reserved.</div>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       7. FLOATING WA (MELENGKUNG) & TOAST
-       ===================================================================== -->
   <a id="floating-wa" href="#" target="_blank" rel="noopener" class="floating-wa" aria-label="Chat WhatsApp">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
     <span>Chat WhatsApp</span>
   </a>
-
   <div id="toast" class="toast-notif">Pesan siap dikirim!</div>
 
-  <!-- =====================================================================
-       JAVASCRIPT (CONFIG, 61 PRODUK, 12 REVIEW, CAROUSEL, KATALOG & NAVIGASI)
-       ===================================================================== -->
   <script>
-    /* =====================================================================
-       KONFIGURASI PERUSAHAAN — Ubah data sesuai akun resmi CV Anda
-       ===================================================================== */
     const CONFIG = {
       companyName: "CV Narendra Indonesia",
-      whatsappNumber: "6281234567890", // Format internasional tanpa '+' atau '0' di depan
-      email: "halo@narendraindonesia.co.id",
+      whatsappNumber: "62895410158885",
+      email: "kartikatranaa@gmail.com",
       instagramUrl: "https://instagram.com/cvnarendraindonesia",
       tiktokUrl: "https://www.tiktok.com/@cvnarendraindonesia",
       shopeeStoreUrl: "https://shopee.co.id/",
       tiktokStoreUrl: "https://shop.tiktok.com/"
     };
 
-    /* =====================================================================
-       DATA 61 PRODUK (Sesuai 8 Kategori Sidebar Katalog)
-       1. PLASTIK PERTANIAN          = 3 produk  (images/plastik-1.jpg - plastik-3.jpg)
-       2. SPAREPART KB40 SATAKE AGR  = 2 produk  (images/kb40-1.jpg - kb40-2.jpg)
-       3. SPAREPART PK HU            = 3 produk  (images/pkhu-1.jpg - pkhu-3.jpg)
-       4. SPAREPART ARM1000          = 3 produk  (images/arm1000-1.jpg - arm1000-3.jpg)
-       5. UNIT KOMERSIAL             = 8 produk  (images/unit-1.jpg - unit-8.jpg)
-       6. SPAREPART HC600            = 5 produk  (images/hc600-1.jpg - hc600-5.jpg)
-       7. RUBBER ROLL GILING GABAH   = 4 produk  (images/rubber-1.jpg - rubber-4.jpg)
-       8. SPAREPART SB10D            = 33 produk (images/sb10d-1.jpg - sb10d-33.jpg)
-       ===================================================================== */
     const PRODUCTS = [
       // --- 1. PLASTIK PERTANIAN (3 Produk) ---
       {
@@ -3540,7 +1584,7 @@
         name: "SARINGAN / SCREEN HUSKER AGRINDO SATAKE SB10D ORI",
         spec: "ORI/ASLI AGRINDO SATAKE • Dimensi 14 x 26,5 cm • Besi Tebal 1,6 mm",
         price: "Rp 205.000",
-        description: "Saringan Mesin Giling Padi SATAKE SB10D ini adalah solusi ideal untuk meningkatkan efisiensi dalam proses penggilingan padi menjadi beras. Terbuat dari baja sepuh berkualitas, saringan ini menawarkan daya tahan yang luar biasa dan kemampuan menyaring yang efektif. Dimensi 14 x 26,5 cm dan saringan ini memiliki lubang IDEAL yang memastikan hasil penggilingan yang bersih dan terstruktur. Arah lubang dapat disesuaikan dengan kebutuhan mesin Anda, memberikan fleksibilitas dalam penggunaan. Cocok untuk berbagai tipe mesin seperti SATAKE SB10D, saringan ini adalah investasi yang tepat untuk meningkatkan produktivitas Anda. Dengan desain yang tahan lama dan performa yang dapat diandalkan, saringan ini siap mendukung kebutuhan penggilingan padi Anda sehari-hari.",
+        description: "Saringan Mesin Giling Padi SATAKE SB10D ini adalah solusi ideal untuk meningkatkan efisiensi dalam proses penggilingan padi menjadi beras.",
         shopeeUrl: "https://shopee.co.id/SARINGAN-SCREEN-HUSKER-AGRINDO-SATAKE-SB10D-ORI-i.767710089.54120294354",
         specs: {
           "Kategori": "SPAREPART SB10D",
@@ -3625,21 +1669,20 @@
         name: "V-BELT HEXAGONAL AA-111 MITSUBISHI AGRINDO",
         spec: "Merk MITSUBISHI Kualitas No. 1 • Harga Per 1 Buah/Pcs • Logo Asli Agrindo",
         price: "Rp 494.500",
-        description: "V-belt AA-111 adalah transmsi penghubung antara penggerak dengan penambangnya. fungsinya mengalirkan tenaga dari diesel menuju ke pulley penggerak SB10D. NB : HARGA PER SATU BUAH/PCS",
+        description: "V-belt AA-111 adalah transmisi penghubung antara penggerak dengan penambangnya. NB : HARGA PER SATU BUAH/PCS",
         shopeeUrl: "https://shopee.co.id/V-BELT-HEXAGONAL-AA-111-MITSUBISHI-AGRINDO-i.767710089.21203710486",
         specs: {
           "Kategori": "SPAREPART SB10D",
           "Merk & Kualitas": "Merk MITSUBISHI Kualitas No. 1",
-          "Keaslian": "Terdapat logo asli Agrindo dan ukuran v-belt standar mesin SB10D",
           "Satuan": "Harga per satu buah / pcs",
-          "Packing": "Packing kardus dan dilapisi plastik wrap untuk melindungi produk"
+          "Packing": "Packing kardus dan dilapisi plastik wrap"
         }
       },
       {
         name: "V-Pulley Kipas Satake SB10D",
         spec: "SATAKE SB10D • Material Besi Cor Tebal • Packing Kardus Tebal",
         price: "Rp 184.000",
-        description: "V-Pulley kipas/blower SB10D untuk men-tranmisikan tenaga gerak dari diesel menuju ke as penggerak as blower/kipas sekam",
+        description: "V-Pulley kipas/blower SB10D untuk mentransmisikan tenaga gerak dari diesel menuju ke as penggerak as blower/kipas sekam",
         shopeeUrl: "https://shopee.co.id/V-Pulley-Kipas-Satake-SB10D-i.767710089.21983789535",
         specs: {
           "Kategori": "SPAREPART SB10D",
@@ -3706,7 +1749,7 @@
         name: "KIPAS BLOWER SEKAM SB10D",
         spec: "SATAKE SB10D • Material Besi Cor Tebal • Packing Kardus Tebal",
         price: "Rp 322.000",
-        description: "Kipas blower digunakan untuk menggerakkkan untuk mengeluarkan hasil sekam ke output blower",
+        description: "Kipas blower digunakan untuk menggerakkan untuk mengeluarkan hasil sekam ke output blower",
         shopeeUrl: "https://shopee.co.id/KIPAS-BLOWER-SEKAM-SB10D-i.767710089.19284059447",
         specs: {
           "Kategori": "SPAREPART SB10D",
@@ -3720,7 +1763,7 @@
         spec: "SATAKE SB10D • ORI/ASLI Genuine Part • Material Besi Cor & Tebal",
         price: "Rp 865.000",
         featured: true,
-        description: "Milling Roll atau yang biasa disebut batu pemutih/pemoles adalah batu poles khusus memutihkan dan mengkilapkan beras anda secara alami. Genuine part ini digunakan untuk mesin pecah kulit atau Husker padi SATAKE SB10D.",
+        description: "Milling Roll atau yang biasa disebut batu pemutih/pemoles adalah batu poles khusus memutihkan dan mengkilapkan beras anda secara alami.",
         shopeeUrl: "https://shopee.co.id/Milling-Batu-Poles-Pemutih-Husker-Satake-SB10D-Original-i.767710089.15284526034",
         specs: {
           "Kategori": "SPAREPART SB10D",
@@ -3734,7 +1777,7 @@
         name: "V-Pulley 89 SB10D Alloy Untuk Sistem Transmisi",
         spec: "SATAKE SB10D • Material Besi Cor Tebal • Packing Kardus Tebal",
         price: "Rp 237.000",
-        description: "V-Pulley As Panjang digunakan untuk sistem tranmisi ke penggerak pada Rubber Roll pemecah kulit",
+        description: "V-Pulley As Panjang digunakan untuk sistem transmisi ke penggerak pada Rubber Roll pemecah kulit",
         shopeeUrl: "https://shopee.co.id/V-Pulley-89-SB10D-Alloy-Untuk-Sistem-Transmisi-i.767710089.43409408821",
         specs: {
           "Kategori": "SPAREPART SB10D",
@@ -3812,7 +1855,7 @@
         name: "BEARING CASE 83 SATAKE SB10D",
         spec: "SATAKE SB10D • Material Besi Cor Tebal • Packing Kardus Tebal",
         price: "Rp 828.000",
-        description: "Bearing case 83 yaitu komponen pendukung pada main shat/as utama di posisi roll utama mesin SB10D",
+        description: "Bearing case 83 yaitu komponen pendukung pada main shaft/as utama di posisi roll utama mesin SB10D",
         shopeeUrl: "https://shopee.co.id/BEARING-CASE-83-SATAKE-SB10D-i.767710089.22055457993",
         specs: {
           "Kategori": "SPAREPART SB10D",
@@ -3840,7 +1883,7 @@
         name: "V-Pulley 92 SB10D",
         spec: "SATAKE SB10D • Material Besi Cor Tebal • Packing Kardus Tebal",
         price: "Rp 333.500",
-        description: "V-Pulley As Panjang digunakan untuk sistem tranmisi ke penggerak pada Rubber Roll pemecah kulit",
+        description: "V-Pulley As Panjang digunakan untuk sistem transmisi ke penggerak pada Rubber Roll pemecah kulit",
         shopeeUrl: "https://shopee.co.id/V-Pulley-92-SB10D-i.767710089.44009403920",
         specs: {
           "Kategori": "SPAREPART SB10D",
@@ -3893,7 +1936,7 @@
         name: "SCREW ULIR HUSKER AGRINDO SATAKE SB10D ORI",
         spec: "SATAKE SB10D • ORI/ASLI Genuine Part • Material Besi Cor & Tebal",
         price: "Rp 425.000",
-        description: "Screw ulir atau yang biasa disebut ulir besi adalah screw khusus membawa hasil pecah kulit gabah menuju ke batu pemuith atau poles untuk proses mengkilapkan beras. Genuine part ini digunakan untuk mesin pecah kulit atau Husker padi SATAKE SB10D dan mesin 4 inch yang ukurannya sama.",
+        description: "Screw ulir atau yang biasa disebut ulir besi adalah screw khusus membawa hasil pecah kulit gabah menuju ke batu pemutih atau poles.",
         shopeeUrl: "https://shopee.co.id/SCREW-ULIR-HUSKER-AGRINDO-SATAKE-SB10D-ORI-i.767710089.17534117776",
         specs: {
           "Kategori": "SPAREPART SB10D",
@@ -3972,9 +2015,8 @@
         featured: Boolean(item.featured),
         image: `images/sb10d-${num}.jpg`,
         shopeeUrl: item.shopeeUrl || "",
-        description: item.description || `Suku cadang ${item.name} untuk perawatan dan penggantian komponen mesin penggilingan padi SB10D. Presisi standar dan siap langsung dipasang.`,
+        description: item.description || `Suku cadang ${item.name} untuk perawatan dan penggantian komponen mesin penggilingan padi SB10D.`,
         specs: item.specs || {
-          "Penyedia": "CV Narendra Indonesia",
           "Kategori": "SPAREPART SB10D",
           "Spesifikasi": item.spec,
           "Ketersediaan": "Ready Stock Eceran & Grosir"
@@ -3982,164 +2024,20 @@
       });
     });
 
-    /* =====================================================================
-       DATA 12 ULASAN PELANGGAN (images/review-1.jpg s/d images/review-12.jpg)
-       ===================================================================== */
     const REVIEWS = [
-      {
-        id: "rev-1",
-        author: "Bpk. Hendra Wijaya",
-        initials: "HW",
-        avatar: "images/review-1.jpg",
-        role: "Petambak Udang, Sidoarjo",
-        product: "Geomembran HDPE 500 Micron",
-        rating: 5,
-        quote: "Geomembran HDPE 500 micron-nya tebal dan tidak mudah sobek saat dipasang di tambak udang kami. Admin WA membantu hitung kebutuhan luas kolam dengan jelas."
-      },
-      {
-        id: "rev-2",
-        author: "Bpk. Slamet Riyadi",
-        initials: "SR",
-        avatar: "images/review-2.jpg",
-        role: "Ketua Gapoktan, Malang",
-        product: "Cultivator Mini 7 HP",
-        rating: 5,
-        quote: "Pesan cultivator dan pompa irigasi sekaligus untuk kelompok tani. Unit original bergaransi, nota resmi CV Narendra Indonesia lengkap, dan pengiriman tepat waktu."
-      },
-      {
-        id: "rev-3",
-        author: "Ibu Ratna Sari",
-        initials: "RS",
-        avatar: "images/review-3.jpg",
-        role: "Pengusaha Penggilingan, Kediri",
-        product: "Rubber Roll Giling Gabah 6 Inch",
-        rating: 5,
-        quote: "Rubber roll 6 inch-nya awet dan pengupasan gabah lebih bersih. Enaknya bisa konsultasi stok dulu di WA lalu pesan eceran lewat Shopee."
-      },
-      {
-        id: "rev-4",
-        author: "Mas Dimas Pratama",
-        initials: "DP",
-        avatar: "images/review-4.jpg",
-        role: "Peternak Sapi, Blitar",
-        product: "Mesin Pencacah Rumput Chopper",
-        rating: 5,
-        quote: "Mesin chopper pencacah rumputnya awet dipakai tiap hari untuk pakan sapi. Respon purna jual CV Narendra Indonesia ramah dan jelas."
-      },
-      {
-        id: "rev-5",
-        author: "Bpk. Agus Santoso",
-        initials: "AS",
-        avatar: "images/review-5.jpg",
-        role: "Petani Cabai & Melon, Banyuwangi",
-        product: "Plastik Mulsa Hitam Perak 120cm",
-        rating: 5,
-        quote: "Sudah beberapa kali repeat order mulsa. Plastiknya ulet saat ditarik di bedengan dan tidak mudah getas terkena panas matahari."
-      },
-      {
-        id: "rev-6",
-        author: "Ibu Siti Aminah",
-        initials: "SA",
-        avatar: "images/review-6.jpg",
-        role: "Pengusaha Hidroponik, Batu",
-        product: "Plastik UV Greenhouse 200 Micron",
-        rating: 5,
-        quote: "Plastik UV 200 micron bening dan kuat menahan angin di daerah dataran tinggi. Pengiriman dari Sidoarjo ke Batu aman dan tepat waktu."
-      },
-      {
-        id: "rev-7",
-        author: "Bpk. Wahyu Hidayat",
-        initials: "WH",
-        avatar: "images/review-7.jpg",
-        role: "Pemilik Penggilingan Padi, Jombang",
-        product: "Screen & Bearing Case SB10D",
-        rating: 5,
-        quote: "Sparepart SB10D lengkap banget di sini. Beli saringan, ring 248, sama bearing case langsung pas dipasang tanpa perlu ubah dudukan."
-      },
-      {
-        id: "rev-8",
-        author: "Bpk. Mulyono",
-        initials: "ML",
-        avatar: "images/review-8.jpg",
-        role: "Pengelola Huller Padi, Nganjuk",
-        product: "Sparepart KB40 Satake AGR",
-        rating: 5,
-        quote: "Batu poles dan saringan KB40 kualitasnya bagus, hasil beras jadi lebih jernih. Pengemasan rapi pakai kardus tebal jadi aman sampai tujuan."
-      },
-      {
-        id: "rev-9",
-        author: "Bpk. Joko Susilo",
-        initials: "JS",
-        avatar: "images/review-9.jpg",
-        role: "Pengusaha Penggilingan, Lamongan",
-        product: "Gear Set Pecah Kulit PK HU",
-        rating: 5,
-        quote: "Ganti gear set dan as utama PK HU dari CV Narendra Indonesia, suara mesin kembali halus. Pengiriman kargo cepat dan admin responsif."
-      },
-      {
-        id: "rev-10",
-        author: "Bpk. Arif Rahman",
-        initials: "AR",
-        avatar: "images/review-10.jpg",
-        role: "Ketua Poktan, Mojokerto",
-        product: "Mesin Perontok Padi Power Thresher",
-        rating: 5,
-        quote: "Power thresher langsung dipakai panen minggu kemarin, gabah bersih dan kerja petani jauh lebih cepat. Terima kasih pelayanan terbaiknya."
-      },
-      {
-        id: "rev-11",
-        author: "Ibu Endang Lestari",
-        initials: "EL",
-        avatar: "images/review-11.jpg",
-        role: "Distributor Alat Tani, Madiun",
-        product: "Sparepart HC600 & ARM1000",
-        rating: 5,
-        quote: "Sudah langganan ambil sparepart HC600 dan ARM1000 untuk stok toko. Harga grosir bersaing dan ketersediaan barang selalu terjamin."
-      },
-      {
-        id: "rev-12",
-        author: "Bpk. Eko Prasetyo",
-        initials: "EP",
-        avatar: "images/review-12.jpg",
-        role: "Petani & Petambak, Gresik",
-        product: "Mesin Pompa Air Irigasi 3 Inch",
-        rating: 5,
-        quote: "Pompa 3 inch semburannya kencang buat isi air tambak maupun sawah. Mesin gampang distarter dan irit bahan bakar."
-      }
+      { author: "Bpk. Hendra Wijaya", initials: "HW", avatar: "images/review-1.jpg", role: "Petambak Udang, Sidoarjo", product: "Geomembran HDPE", rating: 5, quote: "Geomembran HDPE 500 micron-nya tebal dan tidak mudah sobek saat dipasang di tambak udang kami." },
+      { author: "Bpk. Slamet Riyadi", initials: "SR", avatar: "images/review-2.jpg", role: "Ketua Gapoktan, Malang", product: "Cultivator Mini 7 HP", rating: 5, quote: "Unit original bergaransi, nota resmi CV Narendra Indonesia lengkap, dan pengiriman tepat waktu." },
+      { author: "Ibu Ratna Sari", initials: "RS", avatar: "images/review-3.jpg", role: "Pengusaha Penggilingan, Kediri", product: "Rubber Roll 6 Inch", rating: 5, quote: "Rubber roll 6 inch-nya awet dan pengupasan gabah lebih bersih. Admin WA sangat responsif." },
+      { author: "Mas Dimas Pratama", initials: "DP", avatar: "images/review-4.jpg", role: "Peternak Sapi, Blitar", product: "Mesin Chopper", rating: 5, quote: "Mesin chopper pencacah rumputnya awet dipakai tiap hari untuk pakan sapi." }
     ];
 
-    /* =====================================================================
-       HELPER: AMBIL 4 PATH GAMBAR DETAIL DARI PATH GAMBAR UTAMA
-       Contoh: images/plastik-1.jpg -> plastik-1-detail.jpg, -lahan.jpg, -kirim.jpg
-       ===================================================================== */
-    function getDetailImages(mainImagePath) {
-      const dotIdx = mainImagePath.lastIndexOf('.');
-      const base = dotIdx > -1 ? mainImagePath.slice(0, dotIdx) : mainImagePath;
-      const ext = dotIdx > -1 ? mainImagePath.slice(dotIdx) : '.jpg';
-      return [
-        { label: "Foto Utama", src: mainImagePath },
-        { label: "Detail Produk", src: `${base}-detail${ext}` },
-        { label: "Penggunaan", src: `${base}-lahan${ext}` },
-        { label: "Pengiriman", src: `${base}-kirim${ext}` }
-      ];
-    }
-
-    /* =====================================================================
-       TEMPLATE PESAN WHATSAPP OTOMATIS
-       ===================================================================== */
     function buildWaLink(productName = "", categoryLabel = "") {
       let text = `Halo Admin ${CONFIG.companyName}, saya ingin bertanya mengenai produk mesin pertanian, sparepart, atau plastik tambak.`;
-      if (productName) {
-        text = `Halo Admin ${CONFIG.companyName}, saya ingin memesan atau bertanya mengenai produk berikut:\n- Nama Produk: ${productName}\n- Kategori: ${categoryLabel}\n\nApakah stok saat ini tersedia?`;
-      }
+      if (productName) text = `Halo Admin ${CONFIG.companyName}, saya ingin memesan atau bertanya:\n- Produk: ${productName}\n- Kategori: ${categoryLabel}`;
       return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
     }
 
-    /* =====================================================================
-       RENDER KARTU PRODUK (Menerapkan images/nama-file.jpg)
-       ===================================================================== */
     function createProductCardHTML(p) {
-      const waUrl = buildWaLink(p.name, p.categoryLabel);
       return `
         <article class="product-card">
           <div class="product-thumb">
@@ -4152,314 +2050,90 @@
             <div class="product-price">${p.price}</div>
             <div class="product-actions">
               <button class="btn btn-outline-teal" onclick="openProductDetail('${p.id}')">Detail</button>
-              <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                Pesan
-              </a>
+              <a href="${buildWaLink(p.name, p.categoryLabel)}" target="_blank" rel="noopener" class="btn btn-primary">Pesan</a>
             </div>
           </div>
-        </article>
-      `;
+        </article>`;
     }
 
-    /* =====================================================================
-       CAROUSEL PRODUK UNGGULAN (Auto 3.5s, Pause Hover, Drag/Swipe)
-       ===================================================================== */
-    const carouselState = {
-      index: 0,
-      visibleSlides: 4,
-      totalSlides: 0,
-      timer: null,
-      isDragging: false,
-      startX: 0,
-      currentTranslate: 0,
-      prevTranslate: 0
-    };
-
-    function getVisibleSlidesCount() {
-      const w = window.innerWidth;
-      if (w <= 680) return 1;
-      if (w <= 860) return 2;
-      if (w <= 1100) return 3;
-      return 4;
-    }
-
-    const FEATURED_ORDER = [
-      "sb10d-16",
-      "sb10d-5",
-      "pkhu-1",
-      "sb10d-8",
-      "hc600-1",
-      "sb10d-13",
-      "sb10d-7",
-      "hc600-2",
-      "hc600-3",
-      "sb10d-24",
-      "plastik-3",
-      "plastik-1",
-      "plastik-2"
-    ];
-
+    let carouselIdx = 0, carouselTimer = null;
     function renderFeaturedCarousel() {
       const track = document.getElementById("featured-track");
       if (!track) return;
-      const featured = FEATURED_ORDER
-        .map(id => PRODUCTS.find(p => p.id === id))
-        .filter(Boolean);
-      carouselState.totalSlides = featured.length;
+      const featured = PRODUCTS.filter(p => p.featured);
       track.innerHTML = featured.map(p => `<div class="carousel-slide">${createProductCardHTML(p)}</div>`).join("");
-      updateCarouselLayout();
+      const dots = document.getElementById("carousel-dots");
+      if (dots) {
+        dots.innerHTML = featured.map((_, i) => `<button class="carousel-dot ${i === 0 ? 'active' : ''}" onclick="moveCarousel(${i})"></button>`).join("");
+      }
       startCarouselAuto();
     }
-
-    function getMaxIndex() {
-      return Math.max(0, carouselState.totalSlides - carouselState.visibleSlides);
-    }
-
-    function updateCarouselLayout() {
-      carouselState.visibleSlides = getVisibleSlidesCount();
-      const maxIdx = getMaxIndex();
-      if (carouselState.index > maxIdx) carouselState.index = maxIdx;
-      renderCarouselDots();
-      moveCarouselTo(carouselState.index, false);
-    }
-
-    function renderCarouselDots() {
-      const dotsEl = document.getElementById("carousel-dots");
-      if (!dotsEl) return;
-      const count = getMaxIndex() + 1;
-      dotsEl.innerHTML = "";
-      for (let i = 0; i < count; i++) {
-        const dot = document.createElement("button");
-        dot.className = "carousel-dot" + (i === carouselState.index ? " active" : "");
-        dot.setAttribute("aria-label", `Slide ${i + 1}`);
-        dot.onclick = () => {
-          moveCarouselTo(i);
-          restartCarouselAuto();
-        };
-        dotsEl.appendChild(dot);
-      }
-    }
-
-    function getSlideStepPx() {
+    function moveCarousel(idx) {
       const track = document.getElementById("featured-track");
-      const firstSlide = track ? track.querySelector(".carousel-slide") : null;
-      if (!firstSlide) return 0;
-      return firstSlide.getBoundingClientRect().width + 18;
+      const slide = track?.querySelector(".carousel-slide");
+      if (!track || !slide) return;
+      const total = track.children.length;
+      carouselIdx = (idx + total) % total;
+      const step = slide.getBoundingClientRect().width + 18;
+      track.style.transform = `translateX(-${Math.min(carouselIdx, Math.max(0, total - 1)) * step}px)`;
+      document.querySelectorAll(".carousel-dot").forEach((d, i) => d.classList.toggle("active", i === carouselIdx));
     }
-
-    function moveCarouselTo(idx, animate = true) {
-      const track = document.getElementById("featured-track");
-      if (!track) return;
-      const maxIdx = getMaxIndex();
-      if (idx < 0) idx = maxIdx;
-      if (idx > maxIdx) idx = 0;
-      carouselState.index = idx;
-
-      track.classList.toggle("is-dragging", !animate);
-      const offset = -(idx * getSlideStepPx());
-      carouselState.prevTranslate = offset;
-      carouselState.currentTranslate = offset;
-      track.style.transform = `translateX(${offset}px)`;
-
-      document.querySelectorAll("#carousel-dots .carousel-dot").forEach((d, i) => {
-        d.classList.toggle("active", i === idx);
-      });
-    }
-
     function startCarouselAuto() {
-      stopCarouselAuto();
-      carouselState.timer = setInterval(() => {
-        moveCarouselTo(carouselState.index + 1);
-      }, 3500);
+      if (carouselTimer) clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => moveCarousel(carouselIdx + 1), 3500);
     }
 
-    function stopCarouselAuto() {
-      if (carouselState.timer) {
-        clearInterval(carouselState.timer);
-        carouselState.timer = null;
-      }
-    }
-
-    function restartCarouselAuto() {
-      stopCarouselAuto();
-      startCarouselAuto();
-    }
-
-    function initCarouselEvents() {
-      const wrapper = document.getElementById("featured-carousel");
-      const viewport = document.getElementById("carousel-viewport");
-      const track = document.getElementById("featured-track");
-      if (!wrapper || !viewport || !track) return;
-
-      document.getElementById("carousel-prev").addEventListener("click", () => {
-        moveCarouselTo(carouselState.index - 1);
-        restartCarouselAuto();
-      });
-
-      document.getElementById("carousel-next").addEventListener("click", () => {
-        moveCarouselTo(carouselState.index + 1);
-        restartCarouselAuto();
-      });
-
-      wrapper.addEventListener("mouseenter", stopCarouselAuto);
-      wrapper.addEventListener("mouseleave", startCarouselAuto);
-
-      const getX = (e) => (e.type.includes("mouse") ? e.pageX : e.touches[0].clientX);
-
-      const dragStart = (e) => {
-        if (e.target.closest("a, button")) return;
-        carouselState.isDragging = true;
-        carouselState.startX = getX(e);
-        stopCarouselAuto();
-        track.classList.add("is-dragging");
-      };
-
-      const dragMove = (e) => {
-        if (!carouselState.isDragging) return;
-        const diff = getX(e) - carouselState.startX;
-        carouselState.currentTranslate = carouselState.prevTranslate + diff;
-        track.style.transform = `translateX(${carouselState.currentTranslate}px)`;
-      };
-
-      const dragEnd = () => {
-        if (!carouselState.isDragging) return;
-        carouselState.isDragging = false;
-        track.classList.remove("is-dragging");
-        const movedBy = carouselState.currentTranslate - carouselState.prevTranslate;
-        if (movedBy < -50) {
-          moveCarouselTo(carouselState.index + 1);
-        } else if (movedBy > 50) {
-          moveCarouselTo(carouselState.index - 1);
-        } else {
-          moveCarouselTo(carouselState.index);
-        }
-        startCarouselAuto();
-      };
-
-      viewport.addEventListener("mousedown", dragStart);
-      window.addEventListener("mousemove", dragMove);
-      window.addEventListener("mouseup", dragEnd);
-
-      viewport.addEventListener("touchstart", dragStart, { passive: true });
-      viewport.addEventListener("touchmove", dragMove, { passive: true });
-      viewport.addEventListener("touchend", dragEnd);
-
-      window.addEventListener("resize", updateCarouselLayout);
-    }
-
-    /* =====================================================================
-       RENDER ULASAN PELANGGAN (Beranda: Vertikal, Tentang Kami: Horizontal)
-       ===================================================================== */
     function renderReviews() {
-      const starStr = (n) => "&#9733;".repeat(n);
-
+      const checkSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="#0D9488"><circle cx="12" cy="12" r="10"/><path d="M8.5 12.5l2.3 2.3 4.7-5.1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       const homeTrack = document.getElementById("home-reviews-track");
       if (homeTrack) {
-        const cardsHTML = REVIEWS.map(r => `
+        const html = REVIEWS.map(r => `
           <div class="v-review-slide">
             <article class="review-card">
               <div class="review-meta">
                 <div class="review-author-wrap">
-                  <div class="review-avatar-box">
-                    <img class="review-avatar" src="${r.avatar}" alt="${r.author}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${r.avatar}', 'avatar', '${r.initials}')" />
-                  </div>
-                  <div>
-                    <div class="review-author">${r.author}</div>
-                    <div class="review-info">${r.role} &bull; ${r.product}</div>
-                  </div>
+                  <div class="review-avatar-box"><img class="review-avatar" src="${r.avatar}" alt="${r.author}" onerror="replaceWithFilePlaceholder(this, '${r.avatar}', 'avatar', '${r.initials}')" /></div>
+                  <div><div class="review-author">${r.author}</div><div class="review-info">${r.role} &bull; ${r.product}</div></div>
                 </div>
-                <span class="verified-badge">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#0D9488" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M8.5 12.5l2.3 2.3 4.7-5.1" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  Terverifikasi
-                </span>
+                <span class="verified-badge">${checkSvg} Terverifikasi</span>
               </div>
-              <div class="review-stars">${starStr(r.rating)}</div>
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <p class="review-quote">"${r.quote}"</p>
             </article>
-          </div>
-        `).join("");
-
-        homeTrack.innerHTML = cardsHTML + cardsHTML;
+          </div>`).join("");
+        homeTrack.innerHTML = html + html;
       }
-
       const aboutTrack = document.getElementById("about-reviews-track");
       if (aboutTrack) {
-        const aboutCardsHTML = REVIEWS.map(r => `
+        const html = REVIEWS.map(r => `
           <div class="h-review-slide">
             <article class="review-card">
               <div class="review-meta">
                 <div class="review-author-wrap">
-                  <div class="review-avatar-box">
-                    <img class="review-avatar" src="${r.avatar}" alt="${r.author}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${r.avatar}', 'avatar', '${r.initials}')" />
-                  </div>
-                  <div>
-                    <div class="review-author">${r.author}</div>
-                    <div class="review-info">${r.role} &bull; ${r.product}</div>
-                  </div>
+                  <div class="review-avatar-box"><img class="review-avatar" src="${r.avatar}" alt="${r.author}" onerror="replaceWithFilePlaceholder(this, '${r.avatar}', 'avatar', '${r.initials}')" /></div>
+                  <div><div class="review-author">${r.author}</div><div class="review-info">${r.role}</div></div>
                 </div>
               </div>
-              <div class="review-stars">${starStr(r.rating)}</div>
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               <p class="review-quote">"${r.quote}"</p>
             </article>
-          </div>
-        `).join("");
-
-        // Duplikasi 1x untuk animasi geser otomatis ke samping tanpa putus
-        aboutTrack.innerHTML = aboutCardsHTML + aboutCardsHTML;
+          </div>`).join("");
+        aboutTrack.innerHTML = html + html;
       }
     }
 
-    function goToAboutReviews() {
-      navigateTo("tentang", false);
-      setTimeout(() => {
-        const reviewSec = document.getElementById("about-reviews");
-        if (!reviewSec) return;
-        const y = reviewSec.getBoundingClientRect().top + window.pageYOffset - 102;
-        window.scrollTo({ top: y, behavior: "smooth" });
-        reviewSec.classList.remove("highlight-pulse");
-        void reviewSec.offsetWidth;
-        reviewSec.classList.add("highlight-pulse");
-      }, 60);
-    }
-
-    /* =====================================================================
-       NAVIGASI 4 HALAMAN & STATE KATALOG (FILTER, SORT, SEARCH, PAGINASI)
-       ===================================================================== */
-    let currentFilter = "semua";
-    let currentSort = "populer";
-    let currentCatalogPage = 1;
+    let currentFilter = "semua", currentSort = "populer", currentCatalogPage = 1;
     const ITEMS_PER_PAGE = 25;
 
     function navigateTo(pageKey, scrollToTop = true) {
-      document.querySelectorAll(".page-section").forEach(sec => {
-        sec.classList.remove("active");
-      });
-
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
       const target = document.getElementById(`page-${pageKey}`);
-      if (target) {
-        target.classList.add("active");
-      }
-
+      if (target) target.classList.add("active");
       const activeNavKey = pageKey === "detail" ? "katalog" : pageKey;
       document.querySelectorAll(".nav-link").forEach(link => {
         link.classList.toggle("active", link.dataset.page === activeNavKey);
       });
-
-      if (pageKey === "beranda") {
-        setTimeout(updateCarouselLayout, 50);
-      }
-
-      if (pageKey === "beranda" || pageKey === "tentang") {
-        setTimeout(refreshScrollReveal, 60);
-      }
-
-      if (scrollToTop) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      if (scrollToTop) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function toggleMobileMenu(forceState) {
@@ -4472,16 +2146,6 @@
       }
     }
 
-    function openCatalogWithFilter(categoryKey) {
-      setCategoryFilter(categoryKey);
-      navigateTo("katalog");
-    }
-
-    function parsePriceNumber(priceStr) {
-      const num = parseInt((priceStr || "").replace(/[^0-9]/g, ""), 10);
-      return Number.isNaN(num) ? 0 : num;
-    }
-
     function setCategoryFilter(categoryKey) {
       currentFilter = categoryKey || "semua";
       currentCatalogPage = 1;
@@ -4489,91 +2153,70 @@
         btn.classList.toggle("active", btn.dataset.cat === currentFilter);
       });
       renderCatalog();
-      const catalogLayout = document.querySelector(".catalog-layout");
+      const layout = document.querySelector(".catalog-layout");
       const katalogPage = document.getElementById("page-katalog");
-      if (catalogLayout && katalogPage && katalogPage.classList.contains("active")) {
-        const y = catalogLayout.getBoundingClientRect().top + window.pageYOffset - 102;
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      if (layout && katalogPage && katalogPage.classList.contains("active")) {
+        window.scrollTo({ top: Math.max(0, layout.getBoundingClientRect().top + window.pageYOffset - 102), behavior: "smooth" });
       }
     }
 
-    function setPriceSort(sortValue) {
-      currentSort = sortValue || "populer";
-      currentCatalogPage = 1;
-      const selectEl = document.getElementById("catalog-price-sort");
-      if (selectEl) {
-        selectEl.classList.toggle("active", Boolean(sortValue));
-      }
-      renderCatalog();
+    function openCatalogWithFilter(categoryKey) {
+      setCategoryFilter(categoryKey);
+      navigateTo("katalog");
     }
 
-    function handleCatalogSearch() {
+    function openCatalogDefault() {
+      currentFilter = "semua";
+      currentSort = "populer";
       currentCatalogPage = 1;
+      const searchInput = document.getElementById("catalog-search");
+      if (searchInput) searchInput.value = "";
+      const sortSelect = document.getElementById("catalog-price-sort");
+      if (sortSelect) {
+        sortSelect.value = "";
+        sortSelect.classList.remove("active");
+      }
+      document.querySelectorAll(".sidebar-cat-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === "semua");
+      });
       renderCatalog();
+      navigateTo("katalog");
     }
 
     function goToCatalogPage(pageNum) {
       currentCatalogPage = pageNum;
       renderCatalog();
-      const catalogLayout = document.querySelector(".catalog-layout");
-      if (catalogLayout) {
-        const y = catalogLayout.getBoundingClientRect().top + window.pageYOffset - 102;
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      const layout = document.querySelector(".catalog-layout");
+      if (layout) {
+        window.scrollTo({ top: Math.max(0, layout.getBoundingClientRect().top + window.pageYOffset - 102), behavior: "smooth" });
       }
     }
-
     function changeCatalogPage(delta) {
       goToCatalogPage(currentCatalogPage + delta);
     }
-
     function renderCatalog() {
-      const query = (document.getElementById("catalog-search")?.value || "").toLowerCase().trim();
-
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = currentFilter === "semua" || p.categoryKey === currentFilter;
-        const matchSearch = !query ||
-          p.name.toLowerCase().includes(query) ||
-          p.categoryLabel.toLowerCase().includes(query) ||
-          p.brandLabel.toLowerCase().includes(query) ||
-          p.shortSpec.toLowerCase().includes(query) ||
-          p.description.toLowerCase().includes(query);
-        return matchCat && matchSearch;
-      });
-
-      const sorted = [...filtered];
-      if (currentSort === "terbaru") {
-        sorted.reverse();
-      } else if (currentSort === "terlaris") {
-        sorted.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-      } else if (currentSort === "harga-asc") {
-        sorted.sort((a, b) => parsePriceNumber(a.price) - parsePriceNumber(b.price));
-      } else if (currentSort === "harga-desc") {
-        sorted.sort((a, b) => parsePriceNumber(b.price) - parsePriceNumber(a.price));
-      }
-
+      const q = (document.getElementById("catalog-search")?.value || "").toLowerCase().trim();
+      const filtered = PRODUCTS.filter(p => (currentFilter === "semua" || p.categoryKey === currentFilter) && (!q || p.name.toLowerCase().includes(q) || p.shortSpec.toLowerCase().includes(q) || p.categoryLabel.toLowerCase().includes(q)));
+      if (currentSort === "harga-asc") filtered.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+      if (currentSort === "harga-desc") filtered.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+      const count = document.getElementById("catalog-count");
+      if (count) count.textContent = `Menampilkan ${filtered.length} produk`;
       const grid = document.getElementById("catalog-grid");
-      const countEl = document.getElementById("catalog-count");
       const bottomPager = document.getElementById("catalog-pagination");
-      if (!grid || !countEl) return;
+      if (!grid) return;
 
-      const totalPages = Math.max(1, Math.ceil(sorted.length / ITEMS_PER_PAGE));
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
       if (currentCatalogPage > totalPages) currentCatalogPage = totalPages;
       if (currentCatalogPage < 1) currentCatalogPage = 1;
-      countEl.textContent = `Menampilkan ${sorted.length} produk`;
 
-      if (sorted.length === 0) {
-        grid.innerHTML = `
-          <div class="empty-state" style="grid-column: 1 / -1;">
-            <strong style="color: var(--teal-deep);">Produk tidak ditemukan.</strong>
-            <p style="margin-top: 6px; font-size: 0.88rem;">Silakan ubah kata kunci pencarian atau pilih kategori "Semua Produk".</p>
-          </div>
-        `;
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; background:#fff;">Produk tidak ditemukan.</div>`;
         if (bottomPager) bottomPager.innerHTML = "";
         return;
       }
 
       const startIdx = (currentCatalogPage - 1) * ITEMS_PER_PAGE;
-      const pageItems = sorted.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
       grid.innerHTML = pageItems.map(createProductCardHTML).join("");
 
       if (bottomPager) {
@@ -4589,187 +2232,67 @@
         }
       }
     }
+    function setPriceSort(val) { currentSort = val || "populer"; currentCatalogPage = 1; renderCatalog(); }
+    function handleCatalogSearch() { currentCatalogPage = 1; renderCatalog(); }
+    function parsePrice(str) { return parseInt((str || "").replace(/[^0-9]/g, ""), 10) || 0; }
 
-    /* =====================================================================
-       HALAMAN DETAIL PRODUK (PAGE 4)
-       ===================================================================== */
-    function openProductDetail(productId) {
-      const p = PRODUCTS.find(item => item.id === productId);
+    function openProductDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-
       document.getElementById("bc-category").textContent = p.categoryLabel;
       document.getElementById("bc-name").textContent = p.name;
-
-      const waUrl = buildWaLink(p.name, p.categoryLabel);
-      const specRows = Object.entries(p.specs)
-        .filter(([k]) => k !== "Penyedia")
-        .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
-        .join("");
-      const galleryItems = getDetailImages(p.image);
-
-      const thumbsHTML = galleryItems.map((imgObj, idx) => `
-        <button class="gallery-thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchDetailThumb('${imgObj.src}', '${p.name.replace(/'/g, "\\'")}', this)">
-          <div class="gallery-thumb-media">
-            <img src="${imgObj.src}" alt="${imgObj.label}" onerror="replaceWithFilePlaceholder(this, '${imgObj.src}', 'logo')" />
-          </div>
-          <span class="gallery-thumb-label">${imgObj.label}</span>
-        </button>
-      `).join("");
-
-      const detailHTML = `
+      const specRows = Object.entries(p.specs || {}).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+      document.getElementById("detail-content").innerHTML = `
+        <div><div class="gallery-main"><img src="${p.image}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${p.image}')" /></div></div>
         <div>
-          <div id="detail-main-visual" class="gallery-main">
-            <img src="${galleryItems[0].src}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${galleryItems[0].src}')" />
-          </div>
-          <div class="gallery-thumbs">
-            ${thumbsHTML}
-          </div>
-        </div>
-
-        <div>
-          <div class="detail-badges">
-            <span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span>
-          </div>
+          <div class="detail-badges"><span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span></div>
           <h1 class="detail-title">${p.name}</h1>
           <div class="detail-price">${p.price}</div>
           <p class="detail-desc">${p.description}</p>
-
-          <table class="spec-table">
-            <tbody>${specRows}</tbody>
-          </table>
-
+          <table class="spec-table"><tbody>${specRows}</tbody></table>
           <div class="detail-cta-stack">
-            <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary detail-cta-main">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              Pesan / Minta Penawaran via WhatsApp
-            </a>
+            <a href="${buildWaLink(p.name, p.categoryLabel)}" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; padding:14px;">Pesan via WhatsApp</a>
             <div class="detail-cta-market">
-              <a href="${p.shopeeUrl || CONFIG.shopeeStoreUrl}" target="_blank" rel="noopener" class="btn btn-shopee">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 13.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 7z"/><path d="M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7"/><path d="M14.2 11.4c-.4-.6-1.2-.9-2.2-.9-1.2 0-2 .6-2 1.5 0 .9.8 1.3 2.1 1.6 1.4.3 2.2.8 2.2 1.8 0 1.1-.9 1.8-2.3 1.8-1.1 0-2-.4-2.5-1.1"/></svg>
-                <span>Beli di Shopee</span>
-              </a>
-              <a href="${CONFIG.tiktokStoreUrl}" target="_blank" rel="noopener" class="btn btn-tiktok">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.046.875.137V9.4a6.33 6.33 0 0 0-.875-.06A6.34 6.34 0 0 0 3.13 15.68a6.34 6.34 0 0 0 10.82 4.48 6.29 6.29 0 0 0 1.87-4.49V8.7a8.16 8.16 0 0 0 4.77 1.52V6.78a4.85 4.85 0 0 1-1-.09z"/></svg>
-                <span>Beli di TikTok Shop</span>
-              </a>
+              <a href="${p.shopeeUrl || CONFIG.shopeeStoreUrl}" target="_blank" rel="noopener" class="btn btn-shopee">Beli di Shopee</a>
+              <a href="${CONFIG.tiktokStoreUrl}" target="_blank" rel="noopener" class="btn btn-tiktok">Beli di TikTok Shop</a>
             </div>
           </div>
-        </div>
-      `;
-
-      document.getElementById("detail-content").innerHTML = detailHTML;
+        </div>`;
       navigateTo("detail");
     }
 
-    function switchDetailThumb(filePath, altText, btnEl) {
-      const mainEl = document.getElementById("detail-main-visual");
-      if (mainEl) {
-        mainEl.innerHTML = `<img src="${filePath}" alt="${altText}" onerror="replaceWithFilePlaceholder(this, '${filePath}')" />`;
-      }
-      document.querySelectorAll(".gallery-thumb-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-    }
-
-    /* =====================================================================
-       FORM EMAIL KONTAK & TOAST
-       ===================================================================== */
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      if (!toast) return;
-      toast.textContent = message;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 3500);
+    function goToAboutReviews() {
+      navigateTo("tentang", false);
+      setTimeout(() => document.getElementById("about-reviews")?.scrollIntoView({ behavior: "smooth" }), 80);
     }
 
     function handleEmailForm(e) {
       e.preventDefault();
       const nama = document.getElementById("f-nama").value.trim();
-      const kontak = document.getElementById("f-kontak").value.trim();
-      const kategori = document.getElementById("f-kategori").value;
       const pesan = document.getElementById("f-pesan").value.trim();
-
-      const subject = `[Website CV Narendra Indonesia] ${kategori} - ${nama}`;
-      const body = `Halo Tim ${CONFIG.companyName},\n\nNama: ${nama}\nKontak (Email/WA): ${kontak}\nKategori Kebutuhan: ${kategori}\n\nPesan:\n${pesan}`;
-
-      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showToast("Pesan siap dikirim! Membuka aplikasi email Anda...");
+      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("[CV Narendra] " + nama)}&body=${encodeURIComponent(pesan)}`;
+      const t = document.getElementById("toast");
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
       e.target.reset();
     }
 
-    /* =====================================================================
-       INISIALISASI LINK GLOBAL & RENDER AWAL
-       ===================================================================== */
     function initLinks() {
-      const generalWa = buildWaLink();
-      const setHref = (id, url) => {
-        const el = document.getElementById(id);
-        if (el) el.href = url;
-      };
-
-      ["hdr-wa", "cta-wa", "cnt-wa", "ftr-wa", "floating-wa"].forEach(id => setHref(id, generalWa));
-      ["hdr-ig", "ig-section-btn", "cnt-ig", "ftr-ig"].forEach(id => setHref(id, CONFIG.instagramUrl));
-      setHref("tiktok-section-btn", CONFIG.tiktokUrl);
-      ["hdr-shopee", "cta-shopee", "cnt-shopee", "ftr-shopee"].forEach(id => setHref(id, CONFIG.shopeeStoreUrl));
-      ["hdr-tiktok", "cta-tiktok", "cnt-tiktok", "ftr-tiktok"].forEach(id => setHref(id, CONFIG.tiktokStoreUrl));
-
-      document.querySelectorAll(".ig-card").forEach(card => {
-        card.href = card.dataset.social === "tiktok" ? CONFIG.tiktokUrl : CONFIG.instagramUrl;
-      });
-    }
-
-    /* =====================================================================
-       SCROLL REVEAL — Efek Muncul Halus Saat Halaman Di-Scroll ke Bawah
-       (Khusus diterapkan di halaman Beranda & Tentang Kami)
-       ===================================================================== */
-    let scrollRevealObserver = null;
-
-    function initScrollReveal() {
-      const targets = document.querySelectorAll(
-        "#page-beranda .trust-item, #page-beranda .category-card, #page-beranda .section-header, #page-beranda .section-header-inline, #page-beranda .carousel-wrapper, #page-beranda .v-review-viewport, #page-beranda .ig-card, #page-tentang .section-header, #page-tentang .about-card, #page-tentang .doc-card, #page-tentang .h-review-viewport, .footer-grid > div"
-      );
-
-      if (!("IntersectionObserver" in window)) {
-        targets.forEach(el => el.classList.add("is-visible"));
-        return;
-      }
-
-      scrollRevealObserver = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px"
-      });
-
-      targets.forEach((el, idx) => {
-        el.classList.add("scroll-reveal");
-        // Beri jeda halus berurutan pada elemen yang berjajar
-        if (el.matches(".trust-item, .ig-card, .doc-card, .footer-grid > div")) {
-          const delay = (idx % 4) * 80;
-          el.style.transitionDelay = `${delay}ms`;
-        }
-        scrollRevealObserver.observe(el);
-      });
-    }
-
-    function refreshScrollReveal() {
-      if (!scrollRevealObserver) return;
-      document.querySelectorAll(".scroll-reveal:not(.is-visible)").forEach(el => {
-        scrollRevealObserver.observe(el);
-      });
+      const wa = buildWaLink();
+      ["hdr-wa", "cnt-wa", "ftr-wa", "floating-wa"].forEach(id => { const el = document.getElementById(id); if (el) el.href = wa; });
+      ["hdr-ig", "ig-section-btn", "cnt-ig", "ftr-ig"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CONFIG.instagramUrl; });
+      ["hdr-shopee", "cnt-shopee", "ftr-shopee"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CONFIG.shopeeStoreUrl; });
+      ["hdr-tiktok", "cnt-tiktok", "ftr-tiktok", "tiktok-section-btn"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CONFIG.tiktokStoreUrl; });
+      document.querySelectorAll(".ig-card").forEach(c => { c.href = c.dataset.social === "tiktok" ? CONFIG.tiktokUrl : CONFIG.instagramUrl; });
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       initLinks();
       renderFeaturedCarousel();
-      initCarouselEvents();
       renderReviews();
       renderCatalog();
-      initScrollReveal();
+      document.getElementById("carousel-prev")?.addEventListener("click", () => moveCarousel(carouselIdx - 1));
+      document.getElementById("carousel-next")?.addEventListener("click", () => moveCarousel(carouselIdx + 1));
     });
   </script>
 </body>
