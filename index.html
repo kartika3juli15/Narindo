@@ -2449,9 +2449,35 @@
       if (!p) return;
       document.getElementById("bc-category").textContent = p.categoryLabel;
       document.getElementById("bc-name").textContent = p.name;
+
+      // Daftar 4 foto galeri detail (utama, kirim, bahan, packing)
+      const extMatch = p.image.match(/(\.[^./]+)$/);
+      const ext = extMatch ? extMatch[1] : ".jpg";
+      const basePath = p.image.replace(/(\.[^./]+)$/, "");
+      const galleryItems = [
+        { label: "Foto Utama", src: p.image },
+        { label: "Pengiriman", src: `${basePath}-kirim${ext}` },
+        { label: "Lahan", src: `${basePath}-lahan${ext}` },
+        { label: "Packing / Info", src: `${basePath}-packing${ext}` }
+      ];
+
+      const thumbsHTML = galleryItems.map((item, idx) => `
+        <button type="button" class="gallery-thumb-btn ${idx === 0 ? "active" : ""}" onclick="switchDetailImage('${item.src}', '${p.name.replace(/'/g, "\\'")}', this)">
+          <div class="gallery-thumb-media">
+            <img src="${item.src}" alt="${item.label} ${p.name}" onerror="replaceWithFilePlaceholder(this, '${item.src}')" />
+          </div>
+          <span class="gallery-thumb-label">${item.label}</span>
+        </button>
+      `).join("");
+
       const specRows = Object.entries(p.specs || {}).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
       document.getElementById("detail-content").innerHTML = `
-        <div><div class="gallery-main"><img src="${p.image}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${p.image}')" /></div></div>
+        <div>
+          <div class="gallery-main" id="detail-gallery-main">
+            <img src="${p.image}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${p.image}')" />
+          </div>
+          <div class="gallery-thumbs">${thumbsHTML}</div>
+        </div>
         <div>
           <div class="detail-badges"><span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span></div>
           <h1 class="detail-title">${p.name}</h1>
@@ -2467,6 +2493,15 @@
           </div>
         </div>`;
       navigateTo("detail");
+    }
+
+    function switchDetailImage(src, altText, btnEl) {
+      const mainBox = document.getElementById("detail-gallery-main");
+      if (mainBox) {
+        mainBox.innerHTML = `<img src="${src}" alt="${altText}" onerror="replaceWithFilePlaceholder(this, '${src}')" />`;
+      }
+      document.querySelectorAll(".gallery-thumb-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
     }
 
     function goToAboutReviews() {
