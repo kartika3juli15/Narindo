@@ -541,7 +541,7 @@
         </div>
         <div class="brand-text-wrap">
           <span class="brand-name">CV Narendra Indonesia</span>
-          <span class="brand-sub">Mesin Tani &amp; Plastik Tambak</span>
+          <span class="brand-sub">Alat Mesin Pertanian &amp; Plastik Pertanian</span>
         </div>
       </div>
 
@@ -880,7 +880,7 @@
             </div>
             <div>
               <strong style="display:block; font-family:'Montserrat',sans-serif; color:#FFFFFF;">CV Narendra Indonesia</strong>
-              <span style="font-size:0.68rem; color:var(--lime-accent); font-weight:700;">MESIN TANI &amp; PLASTIK TAMBAK</span>
+              <span style="font-size:0.68rem; color:var(--lime-accent); font-weight:700;">ALAT MESIN PERTANIAN &amp; PLASTIK PERTANIAN</span>
             </div>
           </div>
           <p class="footer-text">Penyedia resmi unit mesin pertanian, suku cadang penggilingan padi, rubber roll, serta plastik pertanian dan tambak berkualitas.</p>
@@ -923,9 +923,9 @@
       whatsappNumber: "628132542722",
       email: "narendraindonesia123@gmail.com",
       instagramUrl: "https://instagram.com/cvnarendraindonesia",
-      tiktokUrl: "https://www.tiktok.com/@cvnarendraindonesia",
-      shopeeStoreUrl: "https://shopee.co.id/",
-      tiktokStoreUrl: "https://shop.tiktok.com/"
+      tiktokUrl: "https://www.tiktok.com/@cvnarindo.id?_r=1&_t=ZS-9CZT2KoMDf3",
+      shopeeStoreUrl: "https://id.shp.ee/SbgThW2H",
+      tiktokStoreUrl: "https://www.tiktok.com/@cvnarindo.id?_r=1&_t=ZS-9CZT2KoMDf3"
     };
 
     const PRODUCTS = [
@@ -2283,6 +2283,7 @@
           },
           body: JSON.stringify({
             _subject: `[CV Narendra Indonesia] ${kategori} - ${nama}`,
+            _captcha: "false",
             _template: "table",
             "Nama Lengkap": nama,
             "Kontak (Email/WA)": kontak,
@@ -2296,7 +2297,7 @@
           showToastMsg("Pesan berhasil dikirim ke email CV Narendra Indonesia!");
           form.reset();
         } else {
-          showToastMsg("Gagal mengirim pesan. Coba lagi atau hubungi WhatsApp kami.");
+          showToastMsg(data.message || "Gagal mengirim pesan. Coba lagi atau hubungi WhatsApp kami.");
         }
       } catch (err) {
         console.error("FormSubmit error:", err);
