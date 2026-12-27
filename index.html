@@ -468,7 +468,20 @@
     .channel-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
     .channel-item {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 16px; border-radius: var(--radius); border: 1.5px solid var(--border-light); background-color: var(--bg-mist);
+      padding: 14px 16px; border-radius: var(--radius); border: 1.5px solid var(--border-light);
+      background-color: var(--bg-mist); transition: var(--transition);
+    }
+    .channel-item:hover {
+      background-color: var(--sage-soft);
+      border-color: var(--teal-deep);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .channel-action {
+      font-weight: 700;
+      color: var(--teal-deep);
+      font-size: 0.9rem;
+      white-space: nowrap;
     }
     .channel-left { display: flex; align-items: center; gap: 12px; }
     .channel-badge { width: 42px; height: 42px; border-radius: var(--radius); overflow: hidden; background-color: var(--white); flex-shrink: 0; }
@@ -592,6 +605,19 @@
       .carousel-slide { flex: 0 0 100%; }
       .floating-wa span { display: none; }
       .floating-wa { padding: 14px; }
+
+      /* Rapikan halaman Detail Produk di mobile */
+      .detail-page-wrap { padding: 92px 0 48px; }
+      .detail-layout { padding: 16px; gap: 20px; }
+      .detail-layout > div { min-width: 0; }
+      .detail-title { font-size: 1.25rem; line-height: 1.3; word-break: break-word; }
+      .detail-price { font-size: 1.15rem; margin-bottom: 12px; }
+      .detail-desc { font-size: 0.88rem; margin-bottom: 18px; }
+      .spec-table { font-size: 0.82rem; margin-bottom: 20px; }
+      .spec-table th, .spec-table td { padding: 8px 10px; word-break: break-word; }
+      .detail-cta-market { grid-template-columns: 1fr; }
+      .gallery-thumbs { gap: 6px; }
+      .gallery-thumb-btn { padding: 4px; }
     }
   </style>
 </head>
@@ -885,30 +911,30 @@
                 <a id="cnt-wa" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-badge"><img src="images/logo-wa.png" alt="Logo WA" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" /></div>
-                    <div><strong style="display:block; color:var(--teal-deep);">WhatsApp Admin &amp; Grosir</strong><span style="font-size:0.8rem; color:var(--text-muted);">+62 813-2542-722 (Konsultasi &amp; Partai Besar)</span></div>
+                    <div><strong style="display:block; color:var(--teal-deep);">WhatsApp Admin &amp; Grosir</strong><span style="font-size:0.8rem; color:var(--text-muted);">+62 813-2542-722 (Narendra Indonesia)</span></div>
                   </div>
-                  <span style="font-weight:700; color:var(--green-agri);">Chat &rarr;</span>
+                  <span class="channel-action">Chat</span>
                 </a>
                 <a id="cnt-ig" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-badge"><img src="images/logo-ig.png" alt="Logo IG" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" /></div>
                     <div><strong style="display:block; color:var(--teal-deep);">Instagram Resmi</strong><span style="font-size:0.8rem; color:var(--text-muted);">@cvnarendraindonesia</span></div>
                   </div>
-                  <span style="font-weight:700; color:var(--teal-deep);">Kunjungi &rarr;</span>
+                  <span class="channel-action">Kunjungi</span>
                 </a>
                 <a id="cnt-shopee" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-badge"><img src="images/logo-shopee.png" alt="Logo Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" /></div>
                     <div><strong style="display:block; color:var(--teal-deep);">Shopee Official Store</strong><span style="font-size:0.8rem; color:var(--text-muted);">CV Narendra Indonesia Official</span></div>
                   </div>
-                  <span style="font-weight:700; color:var(--shopee-color);">Buka Toko &rarr;</span>
+                  <span class="channel-action">Buka Toko</span>
                 </a>
                 <a id="cnt-tiktok" href="#" target="_blank" rel="noopener" class="channel-item">
                   <div class="channel-left">
                     <div class="channel-badge"><img src="images/logo-tiktok.png" alt="Logo TikTok" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" /></div>
                     <div><strong style="display:block; color:var(--teal-deep);">TikTok Shop Resmi</strong><span style="font-size:0.8rem; color:var(--text-muted);">@cvnarendraindonesia</span></div>
                   </div>
-                  <span style="font-weight:700; color:var(--tiktok-color);">Buka Toko &rarr;</span>
+                  <span class="channel-action">Buka Toko</span>
                 </a>
               </div>
             </div>
