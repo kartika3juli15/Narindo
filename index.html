@@ -789,139 +789,96 @@
     #pdf-catalog-container { display: none; }
 
     @media print {
-      @page { size: A4 portrait; margin: 14mm 14mm; }
+      @page { size: A4 portrait; margin: 0; }
       body { background: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .site-header, main, .site-footer, .floating-wa, .toast-notif { display: none !important; }
-      #pdf-catalog-container { display: block !important; padding: 0; color: #103A57; font-family: 'Inter', sans-serif; }
-      .pdf-page {
-        display: flex; flex-direction: column; min-height: 265mm;
-        page-break-after: always; break-after: page; box-sizing: border-box;
-      }
-      .pdf-page:last-child { page-break-after: auto; break-after: auto; }
-      .pdf-header {
-        display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        border-bottom: 3px solid #103A57; padding-bottom: 10px; margin-bottom: 18px;
-      }
-      .pdf-brand { display: flex; align-items: center; gap: 12px; }
-      .pdf-brand img { width: 48px; height: 48px; object-fit: contain; }
-      .pdf-brand h1 { font-family: 'Montserrat', sans-serif; font-size: 14.5pt; color: #103A57; margin: 0; }
-      .pdf-brand p { font-size: 7.5pt; font-weight: 700; color: #307B8E; text-transform: uppercase; letter-spacing: 0.04em; margin: 2px 0 0; }
-      .pdf-contact { text-align: right; font-size: 8pt; color: #4A6A74; line-height: 1.45; }
-      .pdf-images-row {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px;
-      }
-      .pdf-img-box {
-        width: 100%; height: 245px; background: #F4F9F6; border: 1px solid #D4E6DC;
-        border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center;
-      }
-      .pdf-img-box img { width: 100%; height: 100%; object-fit: cover; }
-      .pdf-badge {
-        display: inline-block; padding: 4px 10px; font-size: 7.5pt; font-weight: 700;
-        color: #FFFFFF; background-color: #366B2B; border-radius: 2px;
-        text-transform: uppercase; margin-bottom: 10px; align-self: flex-start;
-      }
-      .pdf-badge.plastik { background-color: #307B8E; }
-      .pdf-product-title {
-        font-family: 'Montserrat', sans-serif; font-size: 16pt; font-weight: 800;
-        color: #103A57; line-height: 1.28; margin: 0 0 8px;
-      }
-      .pdf-product-price {
-        font-family: 'Montserrat', sans-serif; font-size: 14.5pt; font-weight: 800;
-        color: #366B2B; margin: 0 0 14px;
-      }
-      .pdf-product-desc {
-        font-size: 10pt; color: #103A57; line-height: 1.65; margin: 0 0 20px;
-      }
-      .pdf-spec-table {
-        width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 9.5pt;
-      }
-      .pdf-spec-table th, .pdf-spec-table td {
-        padding: 11px 14px; border: 1px solid #D4E6DC; text-align: left; vertical-align: top;
-      }
-      .pdf-spec-table th {
-        width: 34%; background-color: #F4F9F6; color: #103A57; font-weight: 700;
-      }
-      .pdf-spec-table td { color: #103A57; }
-      .pdf-footer-note {
-        margin-top: auto; padding-top: 10px; border-top: 1px solid #D4E6DC;
-        font-size: 7.8pt; color: #4A6A74; display: flex; justify-content: space-between; align-items: center;
+      #pdf-catalog-container { display: block !important; padding: 0; margin: 0; color: #103A57; font-family: 'Inter', sans-serif; }
+
+      /* Halaman Cover PDF menggunakan desain Canva penuh */
+      .pdf-cover {
+        position: relative; width: 210mm; height: 297mm;
+        background-color: #FFFFFF;
+        background-image: url('images/pdf-cover.jpg');
+        background-size: cover; background-position: center; background-repeat: no-repeat;
+        page-break-after: always; break-after: page; overflow: hidden; box-sizing: border-box;
       }
 
-      /* Cover Page PDF */
-      .pdf-cover {
-        position: relative; display: flex; flex-direction: column; min-height: 265mm;
-        background: #FFFFFF; page-break-after: always; break-after: page; overflow: hidden;
-        border: 1px solid #D4E6DC; box-sizing: border-box;
+      /* Halaman Produk PDF menggunakan frame Canva (header & footer dari Canva) */
+      .pdf-page {
+        position: relative; width: 210mm; height: 297mm;
+        background-color: #FFFFFF;
+        background-image: url('images/pdf-frame.png');
+        background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
+        padding: 36mm 16mm 24mm;
+        display: flex; flex-direction: column;
+        page-break-after: always; break-after: page; box-sizing: border-box; overflow: hidden;
       }
-      .pdf-cover-top-bar {
-        position: relative; height: 22px; background: #103A57; display: flex;
+      .pdf-page:last-child { page-break-after: auto; break-after: auto; }
+
+      /* 1. Nama Produk (Atas Tengah) */
+      .pdf-product-title-box {
+        background: rgba(244, 249, 246, 0.92);
+        border: 1px solid #D4E6DC; border-radius: 10px;
+        padding: 10px 18px; text-align: center; margin-bottom: 14px;
       }
-      .pdf-cover-top-accent {
-        width: 48%; background: #366B2B; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+      .pdf-product-title {
+        font-family: 'Montserrat', sans-serif; font-size: 15pt; font-weight: 800;
+        color: #103A57; line-height: 1.25; margin: 0;
       }
-      .pdf-cover-head {
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 28px 34px 18px;
+
+      /* 2. Gambar Produk (Tengah) */
+      .pdf-img-center {
+        width: 112mm; height: 82mm; margin: 0 auto 14px;
+        background: #FFFFFF; border: 1.5px solid #D4E6DC; border-radius: 12px;
+        overflow: hidden; display: flex; align-items: center; justify-content: center;
       }
-      .pdf-cover-brand { display: flex; align-items: center; gap: 14px; }
-      .pdf-cover-brand img { width: 64px; height: 64px; object-fit: contain; }
-      .pdf-cover-brand-text h1 {
-        font-family: 'Montserrat', sans-serif; font-size: 20pt; font-weight: 800;
-        color: #103A57; margin: 0; line-height: 1.1; letter-spacing: 0.02em;
+      .pdf-img-center img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+
+      /* 3. Dua Kolom Bawah (Deskripsi Kiri | Spesifikasi Kanan) */
+      .pdf-two-col {
+        display: grid; grid-template-columns: 0.92fr 1.25fr; gap: 12px;
+        flex: 1; min-height: 0; align-content: start;
       }
-      .pdf-cover-brand-text p {
-        font-size: 9.5pt; font-weight: 700; color: #307B8E;
-        margin: 4px 0 0; text-transform: uppercase; letter-spacing: 0.05em;
+      .pdf-col-pill {
+        background: #EDF2EF; border: 1px solid #D4E6DC; border-radius: 8px;
+        padding: 5px 12px; font-family: 'Montserrat', sans-serif;
+        font-size: 9pt; font-weight: 800; color: #103A57;
+        text-align: center; text-transform: uppercase; letter-spacing: 0.04em;
+        margin-bottom: 8px;
       }
-      .pdf-cover-band {
-        position: relative; margin: 18px 0 28px; background: #103A57;
-        min-height: 390px; display: flex; align-items: center; justify-content: center;
-        overflow: hidden;
+      .pdf-col-box {
+        background: rgba(255, 255, 255, 0.94); border: 1px solid #D4E6DC;
+        border-radius: 10px; padding: 12px 14px;
       }
-      .pdf-cover-diagonal {
-        position: relative; z-index: 2; width: 64%; height: 100%; min-height: 390px;
-        background: linear-gradient(135deg, #366B2B 0%, #24481D 100%);
-        transform: skewX(-14deg); display: flex; flex-direction: column;
-        align-items: center; justify-content: center; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
-        border-left: 8px solid #CEE5D6; border-right: 8px solid #CEE5D6;
+      .pdf-product-price {
+        font-family: 'Montserrat', sans-serif; font-size: 12.5pt; font-weight: 800;
+        color: #366B2B; margin: 0 0 8px;
       }
-      .pdf-cover-diagonal-inner {
-        transform: skewX(14deg); text-align: center; color: #FFFFFF; padding: 20px;
+      .pdf-product-desc {
+        font-size: 9.2pt; color: #103A57; line-height: 1.6; margin: 0;
       }
-      .pdf-cover-diagonal-inner .katalog-title {
-        font-family: 'Montserrat', sans-serif; font-size: 38pt; font-weight: 800;
-        line-height: 1.08; letter-spacing: 0.04em; margin: 0;
+      .pdf-spec-table {
+        width: 100%; border-collapse: collapse; font-size: 8.8pt;
       }
-      .pdf-cover-divider {
-        width: 150px; height: 5px; background: #E0B87E; margin: 16px auto 14px; border-radius: 2px;
+      .pdf-spec-table th, .pdf-spec-table td {
+        padding: 7px 9px; border: 1px solid #D4E6DC; text-align: left; vertical-align: top;
       }
-      .pdf-cover-year {
-        font-family: 'Montserrat', sans-serif; font-size: 26pt; font-weight: 800;
-        letter-spacing: 0.08em; color: #FFFFFF; margin: 0;
+      .pdf-spec-table th {
+        width: 38%; background-color: #F4F9F6; color: #103A57; font-weight: 700;
       }
-      .pdf-cover-subtitle {
-        font-size: 9pt; font-weight: 600; color: #CEE5D6;
-        letter-spacing: 0.14em; text-transform: uppercase; margin-top: 10px;
+      .pdf-spec-table td { color: #103A57; }
+
+      /* 4. Footer Kontak (WA, Email, IG, TikTok) */
+      .pdf-contact-bar {
+        margin-top: auto;
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+        padding-top: 8px;
       }
-      .pdf-cover-products {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 18px 34px;
-        padding: 4px 38px 26px; font-size: 9.8pt; font-weight: 700; color: #103A57;
-      }
-      .pdf-cover-products ul { list-style: none; margin: 0; padding: 0; }
-      .pdf-cover-products li {
-        padding: 6px 0; border-bottom: 1px dashed #D4E6DC;
-        display: flex; align-items: center; gap: 8px;
-      }
-      .pdf-cover-products li::before {
-        content: '▸'; color: #366B2B; font-size: 10pt;
-      }
-      .pdf-cover-social-bar {
-        margin-top: auto; background: #103A57; color: #FFFFFF;
-        padding: 13px 24px; display: flex; align-items: center; justify-content: space-between;
-        gap: 10px; font-size: 7.5pt; font-weight: 600; flex-wrap: nowrap;
-      }
-      .pdf-cover-social-item {
-        display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      .pdf-contact-pill {
+        background: rgba(255, 255, 255, 0.94); border-radius: 4px;
+        padding: 5px 8px; text-align: center;
+        font-size: 7.4pt; font-weight: 700; color: #103A57;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
     }
 
@@ -3030,103 +2987,47 @@
       const todayStr = todayDate.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 
       const coverHTML = `
-        <div class="pdf-cover">
-          <div class="pdf-cover-top-bar">
-            <div class="pdf-cover-top-accent"></div>
-          </div>
-
-          <div class="pdf-cover-head">
-            <div class="pdf-cover-brand">
-              <img src="images/logo-cv.jpeg" alt="Logo CV Narendra Indonesia" onerror="this.style.display='none';" />
-              <div class="pdf-cover-brand-text">
-                <h1>${CONFIG.companyName.toUpperCase()}</h1>
-                <p>Alat Mesin Pertanian &amp; Plastik Pertanian</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="pdf-cover-band">
-            <div class="pdf-cover-diagonal">
-              <div class="pdf-cover-diagonal-inner">
-                <div class="katalog-title">KATALOG<br/>PRODUK</div>
-                <div class="pdf-cover-divider"></div>
-                <div class="pdf-cover-year">${currentYear}</div>
-                <div class="pdf-cover-subtitle">${catTitle}</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pdf-cover-products">
-            <ul>
-              <li>Plastik Pertanian &amp; Mulsa</li>
-              <li>Rubber Roll Giling Gabah</li>
-              <li>Sparepart SB10D</li>
-              <li>Sparepart HC600</li>
-            </ul>
-            <ul>
-              <li>Sparepart KB40 Satake AGR</li>
-              <li>Sparepart PK HU</li>
-              <li>Sparepart ARM1000</li>
-              <li>Unit Komersial Mesin Pertanian</li>
-            </ul>
-          </div>
-
-          <div class="pdf-cover-social-bar">
-            <span class="pdf-cover-social-item">WA: +62 813-2542-722</span>
-            <span class="pdf-cover-social-item">IG: @cvnarendraindonesia</span>
-            <span class="pdf-cover-social-item">TikTok: @cvnarindo.id</span>
-            <span class="pdf-cover-social-item">${CONFIG.email}</span>
-          </div>
-        </div>
+        <div class="pdf-cover" aria-label="Cover Katalog PDF"></div>
       `;
 
-      const pagesHTML = sorted.map((p, idx) => {
-        const extMatch = p.image.match(/(\.[^./]+)$/);
-        const ext = extMatch ? extMatch[1] : ".jpg";
-        const basePath = p.image.replace(/(\.[^./]+)$/, "");
-        const detailImg = `${basePath}-kirim${ext}`;
+      const pagesHTML = sorted.map((p) => {
         const specRows = Object.entries(p.specs || {})
           .map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`)
           .join("");
 
         return `
           <div class="pdf-page">
-            <div class="pdf-header">
-              <div class="pdf-brand">
-                <img src="images/logo-cv.jpeg" alt="Logo CV Narendra Indonesia" onerror="this.style.display='none';" />
-                <div>
-                  <h1>CV Narendra Indonesia</h1>
-                  <p>Alat Mesin Pertanian &amp; Plastik Pertanian</p>
+            <div class="pdf-product-title-box">
+              <h2 class="pdf-product-title">${p.name}</h2>
+            </div>
+
+            <div class="pdf-img-center">
+              <img src="${p.image}" alt="${p.name}" onerror="this.parentElement.style.display='none';" />
+            </div>
+
+            <div class="pdf-two-col">
+              <div>
+                <div class="pdf-col-pill">Deskripsi &amp; Harga</div>
+                <div class="pdf-col-box">
+                  <div class="pdf-product-price">${p.price}</div>
+                  <p class="pdf-product-desc">${p.description}</p>
                 </div>
               </div>
-              <div class="pdf-contact">
-                <strong>WhatsApp:</strong> +62 813-2542-722<br/>
-                <strong>Email:</strong> ${CONFIG.email}<br/>
-                <strong>Instagram:</strong> @cvnarendraindonesia
+              <div>
+                <div class="pdf-col-pill">Spesifikasi</div>
+                <div class="pdf-col-box" style="padding: 8px;">
+                  <table class="pdf-spec-table">
+                    <tbody>${specRows}</tbody>
+                  </table>
+                </div>
               </div>
             </div>
 
-            <div class="pdf-images-row">
-              <div class="pdf-img-box">
-                <img src="${p.image}" alt="${p.name}" onerror="this.parentElement.style.display='none';" />
-              </div>
-              <div class="pdf-img-box">
-                <img src="${detailImg}" alt="Detail ${p.name}" onerror="this.style.display='none';" />
-              </div>
-            </div>
-
-            <span class="pdf-badge ${p.badgeClass}">${p.categoryLabel}</span>
-            <h2 class="pdf-product-title">${p.name}</h2>
-            <div class="pdf-product-price">${p.price}</div>
-            <p class="pdf-product-desc">${p.description}</p>
-
-            <table class="pdf-spec-table">
-              <tbody>${specRows}</tbody>
-            </table>
-
-            <div class="pdf-footer-note">
-              <span>Harga dapat berubah sewaktu-waktu. Hubungi +62 813-2542-722 untuk konfirmasi stok &amp; grosir.</span>
-              <span><strong>${catTitle}</strong> &bull; Hal ${idx + 1} / ${sorted.length} &bull; ${todayStr}</span>
+            <div class="pdf-contact-bar">
+              <div class="pdf-contact-pill">WA: +62 813-2542-722</div>
+              <div class="pdf-contact-pill">${CONFIG.email}</div>
+              <div class="pdf-contact-pill">IG: @cvnarendraindonesia</div>
+              <div class="pdf-contact-pill">TikTok: @cvnarindo.id</div>
             </div>
           </div>
         `;
