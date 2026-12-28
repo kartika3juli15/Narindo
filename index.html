@@ -235,8 +235,11 @@
       background-image: linear-gradient(135deg, rgba(16, 58, 87, 0.52) 0%, rgba(48, 123, 142, 0.42) 100%), url('images/kategori-plastik.jpeg');
     }
     .category-card.workshop {
-      background-color: #24481D;
-      background-image: linear-gradient(135deg, rgba(16, 58, 87, 0.58) 0%, rgba(54, 107, 43, 0.52) 100%), url('images/kategori-workshop.jpg');
+      background-color: #C89200;
+      background-image: linear-gradient(135deg, rgba(217, 160, 0, 0.72) 0%, rgba(161, 114, 0, 0.65) 100%), url('images/kategori-workshop.jpg');
+    }
+    .category-card.workshop h4 {
+      color: #FFF6CC;
     }
     .category-card-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
     .category-logo-box {
@@ -438,7 +441,7 @@
     .catalog-quick-card {
       background-color: var(--white);
       border: 1.5px solid var(--border-light);
-      border-radius: var(--radius);
+      border-radius: 12px;
       padding: 18px 20px;
       display: flex;
       align-items: center;
@@ -454,9 +457,6 @@
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
-    .catalog-quick-card.is-agro { border-left: 4px solid var(--green-agri); }
-    .catalog-quick-card.is-nareplast { border-left: 4px solid var(--aqua-tambak); }
-    .catalog-quick-card.is-partlist { border-left: 4px solid var(--teal-deep); }
     .catalog-quick-info h3 {
       font-size: 1rem;
       font-weight: 800;
@@ -474,7 +474,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 12px;
-      border-radius: 6px;
+      border-radius: 8px;
       background-color: var(--bg-mist);
       color: var(--teal-deep);
       font-size: 0.78rem;
@@ -486,6 +486,25 @@
     .catalog-quick-card:hover .catalog-quick-action {
       background-color: var(--teal-deep);
       color: var(--white);
+    }
+    .catalog-quick-card.is-active {
+      background-color: var(--teal-deep);
+      border-color: var(--teal-deep);
+      box-shadow: var(--shadow-md);
+    }
+    .catalog-quick-card.is-active .catalog-quick-info h3 {
+      color: var(--white);
+    }
+    .catalog-quick-card.is-active .catalog-quick-info p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .catalog-quick-card.is-active .catalog-quick-action {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+    }
+    .catalog-quick-card.is-active:hover .catalog-quick-action {
+      background-color: var(--white);
+      color: var(--teal-deep);
     }
 
     /* Judul Besar Dinamis Sekat Katalog */
@@ -1061,7 +1080,6 @@
             <div class="category-card workshop" onclick="navigateTo('tentang')">
               <div>
                 <div class="category-card-head">
-                  <div class="category-logo-box"><img src="images/logo-workshop.jpeg" alt="Logo Workshop" onerror="replaceWithFilePlaceholder(this, 'images/logo-workshop.jpeg', 'logo')" /></div>
                   <div>
                     <h3>Workshop</h3>
                     <h4>Servis, Perakitan &amp; Modifikasi Mesin</h4>
@@ -1499,14 +1517,14 @@
       tiktokUrl: "https://www.tiktok.com/@cvnarindo.id?_r=1&_t=ZS-9CZT2KoMDf3",
       shopeeStoreUrl: "https://id.shp.ee/SbgThW2H",
       tiktokStoreUrl: "https://www.tiktok.com/@cvnarindo.id?_r=1&_t=ZS-9CZT2KoMDf3",
-      // 6 Dokumen PDF Partlist Mesin (ganti path/link & judul sesuai file yang Anda upload)
+      // 6 Dokumen PDF Partlist Mesin (sesuai nama file yang Anda upload di folder docs/)
       partlistDocs: [
-        { title: "Partlist Mesin 1 - SB10D", desc: "Daftar suku cadang mesin Satake SB10D", fileUrl: "docs/partlist-1.pdf", fileName: "Partlist-1-SB10D.pdf" },
-        { title: "Partlist Mesin 2 - KB40 Satake", desc: "Daftar suku cadang mesin KB40 Satake AGR", fileUrl: "docs/partlist-2.pdf", fileName: "Partlist-2-KB40.pdf" },
-        { title: "Partlist Mesin 3 - PK HU", desc: "Daftar suku cadang mesin pecah kulit HU", fileUrl: "docs/partlist-3.pdf", fileName: "Partlist-3-PK-HU.pdf" },
-        { title: "Partlist Mesin 4 - HC600", desc: "Daftar suku cadang mesin Head HC600", fileUrl: "docs/partlist-4.pdf", fileName: "Partlist-4-HC600.pdf" },
-        { title: "Partlist Mesin 5 - ARM1000", desc: "Daftar suku cadang mesin Husker ARM1000", fileUrl: "docs/partlist-5.pdf", fileName: "Partlist-5-ARM1000.pdf" },
-        { title: "Partlist Mesin 6 - Separator / Lainnya", desc: "Daftar suku cadang mesin separator & lainnya", fileUrl: "docs/partlist-6.pdf", fileName: "Partlist-6-Separator.pdf" }
+        { title: "PARTLIST HEAD HC600", desc: "Daftar suku cadang mesin Head HC600", fileUrl: "docs/PARLIST HEAD HC600.pdf", fileName: "PARLIST HEAD HC600.pdf" },
+        { title: "PARTLIST SB10D", desc: "Daftar suku cadang mesin Satake SB10D", fileUrl: "docs/PART LIST SB10D_240127_162805.pdf", fileName: "PART LIST SB10D_240127_162805.pdf" },
+        { title: "PARTLIST BHA10PAN", desc: "Daftar suku cadang mesin BHA10PAN", fileUrl: "docs/PARTLIST BHA10PAN.pdf", fileName: "PARTLIST BHA10PAN.pdf" },
+        { title: "PARTLIST HU10MPC", desc: "Daftar suku cadang mesin pecah kulit HU10MPC", fileUrl: "docs/PARTLIST HU10MPC.pdf", fileName: "PARTLIST HU10MPC.pdf" },
+        { title: "PARTLIST HU10PP (ROLL RETAINER MODIFIKASI)", desc: "Daftar suku cadang HU10PP Roll Retainer Modifikasi (16-03-2022)", fileUrl: "docs/PARTLIST HU10PP (ROLL RETAINER MODIFIKASI) [16-03-2022].pdf", fileName: "PARTLIST HU10PP (ROLL RETAINER MODIFIKASI) [16-03-2022].pdf" },
+        { title: "PARTLIST KB40G (FLOWRATE KROHNE)", desc: "Daftar suku cadang mesin KB40G Flowrate Krohne", fileUrl: "docs/PARTLIST KB40G (FLOWRATE KROHNE).pdf", fileName: "PARTLIST KB40G (FLOWRATE KROHNE).pdf" }
       ]
     };
 
@@ -2881,17 +2899,26 @@
 
       const productsView = document.getElementById("catalog-products-view");
       const partlistView = document.getElementById("catalog-partlist-view");
-      if (productsView) productsView.style.display = "";
+      if (productsView) productsView.style.display = "grid";
       if (partlistView) partlistView.style.display = "none";
 
       document.querySelectorAll(".sidebar-cat-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.cat === currentFilter);
       });
+
       renderCatalog();
-      const layout = document.querySelector(".catalog-layout");
-      const katalogPage = document.getElementById("page-katalog");
-      if (layout && katalogPage && katalogPage.classList.contains("active")) {
-        window.scrollTo({ top: Math.max(0, layout.getBoundingClientRect().top + window.pageYOffset - 102), behavior: "smooth" });
+    }
+
+    function updateQuickCardActiveState(activeSection) {
+      document.querySelectorAll(".catalog-quick-card").forEach(card => {
+        card.classList.remove("is-active");
+      });
+      if (activeSection === "agro") {
+        document.querySelector(".catalog-quick-card.is-agro")?.classList.add("is-active");
+      } else if (activeSection === "nareplast") {
+        document.querySelector(".catalog-quick-card.is-nareplast")?.classList.add("is-active");
+      } else if (activeSection === "partlist") {
+        document.querySelector(".catalog-quick-card.is-partlist")?.classList.add("is-active");
       }
     }
 
@@ -2904,6 +2931,7 @@
       if (productsView) productsView.style.display = "none";
       if (partlistView) partlistView.style.display = "block";
 
+      updateQuickCardActiveState("partlist");
       renderPartlistDocs();
 
       const heading = document.querySelector(".catalog-section-heading");
@@ -3095,10 +3123,13 @@
       if (titleEl) {
         if (currentFilter === "plastik-pertanian") {
           titleEl.textContent = "PRODUK NAREPLAST";
+          updateQuickCardActiveState("nareplast");
         } else if (currentFilter === "semua") {
           titleEl.textContent = "SEMUA PRODUK";
+          updateQuickCardActiveState("");
         } else {
           titleEl.textContent = "PRODUK AGRO ABADI TEKNIK";
+          updateQuickCardActiveState("agro");
         }
       }
 
