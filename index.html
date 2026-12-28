@@ -428,6 +428,225 @@
     }
     .page-num-btn.active { background-color: var(--green-agri); border-color: var(--green-agri); color: var(--white); }
 
+    /* Bar Navigasi Cepat Atas Katalog (Agro Abadi Teknik, Nareplast, Partlist Mesin) */
+    .catalog-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .catalog-quick-card {
+      background-color: var(--white);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .catalog-quick-card:hover {
+      border-color: var(--teal-deep);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .catalog-quick-card.is-agro { border-left: 4px solid var(--green-agri); }
+    .catalog-quick-card.is-nareplast { border-left: 4px solid var(--aqua-tambak); }
+    .catalog-quick-card.is-partlist { border-left: 4px solid var(--teal-deep); }
+    .catalog-quick-info h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+      margin-bottom: 3px;
+    }
+    .catalog-quick-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+    .catalog-quick-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background-color: var(--bg-mist);
+      color: var(--teal-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .catalog-quick-card:hover .catalog-quick-action {
+      background-color: var(--teal-deep);
+      color: var(--white);
+    }
+
+    /* Judul Besar Dinamis Sekat Katalog */
+    .catalog-section-heading {
+      margin: 6px 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--teal-deep);
+    }
+    .catalog-section-heading h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      color: var(--teal-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    /* Modal Daftar 6 Dokumen PDF Partlist Mesin */
+    .partlist-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 58, 87, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 2200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .partlist-modal-overlay.open {
+      display: flex;
+    }
+    .partlist-modal {
+      background: var(--white);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(16, 58, 87, 0.28);
+      border: 1px solid var(--border-light);
+      animation: fadeIn 0.2s ease;
+    }
+    .partlist-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-mist);
+    }
+    .partlist-modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+      margin: 0;
+    }
+    .partlist-modal-header p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+    .partlist-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+      background: var(--white);
+      color: var(--teal-deep);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .partlist-modal-close:hover {
+      background: var(--teal-deep);
+      color: var(--white);
+    }
+    .partlist-modal-list {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .partlist-doc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border-light);
+      border-radius: 4px;
+      background-color: var(--white);
+      transition: var(--transition);
+    }
+    .partlist-doc-item:hover {
+      border-color: var(--teal-deep);
+      background-color: var(--bg-mist);
+    }
+    .partlist-doc-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .partlist-doc-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      background-color: #DC2626;
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.03em;
+    }
+    .partlist-doc-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      margin-bottom: 2px;
+    }
+    .partlist-doc-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .partlist-doc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background-color: var(--teal-deep);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .partlist-doc-btn:hover {
+      background-color: var(--green-agri);
+    }
+    @media (max-width: 560px) {
+      .partlist-doc-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .partlist-doc-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
     /* Detail */
     .detail-page-wrap { padding: 118px 0 68px; }
     .breadcrumb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
@@ -686,7 +905,7 @@
     @media (max-width: 860px) {
       .main-nav { display: none; }
       .mobile-menu-btn { display: inline-flex; }
-      .category-grid, .about-grid, .contact-grid, .detail-layout, .catalog-layout, .footer-grid, .ig-grid-3 { grid-template-columns: 1fr; }
+      .category-grid, .about-grid, .contact-grid, .detail-layout, .catalog-layout, .footer-grid, .ig-grid-3, .catalog-quick-grid { grid-template-columns: 1fr; }
       .catalog-sidebar { position: static; max-height: none; }
       .carousel-slide { flex: 0 0 calc((100% - 18px) / 2); }
     }
@@ -804,13 +1023,21 @@
 
       <div class="section-pad">
         <div class="container">
-          <div class="section-header"><h2 class="section-title">Lini Produk Utama Kami</h2></div>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Lini Produk Utama Kami</h2>
+              <p class="section-desc">Solusi lengkap alat mesin pertanian, suku cadang penggilingan padi, plastik pertanian, serta layanan workshop.</p>
+            </div>
+          </div>
           <div class="category-grid">
             <div class="category-card mesin" onclick="openCatalogWithFilter('unit-komersial')">
               <div>
                 <div class="category-card-head">
                   <div class="category-logo-box"><img src="images/logo-agro.jpeg" alt="Logo Agro Abadi Teknik" onerror="replaceWithFilePlaceholder(this, 'images/logo-agro.jpeg', 'logo')" /></div>
-                  <div><h3>Agro Abadi Teknik</h3><h4>Mesin Penggilingan Padi dan Beras serta Suku Cadang Lengkap</h4></div>
+                  <div>
+                    <h3>Agro Abadi Teknik</h3>
+                    <h4>Mesin Penggilingan Padi dan Beras serta Suku Cadang Lengkap</h4>
+                  </div>
                 </div>
                 <p>Cleaner Sampah, Pengeringan (Bed Dryer/Vertical Dryer), Pecah Kulit, Rubber Roll, Separator, Poles Batu, Poles KB (Pengkilap Beras), Rotary Shifter, Color Sorter, Packing Otomatis.</p>
               </div>
@@ -821,7 +1048,10 @@
               <div>
                 <div class="category-card-head">
                   <div class="category-logo-box"><img src="images/logo-nareplast.jpeg" alt="Logo Nareplast" onerror="replaceWithFilePlaceholder(this, 'images/logo-nareplast.jpeg', 'logo')" /></div>
-                  <div><h3>Nareplast</h3><h4>Plastik Pertanian, Perikanan, Peternakan, Konstruksi, Flexible Packaging</h4></div>
+                  <div>
+                    <h3>Nareplast</h3>
+                    <h4>Plastik Pertanian, Perikanan, Peternakan, Konstruksi, Flexible Packaging</h4>
+                  </div>
                 </div>
                 <p>Mulsa Hitam Perak, PE Metalize, Selang Drip, Kolam Bulat, Tunnel Garam, PE Cor, Kemasan Makanan.</p>
               </div>
@@ -832,9 +1062,12 @@
               <div>
                 <div class="category-card-head">
                   <div class="category-logo-box"><img src="images/logo-workshop.jpeg" alt="Logo Workshop" onerror="replaceWithFilePlaceholder(this, 'images/logo-workshop.jpeg', 'logo')" /></div>
-                  <div><h3>Workshop</h3><h4>Servis, Fabrikasi &amp; Instalasi Mesin Pertanian</h4></div>
+                  <div>
+                    <h3>Workshop</h3>
+                    <h4>Servis, Perakitan &amp; Modifikasi Mesin</h4>
+                  </div>
                 </div>
-                <p>Layanan perakitan, perbaikan, modifikasi, serta instalasi mesin penggilingan padi dan suku cadang sesuai kebutuhan.</p>
+                <p>Layanan pengerjaan teknis, perawatan, dan perakitan komponen mesin penggilingan padi oleh tim teknisi berpengalaman.</p>
               </div>
               <span class="category-cta">Lihat Info Workshop &rarr;</span>
             </div>
@@ -842,49 +1075,65 @@
         </div>
       </div>
 
-      <div class="section-pad" style="padding-top: 8px;">
+      <div class="section-pad" style="background-color: var(--white); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header-inline">
             <div>
               <h2 class="section-title">Produk Unggulan Kami</h2>
-              <p class="section-desc">Pilihan Unit dan Sparepart yang Paling Sering Dipesan oleh Pelanggan Kami.</p>
+              <p class="section-desc">Pilihan unit mesin pertanian, rubber roll, dan sparepart penggilingan padi terlaris.</p>
             </div>
-            <button class="btn btn-outline-teal" onclick="openCatalogDefault()">Lihat Seluruh Katalog &rarr;</button>
+            <button class="btn btn-outline-teal" onclick="openCatalogDefault()">Lihat Semua Katalog &rarr;</button>
           </div>
-          <div class="carousel-wrapper" id="featured-carousel">
-            <button class="carousel-arrow-btn prev" id="carousel-prev" aria-label="Produk Sebelumnya">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-            <div class="carousel-viewport" id="carousel-viewport"><div class="carousel-track" id="featured-track"></div></div>
-            <button class="carousel-arrow-btn next" id="carousel-next" aria-label="Produk Berikutnya">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-            <div class="carousel-nav-row"><div class="carousel-dots" id="carousel-dots"></div></div>
+          <div class="carousel-wrapper">
+            <button type="button" id="carousel-prev" class="carousel-arrow-btn prev" aria-label="Sebelumnya">&lsaquo;</button>
+            <div class="carousel-viewport">
+              <div id="featured-track" class="carousel-track"></div>
+            </div>
+            <button type="button" id="carousel-next" class="carousel-arrow-btn next" aria-label="Selanjutnya">&rsaquo;</button>
           </div>
+          <div class="carousel-nav-row"><div id="carousel-dots" class="carousel-dots"></div></div>
         </div>
       </div>
 
       <div class="section-pad ig-section">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header-inline">
             <div>
               <h2 class="section-title">After Sales Service</h2>
-              <p class="section-desc">Dokumentasi video dan foto proses pemasangan, uji coba, pengiriman, serta serah terima produk di lokasi pelanggan kami.</p>
+              <p class="section-desc">Dokumentasi foto dan video pemasangan, pengiriman, serta serah terima produk kepada pelanggan di berbagai daerah.</p>
             </div>
           </div>
           <div class="ig-grid-3">
-            <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
-              <div class="ig-card-media"><img src="images/ig-1.jpg" alt="Pengiriman &amp; Serah Terima Produk" onerror="replaceWithFilePlaceholder(this, 'images/ig-1.jpg')" /><span class="ig-card-tag">Serah Terima</span></div>
-              <div class="ig-card-body"><p class="ig-card-caption">Dokumentasi Pengiriman &amp; Serah Terima Unit Mesin Pertanian ke Pelanggan</p><div class="ig-card-meta"><span>Foto / Video</span><span class="ig-card-link">Lihat Dokumentasi &rarr;</span></div></div>
-            </a>
-            <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
-              <div class="ig-card-media"><img src="images/ig-2.jpg" alt="Pemasangan Produk di Lokasi" onerror="replaceWithFilePlaceholder(this, 'images/ig-2.jpg')" /><span class="ig-card-tag">Pemasangan</span></div>
-              <div class="ig-card-body"><p class="ig-card-caption">Proses Pemasangan &amp; Instalasi Produk di Lahan / Lokasi Pelanggan</p><div class="ig-card-meta"><span>Foto / Video</span><span class="ig-card-link">Lihat Dokumentasi &rarr;</span></div></div>
-            </a>
-            <a class="ig-card" data-social="tiktok" href="#" target="_blank" rel="noopener">
-              <div class="ig-card-media"><img src="images/ig-3.jpg" alt="Uji Coba &amp; Pengiriman" onerror="replaceWithFilePlaceholder(this, 'images/ig-3.jpg')" /><span class="ig-card-tag">Pengiriman</span></div>
-              <div class="ig-card-body"><p class="ig-card-caption">Uji Coba Unit Mesin &amp; Pengiriman Partai Besar ke Berbagai Daerah</p><div class="ig-card-meta"><span>Foto / Video</span><span class="ig-card-link">Lihat Dokumentasi &rarr;</span></div></div>
-            </a>
+            <div class="ig-card">
+              <div class="ig-card-media">
+                <img src="images/aftersales-1.jpg" alt="Serah Terima Unit Mesin" onerror="replaceWithFilePlaceholder(this, 'images/aftersales-1.jpg')" />
+                <span class="ig-card-tag">Serah Terima</span>
+              </div>
+              <div class="ig-card-body">
+                <p class="ig-card-caption">Serah Terima &amp; Pengecekan Unit Mesin Penggilingan Padi</p>
+                <div class="ig-card-meta"><span>Dokumentasi Lapangan</span><span class="ig-card-link">Foto / Video</span></div>
+              </div>
+            </div>
+            <div class="ig-card">
+              <div class="ig-card-media">
+                <img src="images/aftersales-2.jpg" alt="Pemasangan Mesin di Lokasi" onerror="replaceWithFilePlaceholder(this, 'images/aftersales-2.jpg')" />
+                <span class="ig-card-tag">Pemasangan</span>
+              </div>
+              <div class="ig-card-body">
+                <p class="ig-card-caption">Instalasi &amp; Uji Coba Mesin di Lokasi Pelanggan</p>
+                <div class="ig-card-meta"><span>Tim Teknisi</span><span class="ig-card-link">Foto / Video</span></div>
+              </div>
+            </div>
+            <div class="ig-card">
+              <div class="ig-card-media">
+                <img src="images/aftersales-3.jpg" alt="Pengiriman Ekspedisi" onerror="replaceWithFilePlaceholder(this, 'images/aftersales-3.jpg')" />
+                <span class="ig-card-tag">Pengiriman</span>
+              </div>
+              <div class="ig-card-body">
+                <p class="ig-card-caption">Pengemasan Peti Kayu &amp; Pengiriman Aman ke Seluruh Daerah</p>
+                <div class="ig-card-meta"><span>Logistik &amp; Ekspedisi</span><span class="ig-card-link">Foto / Video</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -895,12 +1144,43 @@
       <div class="page-header-strip header-katalog">
         <div class="container">
           <h1>Katalog Produk</h1>
-          <p>Daftar lengkap unit mesin pertanian, suku cadang penggilingan padi, rubber roll, serta plastik pertanian dan tambak dari CV Narendra Indonesia.</p>
+          <p>Telusuri lini mesin pertanian, sparepart penggilingan padi, rubber roll, serta plastik pertanian dari CV Narendra Indonesia.</p>
         </div>
       </div>
       <div class="section-pad">
         <div class="container">
-          <div class="catalog-layout">
+          <!-- 3 Kartu Navigasi Cepat di Bagian Atas Katalog -->
+          <div class="catalog-quick-grid" aria-label="Menu Cepat Katalog">
+            <button type="button" class="catalog-quick-card is-agro" onclick="setCategoryFilter('unit-komersial')">
+              <div class="catalog-quick-info">
+                <h3>Agro Abadi Teknik</h3>
+                <p>Mesin penggilingan padi, sparepart &amp; spesifikasi lengkap</p>
+              </div>
+              <span class="catalog-quick-action">Lihat Mesin &rarr;</span>
+            </button>
+
+            <button type="button" class="catalog-quick-card is-nareplast" onclick="setCategoryFilter('plastik-pertanian')">
+              <div class="catalog-quick-info">
+                <h3>Nareplast</h3>
+                <p>Plastik pertanian, mulsa, tambak &amp; spesifikasi lengkap</p>
+              </div>
+              <span class="catalog-quick-action">Lihat Plastik &rarr;</span>
+            </button>
+            <button type="button" class="catalog-quick-card is-partlist" onclick="showPartlistSection()">
+              <div class="catalog-quick-info">
+                <h3>Partlist Mesin</h3>
+                <p>Pilih &amp; unduh 6 dokumen daftar partlist mesin (PDF)</p>
+              </div>
+              <span class="catalog-quick-action">Lihat Partlist &rarr;</span>
+            </button>
+          </div>
+
+          <div class="catalog-section-heading">
+            <h2 id="catalog-section-title">SEMUA PRODUK</h2>
+          </div>
+
+          <!-- Tampilan Sekat Produk (Default) -->
+          <div id="catalog-products-view" class="catalog-layout">
             <aside class="catalog-sidebar" aria-label="Kategori Produk">
               <div class="sidebar-cat-header"><span>Kategori</span></div>
               <div class="sidebar-cat-list">
@@ -942,62 +1222,188 @@
               <div id="catalog-pagination" class="catalog-pagination"></div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- PAGE 4: DETAIL PRODUK -->
-    <section id="page-detail" class="page-section">
-      <div class="detail-page-wrap">
-        <div class="container">
-          <div class="breadcrumb-bar">
-            <div class="breadcrumb-links">
-              <a href="#beranda" onclick="navigateTo('beranda'); return false;">Beranda</a> &rsaquo;
-              <a href="#katalog" onclick="openCatalogDefault(); return false;">Katalog Produk</a> &rsaquo;
-              <span id="bc-category">Kategori</span> &rsaquo;
-              <strong id="bc-name" style="color: var(--teal-deep);">Nama Produk</strong>
+          <!-- Tampilan Sekat Khusus Partlist Mesin (6 Dokumen Melebar) -->
+          <div id="catalog-partlist-view" style="display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px;">
+              <p style="font-size: 0.92rem; color: var(--text-muted); margin: 0;">Pilih dan unduh dokumen daftar partlist mesin (PDF) satu per satu di bawah ini.</p>
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="partlist-search" placeholder="Cari dokumen partlist..." oninput="renderPartlistDocs()" />
+              </div>
             </div>
-            <button class="btn btn-outline-teal" onclick="navigateTo('katalog')">&larr; Kembali ke Katalog</button>
+            <div id="partlist-page-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
           </div>
-          <div id="detail-content" class="detail-layout"></div>
         </div>
       </div>
     </section>
 
-    <!-- PAGE 3: TENTANG KAMI & KONTAK -->
+    <!-- PAGE 3: DETAIL PRODUK -->
+    <section id="page-detail" class="page-section">
+      <div class="container detail-page-wrap">
+        <div class="breadcrumb-bar">
+          <div class="breadcrumb-links">
+            <a href="#beranda" onclick="navigateTo('beranda'); return false;">Beranda</a>
+            <span>/</span>
+            <a href="#katalog" onclick="openCatalogDefault(); return false;">Katalog Produk</a>
+            <span>/</span>
+            <span id="bc-category">Kategori</span>
+            <span>/</span>
+            <strong id="bc-name" style="color: var(--teal-deep);">Nama Produk</strong>
+          </div>
+          <button type="button" class="btn btn-outline-teal" onclick="navigateTo('katalog')">&larr; Kembali ke Katalog</button>
+        </div>
+        <div id="detail-content" class="detail-layout"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: TENTANG KAMI & KONTAK -->
     <section id="page-tentang" class="page-section">
       <div class="page-header-strip header-tentang">
         <div class="container">
           <h1>Tentang Kami &amp; Kontak</h1>
-          <p>Profil CV Narendra Indonesia, dokumentasi pengiriman, ulasan pembeli, serta kanal kontak resmi kami.</p>
+          <p>Profil resmi CV Narendra Indonesia, layanan workshop, dokumentasi aktivitas lapangan, serta kanal pemesanan dan ulasan pelanggan.</p>
         </div>
       </div>
+
       <div class="section-pad">
         <div class="container">
           <div class="about-grid">
             <div class="about-card">
-              <h2 class="section-title" style="font-size: 1.65rem; margin-bottom: 14px;">Tentang CV Narendra Indonesia</h2>
-              <p><strong>CV Narendra Indonesia</strong> adalah perusahaan penyalur alat mesin pertanian, suku cadang penggilingan padi, serta perlengkapan plastik untuk sektor pertanian, peternakan, dan tambak.</p>
-              <p>Kami menyediakan unit komersial mesin pertanian, rubber roll giling gabah, hingga sparepart lengkap (KB40, PK HU, ARM1000, HC600, dan SB10D). Di samping itu, kami memproduksi dan menyalurkan lini plastik pertanian seperti geomembran HDPE, plastik mulsa, serta plastik UV greenhouse.</p>
-              <p style="margin-bottom: 0;">Pembelian satuan maupun pengadaan partai besar ditangani langsung oleh tim kami dengan nota resmi perusahaan, dukungan teknis, serta pengiriman ke berbagai daerah.</p>
+              <h2 class="section-title" style="margin-bottom: 14px;">Profil CV Narendra Indonesia</h2>
+              <p><strong>CV Narendra Indonesia</strong> adalah badan usaha resmi yang bergerak sebagai distributor alat mesin pertanian, suku cadang penggilingan padi dan beras, rubber roll, serta plastik pertanian dan tambak berkualitas.</p>
+              <p>Kami melayani kebutuhan eceran maupun partai besar dengan nota resmi, jaminan keaslian produk, serta pengiriman aman ke seluruh daerah di Indonesia melalui ekspedisi terpercaya dan marketplace resmi.</p>
+              <p>Melalui lini <strong>Agro Abadi Teknik</strong>, <strong>Nareplast</strong>, dan layanan <strong>Workshop</strong>, kami berkomitmen memberikan solusi tepat guna untuk meningkatkan produktivitas usaha pertanian dan penggilingan Anda.</p>
             </div>
+
             <div class="about-card">
-              <h2 class="section-title" style="font-size: 1.45rem; margin-bottom: 6px;">Aktivitas Media Sosial</h2>
-              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">Ikuti pembaruan stok, dokumentasi pengiriman, serta tips seputar mesin pertanian dan plastik tambak melalui Instagram dan TikTok resmi kami.</p>
-              <div class="social-header-btns" style="margin-bottom: 18px;">
-                <a id="ig-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">@cvnarendraindonesia (IG)</a>
-                <a id="tiktok-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">@cvnarendraindonesia (TikTok)</a>
+              <h2 class="section-title" style="margin-bottom: 14px;">Aktivitas Media Sosial</h2>
+              <div class="social-header-btns" style="margin-bottom: 16px;">
+                <a id="ig-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">Instagram Resmi &rarr;</a>
+                <a id="tiktok-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">TikTok Resmi &rarr;</a>
               </div>
               <div class="doc-grid">
-                <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
-                  <div class="ig-card-media"><img src="images/dok-1.jpg" alt="Pengiriman Mesin" onerror="replaceWithFilePlaceholder(this, 'images/dok-1.jpg')" /><span class="ig-card-tag">Instagram</span></div>
-                  <div class="ig-card-body" style="padding:12px;"><p class="ig-card-caption" style="font-size:0.84rem;">Pengiriman Unit Mesin Pertanian</p></div>
+                <a href="#" target="_blank" rel="noopener" class="doc-card ig-card" data-social="instagram">
+                  <div class="doc-media">
+                    <img src="images/dok-1.jpg" alt="Pengiriman Unit Mesin Pertanian" onerror="replaceWithFilePlaceholder(this, 'images/dok-1.jpg')" />
+                  </div>
+                  <div class="doc-caption">Pengiriman Unit Mesin Pertanian</div>
                 </a>
-                <a class="ig-card" data-social="tiktok" href="#" target="_blank" rel="noopener">
-                  <div class="ig-card-media"><img src="images/dok-2.jpg" alt="Uji Coba Mesin" onerror="replaceWithFilePlaceholder(this, 'images/dok-2.jpg')" /><span class="ig-card-tag">TikTok</span></div>
-                  <div class="ig-card-body" style="padding:12px;"><p class="ig-card-caption" style="font-size:0.84rem;">Uji Coba &amp; Aktivitas Lapangan</p></div>
+                <a href="#" target="_blank" rel="noopener" class="doc-card ig-card" data-social="tiktok">
+                  <div class="doc-media">
+                    <img src="images/dok-2.jpg" alt="Uji Coba & Aktivitas Lapangan" onerror="replaceWithFilePlaceholder(this, 'images/dok-2.jpg')" />
+                  </div>
+                  <div class="doc-caption">Uji Coba &amp; Aktivitas Lapangan</div>
                 </a>
               </div>
+            </div>
+          </div>
+
+          <div class="contact-grid" style="margin-top: 28px;">
+            <div class="about-card">
+              <h2 class="section-title" style="margin-bottom: 16px;">Kontak &amp; Toko Resmi</h2>
+
+              <h3 style="font-size: 0.9rem; font-weight: 800; color: var(--green-agri); text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 8px;">Kontak</h3>
+              <div class="channel-list" style="margin-top: 0;">
+                <a id="cnt-wa" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge"><img src="images/logo-wa.png" alt="WhatsApp" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" /></div>
+                    <div>
+                      <strong style="display:block; color:var(--teal-deep); font-size:0.92rem;">WhatsApp Admin &amp; Grosir</strong>
+                      <span style="font-size:0.8rem; color:var(--text-muted);">+62 813-2542-722 (Narendra Indonesia)</span>
+                    </div>
+                  </div>
+                  <span class="channel-action">Chat</span>
+                </a>
+              </div>
+
+              <h3 style="font-size: 0.9rem; font-weight: 800; color: var(--aqua-tambak); text-transform: uppercase; letter-spacing: 0.04em; margin: 20px 0 8px;">Marketplace</h3>
+              <div class="channel-list" style="margin-top: 0;">
+                <a id="cnt-shopee" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge"><img src="images/logo-shopee.png" alt="Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" /></div>
+                    <div>
+                      <strong style="display:block; color:var(--teal-deep); font-size:0.92rem;">Shopee Official Store</strong>
+                      <span style="font-size:0.8rem; color:var(--text-muted);">CV Narendra Indonesia Official</span>
+                    </div>
+                  </div>
+                  <span class="channel-action">Buka Toko</span>
+                </a>
+                <a id="cnt-tiktok" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge"><img src="images/logo-tiktok.png" alt="TikTok Shop" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" /></div>
+                    <div>
+                      <strong style="display:block; color:var(--teal-deep); font-size:0.92rem;">TikTok Shop Resmi</strong>
+                      <span style="font-size:0.8rem; color:var(--text-muted);">@cvnarindo.id</span>
+                    </div>
+                  </div>
+                  <span class="channel-action">Buka Toko</span>
+                </a>
+              </div>
+
+              <h3 style="font-size: 0.9rem; font-weight: 800; color: var(--teal-deep); text-transform: uppercase; letter-spacing: 0.04em; margin: 20px 0 8px;">Media Sosial</h3>
+              <div class="channel-list" style="margin-top: 0;">
+                <a id="cnt-ig" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge"><img src="images/logo-ig.png" alt="Instagram" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" /></div>
+                    <div>
+                      <strong style="display:block; color:var(--teal-deep); font-size:0.92rem;">Instagram Resmi</strong>
+                      <span style="font-size:0.8rem; color:var(--text-muted);">@cvnarendraindonesia</span>
+                    </div>
+                  </div>
+                  <span class="channel-action">Kunjungi</span>
+                </a>
+                <a id="cnt-tiktok-medsos" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge"><img src="images/logo-tiktok.png" alt="TikTok" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" /></div>
+                    <div>
+                      <strong style="display:block; color:var(--teal-deep); font-size:0.92rem;">TikTok Resmi</strong>
+                      <span style="font-size:0.8rem; color:var(--text-muted);">@cvnarindo.id</span>
+                    </div>
+                  </div>
+                  <span class="channel-action">Kunjungi</span>
+                </a>
+                <a id="cnt-fb" href="#" target="_blank" rel="noopener" class="channel-item">
+                  <div class="channel-left">
+                    <div class="channel-badge"><img src="images/logo-fb.png" alt="Facebook" onerror="replaceWithFilePlaceholder(this, 'images/logo-fb.png', 'logo')" /></div>
+                    <div>
+                      <strong style="display:block; color:var(--teal-deep); font-size:0.92rem;">Facebook Resmi</strong>
+                      <span style="font-size:0.8rem; color:var(--text-muted);">CV Narendra Indonesia</span>
+                    </div>
+                  </div>
+                  <span class="channel-action">Kunjungi</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="about-card">
+              <h2 class="section-title" style="margin-bottom: 10px;">Kirim Pesan / Permintaan Penawaran</h2>
+              <p style="margin-bottom: 18px; color: var(--text-muted);">Pesan Anda akan langsung diteruskan ke email resmi <strong>narendraindonesia123@gmail.com</strong>.</p>
+              <form onsubmit="handleEmailForm(event)">
+                <div class="form-group">
+                  <label for="f-nama">Nama Lengkap / Instansi</label>
+                  <input type="text" id="f-nama" class="form-control" placeholder="Contoh: Bpk. Budi / UD Maju Jaya" required />
+                </div>
+                <div class="form-group">
+                  <label for="f-kontak">Nomor WhatsApp / Email</label>
+                  <input type="text" id="f-kontak" class="form-control" placeholder="Contoh: 0812-3456-7890" required />
+                </div>
+                <div class="form-group">
+                  <label for="f-kategori">Kategori Kebutuhan</label>
+                  <select id="f-kategori" class="form-control">
+                    <option value="Unit Mesin Pertanian">Unit Mesin Pertanian</option>
+                    <option value="Sparepart & Rubber Roll">Sparepart &amp; Rubber Roll</option>
+                    <option value="Plastik Pertanian & Tambak">Plastik Pertanian &amp; Tambak</option>
+                    <option value="Servis & Workshop">Servis &amp; Workshop</option>
+                    <option value="Pembelian Partai Besar / Grosir">Pembelian Partai Besar / Grosir</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="f-pesan">Detail Pesan</label>
+                  <textarea id="f-pesan" class="form-control" rows="4" placeholder="Tuliskan nama produk, jumlah kebutuhan, atau pertanyaan Anda..." required></textarea>
+                </div>
+                <button type="submit" id="btn-submit-email" class="btn btn-primary" style="width: 100%; padding: 13px;">Kirim Pesan ke Email &rarr;</button>
+              </form>
             </div>
           </div>
         </div>
@@ -1007,96 +1413,12 @@
         <div class="container">
           <div class="section-header">
             <div>
-              <h2 class="section-title">Ulasan Pelanggan Kami</h2>
-              <p class="section-desc">Pengalaman petani, peternak, pengelola penggilingan padi, dan petambak yang bertransaksi bersama kami.</p>
+              <h2 class="section-title">Ulasan Pelanggan</h2>
+              <p class="section-desc">Pengalaman petani, petambak, dan pengusaha penggilingan padi bersama CV Narendra Indonesia.</p>
             </div>
           </div>
-          <div class="h-review-viewport"><div id="about-reviews-track" class="h-review-track"></div></div>
-        </div>
-      </div>
-
-      <div class="section-pad">
-        <div class="container">
-          <div class="contact-grid">
-            <div class="about-card">
-              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 10px;">Kontak &amp; Toko Resmi</h2>
-
-              <h3 style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green-agri); margin: 16px 0 8px;">Kontak</h3>
-              <div class="channel-list" style="margin-top: 0;">
-                <a id="cnt-wa" href="#" target="_blank" rel="noopener" class="channel-item">
-                  <div class="channel-left">
-                    <div class="channel-badge"><img src="images/logo-wa.png" alt="Logo WA" onerror="replaceWithFilePlaceholder(this, 'images/logo-wa.png', 'logo')" /></div>
-                    <div><strong style="display:block; color:var(--teal-deep);">WhatsApp Admin &amp; Grosir</strong><span style="font-size:0.8rem; color:var(--text-muted);">+62 813-2542-722 (Narendra Indonesia)</span></div>
-                  </div>
-                  <span class="channel-action">Chat</span>
-                </a>
-              </div>
-
-              <h3 style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green-agri); margin: 20px 0 8px;">Marketplace</h3>
-              <div class="channel-list" style="margin-top: 0;">
-                <a id="cnt-shopee" href="#" target="_blank" rel="noopener" class="channel-item">
-                  <div class="channel-left">
-                    <div class="channel-badge"><img src="images/logo-shopee.png" alt="Logo Shopee" onerror="replaceWithFilePlaceholder(this, 'images/logo-shopee.png', 'logo')" /></div>
-                    <div><strong style="display:block; color:var(--teal-deep);">Shopee Official Store</strong><span style="font-size:0.8rem; color:var(--text-muted);">CV Narendra Indonesia Official</span></div>
-                  </div>
-                  <span class="channel-action">Buka Toko</span>
-                </a>
-                <a id="cnt-tiktok" href="#" target="_blank" rel="noopener" class="channel-item">
-                  <div class="channel-left">
-                    <div class="channel-badge"><img src="images/logo-tiktok.png" alt="Logo TikTok Shop" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" /></div>
-                    <div><strong style="display:block; color:var(--teal-deep);">TikTok Shop Resmi</strong><span style="font-size:0.8rem; color:var(--text-muted);">@cvnarindo.id</span></div>
-                  </div>
-                  <span class="channel-action">Buka Toko</span>
-                </a>
-              </div>
-
-              <h3 style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green-agri); margin: 20px 0 8px;">Media Sosial</h3>
-              <div class="channel-list" style="margin-top: 0;">
-                <a id="cnt-ig" href="#" target="_blank" rel="noopener" class="channel-item">
-                  <div class="channel-left">
-                    <div class="channel-badge"><img src="images/logo-ig.png" alt="Logo IG" onerror="replaceWithFilePlaceholder(this, 'images/logo-ig.png', 'logo')" /></div>
-                    <div><strong style="display:block; color:var(--teal-deep);">Instagram Resmi</strong><span style="font-size:0.8rem; color:var(--text-muted);">@cvnarendraindonesia</span></div>
-                  </div>
-                  <span class="channel-action">Kunjungi</span>
-                </a>
-                <a id="cnt-tiktok-medsos" href="#" target="_blank" rel="noopener" class="channel-item">
-                  <div class="channel-left">
-                    <div class="channel-badge"><img src="images/logo-tiktok.png" alt="Logo TikTok" onerror="replaceWithFilePlaceholder(this, 'images/logo-tiktok.png', 'logo')" /></div>
-                    <div><strong style="display:block; color:var(--teal-deep);">TikTok Resmi</strong><span style="font-size:0.8rem; color:var(--text-muted);">@cvnarindo.id</span></div>
-                  </div>
-                  <span class="channel-action">Kunjungi</span>
-                </a>
-                <a id="cnt-fb" href="#" target="_blank" rel="noopener" class="channel-item">
-                  <div class="channel-left">
-                    <div class="channel-badge"><img src="images/logo-fb.png" alt="Logo Facebook" onerror="replaceWithFilePlaceholder(this, 'images/logo-fb.png', 'logo')" /></div>
-                    <div><strong style="display:block; color:var(--teal-deep);">Facebook Resmi</strong><span style="font-size:0.8rem; color:var(--text-muted);">CV Narendra Indonesia</span></div>
-                  </div>
-                  <span class="channel-action">Kunjungi</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="about-card">
-              <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 16px;">Formulir Permintaan &amp; Penawaran</h2>
-              <form id="contact-email-form" action="https://formsubmit.co/narendraindonesia123@gmail.com" method="POST" onsubmit="handleEmailForm(event)">
-                <input type="hidden" name="_subject" value="Permintaan Penawaran - Website CV Narendra Indonesia" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_template" value="table" />
-                <div class="form-group"><label for="f-nama">Nama Lengkap</label><input type="text" id="f-nama" name="Nama Lengkap" class="form-control" required /></div>
-                <div class="form-group"><label for="f-kontak">Email / No. WhatsApp</label><input type="text" id="f-kontak" name="Kontak (Email/WA)" class="form-control" required /></div>
-                <div class="form-group">
-                  <label for="f-kategori">Kategori Kebutuhan</label>
-                  <select id="f-kategori" name="Kategori Kebutuhan" class="form-control" required>
-                    <option value="Plastik Pertanian & Tambak">Plastik Pertanian &amp; Tambak</option>
-                    <option value="Unit Komersial & Mesin Pertanian">Unit Komersial &amp; Mesin Pertanian</option>
-                    <option value="Sparepart & Rubber Roll Penggilingan Padi">Sparepart &amp; Rubber Roll Penggilingan Padi</option>
-                    <option value="Pembelian Grosir / Penawaran Harga">Pembelian Grosir / Penawaran Harga</option>
-                  </select>
-                </div>
-                <div class="form-group"><label for="f-pesan">Pesan</label><textarea id="f-pesan" name="Pesan" rows="4" class="form-control" required></textarea></div>
-                <button type="submit" id="btn-submit-email" class="btn btn-primary" style="width: 100%; padding: 13px;">Kirim Pesan ke Email &rarr;</button>
-              </form>
-            </div>
+          <div class="h-review-viewport">
+            <div id="about-reviews-track" class="h-review-track"></div>
           </div>
         </div>
       </div>
@@ -1153,6 +1475,20 @@
   <div id="toast" class="toast-notif">Pesan siap dikirim!</div>
   <div id="pdf-catalog-container" aria-hidden="true"></div>
 
+  <!-- MODAL 6 DOKUMEN PDF PARTLIST MESIN -->
+  <div id="partlist-modal" class="partlist-modal-overlay" onclick="handlePartlistOverlayClick(event)" aria-hidden="true">
+    <div class="partlist-modal" role="dialog" aria-modal="true" aria-labelledby="partlist-modal-title">
+      <div class="partlist-modal-header">
+        <div>
+          <h3 id="partlist-modal-title">Daftar Dokumen Partlist Mesin (PDF)</h3>
+          <p>Pilih dokumen yang ingin Anda unduh satu per satu.</p>
+        </div>
+        <button type="button" class="partlist-modal-close" onclick="closePartlistModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="partlist-modal-list" class="partlist-modal-list"></div>
+    </div>
+  </div>
+
   <script>
     const CONFIG = {
       companyName: "CV Narendra Indonesia",
@@ -1162,7 +1498,16 @@
       facebookUrl: "https://facebook.com/",
       tiktokUrl: "https://www.tiktok.com/@cvnarindo.id?_r=1&_t=ZS-9CZT2KoMDf3",
       shopeeStoreUrl: "https://id.shp.ee/SbgThW2H",
-      tiktokStoreUrl: "https://www.tiktok.com/@cvnarindo.id?_r=1&_t=ZS-9CZT2KoMDf3"
+      tiktokStoreUrl: "https://www.tiktok.com/@cvnarindo.id?_r=1&_t=ZS-9CZT2KoMDf3",
+      // 6 Dokumen PDF Partlist Mesin (ganti path/link & judul sesuai file yang Anda upload)
+      partlistDocs: [
+        { title: "Partlist Mesin 1 - SB10D", desc: "Daftar suku cadang mesin Satake SB10D", fileUrl: "docs/partlist-1.pdf", fileName: "Partlist-1-SB10D.pdf" },
+        { title: "Partlist Mesin 2 - KB40 Satake", desc: "Daftar suku cadang mesin KB40 Satake AGR", fileUrl: "docs/partlist-2.pdf", fileName: "Partlist-2-KB40.pdf" },
+        { title: "Partlist Mesin 3 - PK HU", desc: "Daftar suku cadang mesin pecah kulit HU", fileUrl: "docs/partlist-3.pdf", fileName: "Partlist-3-PK-HU.pdf" },
+        { title: "Partlist Mesin 4 - HC600", desc: "Daftar suku cadang mesin Head HC600", fileUrl: "docs/partlist-4.pdf", fileName: "Partlist-4-HC600.pdf" },
+        { title: "Partlist Mesin 5 - ARM1000", desc: "Daftar suku cadang mesin Husker ARM1000", fileUrl: "docs/partlist-5.pdf", fileName: "Partlist-5-ARM1000.pdf" },
+        { title: "Partlist Mesin 6 - Separator / Lainnya", desc: "Daftar suku cadang mesin separator & lainnya", fileUrl: "docs/partlist-6.pdf", fileName: "Partlist-6-Separator.pdf" }
+      ]
     };
 
     const PRODUCTS = [
@@ -2491,6 +2836,24 @@
     let currentFilter = "semua", currentSort = "populer", currentCatalogPage = 1;
     const ITEMS_PER_PAGE = 25;
 
+    function updateSidebarCategoryVisibility() {
+      const buttons = document.querySelectorAll(".sidebar-cat-btn");
+      const isNareplast = currentFilter === "plastik-pertanian";
+      const isSemua = currentFilter === "semua";
+
+      buttons.forEach(btn => {
+        const cat = btn.dataset.cat;
+        if (isSemua) {
+          btn.style.display = "";
+        } else if (isNareplast) {
+          btn.style.display = cat === "plastik-pertanian" ? "" : "none";
+        } else {
+          // Sekat Agro Abadi Teknik: sembunyikan PLASTIK PERTANIAN
+          btn.style.display = cat === "plastik-pertanian" ? "none" : "";
+        }
+      });
+    }
+
     function navigateTo(pageKey, scrollToTop = true) {
       document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
       const target = document.getElementById(`page-${pageKey}`);
@@ -2515,6 +2878,12 @@
     function setCategoryFilter(categoryKey) {
       currentFilter = categoryKey || "semua";
       currentCatalogPage = 1;
+
+      const productsView = document.getElementById("catalog-products-view");
+      const partlistView = document.getElementById("catalog-partlist-view");
+      if (productsView) productsView.style.display = "";
+      if (partlistView) partlistView.style.display = "none";
+
       document.querySelectorAll(".sidebar-cat-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.cat === currentFilter);
       });
@@ -2526,9 +2895,35 @@
       }
     }
 
+    function showPartlistSection() {
+      const productsView = document.getElementById("catalog-products-view");
+      const partlistView = document.getElementById("catalog-partlist-view");
+      const titleEl = document.getElementById("catalog-section-title");
+
+      if (titleEl) titleEl.textContent = "PARTLIST MESIN";
+      if (productsView) productsView.style.display = "none";
+      if (partlistView) partlistView.style.display = "block";
+
+      renderPartlistDocs();
+
+      const heading = document.querySelector(".catalog-section-heading");
+      if (heading) {
+        window.scrollTo({ top: Math.max(0, heading.getBoundingClientRect().top + window.pageYOffset - 102), behavior: "smooth" });
+      }
+    }
+
     function openCatalogWithFilter(categoryKey) {
       setCategoryFilter(categoryKey);
-      navigateTo("katalog");
+      navigateTo("katalog", false);
+      setTimeout(() => {
+        const heading = document.querySelector(".catalog-section-heading");
+        if (heading) {
+          window.scrollTo({
+            top: Math.max(0, heading.getBoundingClientRect().top + window.pageYOffset - 102),
+            behavior: "smooth"
+          });
+        }
+      }, 60);
     }
 
     function openCatalogDefault() {
@@ -2696,6 +3091,19 @@
     }
 
     function renderCatalog() {
+      const titleEl = document.getElementById("catalog-section-title");
+      if (titleEl) {
+        if (currentFilter === "plastik-pertanian") {
+          titleEl.textContent = "PRODUK NAREPLAST";
+        } else if (currentFilter === "semua") {
+          titleEl.textContent = "SEMUA PRODUK";
+        } else {
+          titleEl.textContent = "PRODUK AGRO ABADI TEKNIK";
+        }
+      }
+
+      updateSidebarCategoryVisibility();
+
       const query = (document.getElementById("catalog-search")?.value || "").toLowerCase().trim();
       const filtered = PRODUCTS.filter(p => {
         const matchCat = currentFilter === "semua" || p.categoryKey === currentFilter;
@@ -2887,7 +3295,61 @@
       ["hdr-shopee", "cnt-shopee", "ftr-shopee"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CONFIG.shopeeStoreUrl; });
       ["hdr-tiktok", "cnt-tiktok", "ftr-tiktok", "tiktok-section-btn"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CONFIG.tiktokStoreUrl; });
       const cntTiktokMedsos = document.getElementById("cnt-tiktok-medsos"); if (cntTiktokMedsos) cntTiktokMedsos.href = CONFIG.tiktokUrl;
+      renderPartlistDocs();
       document.querySelectorAll(".ig-card").forEach(c => { c.href = c.dataset.social === "tiktok" ? CONFIG.tiktokUrl : CONFIG.instagramUrl; });
+    }
+
+    function renderPartlistDocs() {
+      if (!Array.isArray(CONFIG.partlistDocs)) return;
+      const query = (document.getElementById("partlist-search")?.value || "").toLowerCase().trim();
+      const filteredDocs = CONFIG.partlistDocs.filter(doc =>
+        !query ||
+        doc.title.toLowerCase().includes(query) ||
+        doc.desc.toLowerCase().includes(query) ||
+        doc.fileName.toLowerCase().includes(query)
+      );
+
+      const html = filteredDocs.length > 0
+        ? filteredDocs.map((doc) => `
+        <div class="partlist-doc-item" style="padding: 18px 22px;">
+          <div class="partlist-doc-info" style="gap: 16px;">
+            <span class="partlist-doc-badge" style="width: 44px; height: 44px; font-size: 0.74rem;">PDF</span>
+            <div>
+              <div class="partlist-doc-title" style="font-size: 1rem;">${doc.title}</div>
+              <div class="partlist-doc-sub" style="font-size: 0.84rem;">${doc.desc}</div>
+            </div>
+          </div>
+          <a href="${doc.fileUrl}" target="_blank" rel="noopener" download="${doc.fileName}" class="partlist-doc-btn" style="padding: 10px 18px; font-size: 0.85rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Unduh PDF
+          </a>
+        </div>
+      `).join("")
+        : `<div style="text-align:center; padding:32px; background:#fff; border:1px dashed var(--sage-border); color:var(--text-muted); font-size:0.9rem;">Dokumen partlist tidak ditemukan.</div>`;
+
+      const pageListEl = document.getElementById("partlist-page-list");
+      if (pageListEl) pageListEl.innerHTML = html;
+
+      const modalListEl = document.getElementById("partlist-modal-list");
+      if (modalListEl) modalListEl.innerHTML = html;
+    }
+
+    function openPartlistModal() {
+      const modal = document.getElementById("partlist-modal");
+      if (!modal) return;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closePartlistModal() {
+      const modal = document.getElementById("partlist-modal");
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function handlePartlistOverlayClick(e) {
+      if (e.target && e.target.id === "partlist-modal") closePartlistModal();
     }
 
     window.addEventListener("DOMContentLoaded", () => {
