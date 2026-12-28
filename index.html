@@ -798,21 +798,26 @@
       .pdf-cover {
         position: relative; width: 210mm; height: 297mm;
         background-color: #FFFFFF;
-        background-image: url('images/pdf-cover.jpg');
-        background-size: cover; background-position: center; background-repeat: no-repeat;
         page-break-after: always; break-after: page; overflow: hidden; box-sizing: border-box;
+      }
+      .pdf-bg-img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; z-index: 0; pointer-events: none;
+      }
+      .pdf-bg-frame {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: fill; z-index: 0; pointer-events: none;
       }
 
       /* Halaman Produk PDF menggunakan frame Canva (header & footer dari Canva) */
       .pdf-page {
         position: relative; width: 210mm; height: 297mm;
         background-color: #FFFFFF;
-        background-image: url('images/pdf-frame.png');
-        background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
         padding: 36mm 16mm 24mm;
         display: flex; flex-direction: column;
         page-break-after: always; break-after: page; box-sizing: border-box; overflow: hidden;
       }
+      .pdf-page > *:not(.pdf-bg-frame) { position: relative; z-index: 1; }
       .pdf-page:last-child { page-break-after: auto; break-after: auto; }
 
       /* 1. Nama Produk (Atas Tengah) */
@@ -978,8 +983,8 @@
       <div class="hero-banner">
         <div class="hero-slides" aria-hidden="true">
           <div class="hero-slide active" style="background-image: url('images/banner-hero.jpeg');"></div>
-          <div class="hero-slide" style="background-image: url('images/banner-hero-2.jpeg');"></div>
-          <div class="hero-slide" style="background-image: url('images/banner-hero-3.jpg');"></div>
+          <div class="hero-slide" style="background-image: url('images/banner-hero-2.jpg');"></div>
+          <div class="hero-slide" style="background-image: url('images/banner-hero-3.jpeg');"></div>
           <div class="hero-slide" style="background-image: url('images/banner-hero-4.jpg');"></div>
         </div>
         <div class="container">
@@ -2987,7 +2992,9 @@
       const todayStr = todayDate.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 
       const coverHTML = `
-        <div class="pdf-cover" aria-label="Cover Katalog PDF"></div>
+        <div class="pdf-cover" aria-label="Cover Katalog PDF">
+          <img class="pdf-bg-img" src="images/pdf-cover.jpg" alt="Cover Katalog" />
+        </div>
       `;
 
       const pagesHTML = sorted.map((p) => {
@@ -2997,6 +3004,7 @@
 
         return `
           <div class="pdf-page">
+            <img class="pdf-bg-frame" src="images/pdf-frame.png" alt="Frame Katalog" />
             <div class="pdf-product-title-box">
               <h2 class="pdf-product-title">${p.name}</h2>
             </div>
