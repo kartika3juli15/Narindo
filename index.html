@@ -218,7 +218,7 @@
     .trust-item p { font-size: 0.78rem; color: var(--text-muted); }
 
     /* Kategori */
-    .category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .category-card {
       position: relative; border-radius: var(--radius); padding: 32px; color: var(--white);
       overflow: hidden; cursor: pointer; transition: var(--transition);
@@ -233,6 +233,10 @@
     .category-card.plastik {
       background-color: #103A57;
       background-image: linear-gradient(135deg, rgba(16, 58, 87, 0.52) 0%, rgba(48, 123, 142, 0.42) 100%), url('images/kategori-plastik.jpeg');
+    }
+    .category-card.workshop {
+      background-color: #24481D;
+      background-image: linear-gradient(135deg, rgba(16, 58, 87, 0.58) 0%, rgba(54, 107, 43, 0.52) 100%), url('images/kategori-workshop.jpg');
     }
     .category-card-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
     .category-logo-box {
@@ -783,7 +787,7 @@
             </div>
             <div class="trust-item">
               <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
-              <div><h4>Suku Cadang Lengkap</h4><p>Tersedia sparepart SB10D, KB40, PK HU, ARM1000 &amp; HC600</p></div>
+              <div><h4>Suku Cadang Lengkap</h4><p>Tersedia sparepart pecah kulit, poles batu, poles KB, separator, blower pecah kulit</p></div>
             </div>
             <div class="trust-item">
               <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
@@ -807,7 +811,7 @@
                   <div class="category-logo-box"><img src="images/logo-agro.jpeg" alt="Logo Agro Abadi Teknik" onerror="replaceWithFilePlaceholder(this, 'images/logo-agro.jpeg', 'logo')" /></div>
                   <div><h3>Agro Abadi Teknik</h3><h4>Mesin Penggilingan Padi dan Beras serta Suku Cadang Lengkap</h4></div>
                 </div>
-                <p>Cleaner Sampah, Pengeringan (Bed Dryer/Vertical Dryer), Pecah Kulit, Rubber Roll, Separator, Poles Batu, Poles KB (Pengkilap Beras), Rotary Shifter, Color Sorter, Packing Otomatis. Suku cadang lengkap: tersedia sparepart pecah kulit, poles batu, poles KB, separator, dan blower pecah kulit.</p>
+                <p>Cleaner Sampah, Pengeringan (Bed Dryer/Vertical Dryer), Pecah Kulit, Rubber Roll, Separator, Poles Batu, Poles KB (Pengkilap Beras), Rotary Shifter, Color Sorter, Packing Otomatis.</p>
               </div>
               <span class="category-cta">Lihat Kategori Mesin &rarr;</span>
             </div>
@@ -821,6 +825,17 @@
                 <p>Mulsa Hitam Perak, PE Metalize, Selang Drip, Kolam Bulat, Tunnel Garam, PE Cor, Kemasan Makanan.</p>
               </div>
               <span class="category-cta">Lihat Kategori Plastik &rarr;</span>
+            </div>
+
+            <div class="category-card workshop" onclick="navigateTo('tentang')">
+              <div>
+                <div class="category-card-head">
+                  <div class="category-logo-box"><img src="images/logo-workshop.jpeg" alt="Logo Workshop" onerror="replaceWithFilePlaceholder(this, 'images/logo-workshop.jpeg', 'logo')" /></div>
+                  <div><h3>Workshop</h3><h4>Servis, Fabrikasi &amp; Instalasi Mesin Pertanian</h4></div>
+                </div>
+                <p>Layanan perakitan, perbaikan, modifikasi, serta instalasi mesin penggilingan padi dan suku cadang sesuai kebutuhan.</p>
+              </div>
+              <span class="category-cta">Lihat Info Workshop &rarr;</span>
             </div>
           </div>
         </div>
@@ -848,40 +863,26 @@
         </div>
       </div>
 
-      <div class="section-pad home-reviews-section">
-        <div class="container">
-          <div class="section-header-inline">
-            <h2 class="section-title">Testimoni Ulasan Pelanggan</h2>
-            <button class="btn btn-outline-teal" onclick="goToAboutReviews()">Detail &rarr;</button>
-          </div>
-          <div class="v-review-viewport"><div class="v-review-track" id="home-reviews-track"></div></div>
-        </div>
-      </div>
-
       <div class="section-pad ig-section">
         <div class="container">
           <div class="section-header">
             <div>
-              <h2 class="section-title">Aktivitas Media Sosial</h2>
-              <p class="section-desc">Dokumentasi pengiriman barang, pemasangan plastik tambak, dan uji coba alat di lokasi melalui Instagram dan TikTok resmi kami.</p>
-            </div>
-            <div class="social-header-btns">
-              <a id="ig-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">@cvnarendraindonesia (IG)</a>
-              <a id="tiktok-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">@cvnarendraindonesia (TikTok)</a>
+              <h2 class="section-title">After Sales Service</h2>
+              <p class="section-desc">Dokumentasi video dan foto proses pemasangan, uji coba, pengiriman, serta serah terima produk di lokasi pelanggan kami.</p>
             </div>
           </div>
           <div class="ig-grid-3">
             <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
-              <div class="ig-card-media"><img src="images/ig-1.jpg" alt="Pengiriman Mesin" onerror="replaceWithFilePlaceholder(this, 'images/ig-1.jpg')" /><span class="ig-card-tag">Pengiriman</span></div>
-              <div class="ig-card-body"><p class="ig-card-caption">Pengiriman Unit Mesin Pertanian ke Kelompok Tani Jawa Timur</p><div class="ig-card-meta"><span>18 Des 2026</span><span class="ig-card-link">Lihat di Instagram &rarr;</span></div></div>
+              <div class="ig-card-media"><img src="images/ig-1.jpg" alt="Pengiriman &amp; Serah Terima Produk" onerror="replaceWithFilePlaceholder(this, 'images/ig-1.jpg')" /><span class="ig-card-tag">Serah Terima</span></div>
+              <div class="ig-card-body"><p class="ig-card-caption">Dokumentasi Pengiriman &amp; Serah Terima Unit Mesin Pertanian ke Pelanggan</p><div class="ig-card-meta"><span>Foto / Video</span><span class="ig-card-link">Lihat Dokumentasi &rarr;</span></div></div>
             </a>
             <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
-              <div class="ig-card-media"><img src="images/ig-2.jpg" alt="Pemasangan Geomembran" onerror="replaceWithFilePlaceholder(this, 'images/ig-2.jpg')" /><span class="ig-card-tag">Pemasangan</span></div>
-              <div class="ig-card-body"><p class="ig-card-caption">Pemasangan Geomembran HDPE 500 Micron untuk Tambak Udang Vaname</p><div class="ig-card-meta"><span>14 Des 2026</span><span class="ig-card-link">Lihat di Instagram &rarr;</span></div></div>
+              <div class="ig-card-media"><img src="images/ig-2.jpg" alt="Pemasangan Produk di Lokasi" onerror="replaceWithFilePlaceholder(this, 'images/ig-2.jpg')" /><span class="ig-card-tag">Pemasangan</span></div>
+              <div class="ig-card-body"><p class="ig-card-caption">Proses Pemasangan &amp; Instalasi Produk di Lahan / Lokasi Pelanggan</p><div class="ig-card-meta"><span>Foto / Video</span><span class="ig-card-link">Lihat Dokumentasi &rarr;</span></div></div>
             </a>
             <a class="ig-card" data-social="tiktok" href="#" target="_blank" rel="noopener">
-              <div class="ig-card-media"><img src="images/ig-3.jpg" alt="Uji Coba Mesin" onerror="replaceWithFilePlaceholder(this, 'images/ig-3.jpg')" /><span class="ig-card-tag">Uji Coba</span></div>
-              <div class="ig-card-body"><p class="ig-card-caption">Uji Coba Cultivator Mini &amp; Mesin Perontok Padi di Lokasi</p><div class="ig-card-meta"><span>10 Des 2026</span><span class="ig-card-link">Lihat di TikTok &rarr;</span></div></div>
+              <div class="ig-card-media"><img src="images/ig-3.jpg" alt="Uji Coba &amp; Pengiriman" onerror="replaceWithFilePlaceholder(this, 'images/ig-3.jpg')" /><span class="ig-card-tag">Pengiriman</span></div>
+              <div class="ig-card-body"><p class="ig-card-caption">Uji Coba Unit Mesin &amp; Pengiriman Partai Besar ke Berbagai Daerah</p><div class="ig-card-meta"><span>Foto / Video</span><span class="ig-card-link">Lihat Dokumentasi &rarr;</span></div></div>
             </a>
           </div>
         </div>
@@ -979,11 +980,23 @@
               <p>Kami menyediakan unit komersial mesin pertanian, rubber roll giling gabah, hingga sparepart lengkap (KB40, PK HU, ARM1000, HC600, dan SB10D). Di samping itu, kami memproduksi dan menyalurkan lini plastik pertanian seperti geomembran HDPE, plastik mulsa, serta plastik UV greenhouse.</p>
               <p style="margin-bottom: 0;">Pembelian satuan maupun pengadaan partai besar ditangani langsung oleh tim kami dengan nota resmi perusahaan, dukungan teknis, serta pengiriman ke berbagai daerah.</p>
             </div>
-            <div class="doc-grid">
-              <div class="doc-card"><div class="doc-media"><img src="images/dok-1.jpg" alt="Gudang Stok Ready" onerror="replaceWithFilePlaceholder(this, 'images/dok-1.jpg')" /></div><div class="doc-caption">Gudang Penyimpanan Stok</div></div>
-              <div class="doc-card"><div class="doc-media"><img src="images/dok-2.jpg" alt="Pengecekan" onerror="replaceWithFilePlaceholder(this, 'images/dok-2.jpg')" /></div><div class="doc-caption">Pengecekan &amp; Pengemasan</div></div>
-              <div class="doc-card"><div class="doc-media"><img src="images/dok-3.jpeg" alt="Serah Terima" onerror="replaceWithFilePlaceholder(this, 'images/dok-3.jpeg')" /></div><div class="doc-caption">Serah Terima Unit Mesin</div></div>
-              <div class="doc-card"><div class="doc-media"><img src="images/dok-4.jpg" alt="Pengiriman" onerror="replaceWithFilePlaceholder(this, 'images/dok-4.jpg')" /></div><div class="doc-caption">Pengiriman ke Lokasi Pembeli</div></div>
+            <div class="about-card">
+              <h2 class="section-title" style="font-size: 1.45rem; margin-bottom: 6px;">Aktivitas Media Sosial</h2>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">Ikuti pembaruan stok, dokumentasi pengiriman, serta tips seputar mesin pertanian dan plastik tambak melalui Instagram dan TikTok resmi kami.</p>
+              <div class="social-header-btns" style="margin-bottom: 18px;">
+                <a id="ig-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">@cvnarendraindonesia (IG)</a>
+                <a id="tiktok-section-btn" href="#" target="_blank" rel="noopener" class="ig-pill-btn">@cvnarendraindonesia (TikTok)</a>
+              </div>
+              <div class="doc-grid">
+                <a class="ig-card" data-social="ig" href="#" target="_blank" rel="noopener">
+                  <div class="ig-card-media"><img src="images/ig-1.jpg" alt="Pengiriman Mesin" onerror="replaceWithFilePlaceholder(this, 'images/ig-1.jpg')" /><span class="ig-card-tag">Instagram</span></div>
+                  <div class="ig-card-body" style="padding:12px;"><p class="ig-card-caption" style="font-size:0.84rem;">Pengiriman Unit Mesin Pertanian</p></div>
+                </a>
+                <a class="ig-card" data-social="tiktok" href="#" target="_blank" rel="noopener">
+                  <div class="ig-card-media"><img src="images/ig-3.jpg" alt="Uji Coba Mesin" onerror="replaceWithFilePlaceholder(this, 'images/ig-3.jpg')" /><span class="ig-card-tag">TikTok</span></div>
+                  <div class="ig-card-body" style="padding:12px;"><p class="ig-card-caption" style="font-size:0.84rem;">Uji Coba &amp; Aktivitas Lapangan</p></div>
+                </a>
+              </div>
             </div>
           </div>
         </div>
