@@ -338,6 +338,36 @@
     .ig-card-caption { font-size: 0.94rem; font-weight: 700; color: var(--teal-deep); line-height: 1.45; }
     .ig-card-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); padding-top: 10px; border-top: 1px solid var(--border-light); }
     .ig-card-link { font-weight: 700; color: var(--green-agri); }
+    /* Marquee After Sales Service (seamless infinite loop) */
+    .aftersales-marquee {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 6px 0 12px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    }
+    .aftersales-track {
+      display: flex;
+      width: max-content;
+      animation: aftersalesScroll 44s linear infinite;
+      will-change: transform;
+    }
+    .aftersales-marquee:hover .aftersales-track {
+      animation-play-state: paused;
+    }
+    .aftersales-slide {
+      flex: 0 0 340px;
+      margin-right: 24px;
+      display: flex;
+    }
+    .aftersales-slide .ig-card {
+      width: 100%;
+    }
+    @keyframes aftersalesScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
     .social-header-btns { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .ig-pill-btn {
       display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
@@ -919,6 +949,7 @@
       .trust-grid { grid-template-columns: 1fr; }
       .product-grid-5, .catalog-main .product-grid-5 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .carousel-slide { flex: 0 0 100%; }
+      .aftersales-slide { flex: 0 0 270px; margin-right: 16px; }
       .floating-wa span { display: none; }
       .floating-wa { padding: 14px; }
 
@@ -1063,10 +1094,10 @@
                 <div class="category-card-head">
                   <div>
                     <h3>Workshop</h3>
-                    <h4>Servis, Perakitan &amp; Modifikasi Mesin</h4>
+                    <h4>Service, Jasa Pasang Alat &amp; Mesin, Rancang Bangun RMU</h4>
                   </div>
                 </div>
-                <p>Layanan pengerjaan teknis, perawatan, dan perakitan komponen mesin penggilingan padi oleh tim teknisi berpengalaman.</p>
+                <p>Layanan Pengerjaan dengan Teknisi Berpengalaman Baik Skala Kecil maupun Besar.</p>
               </div>
               <span class="category-cta">Lihat Info Workshop &rarr;</span>
             </div>
@@ -1099,40 +1130,11 @@
           <div class="section-header-inline">
             <div>
               <h2 class="section-title">After Sales Service</h2>
-              <p class="section-desc">Dokumentasi foto dan video pemasangan, pengiriman, serta serah terima produk kepada pelanggan di berbagai daerah.</p>
+              <p class="section-desc">Dokumentasi Foto dan Video Running Test/Perbaikan, Maintanance Customer, Serah Terima Produk serta Pengiriman ke Seluruh Indonesia dengan Aman</p>
             </div>
           </div>
-          <div class="ig-grid-3">
-            <div class="ig-card">
-              <div class="ig-card-media">
-                <img src="images/dok-3.jpeg" alt="Serah Terima Unit Mesin" onerror="replaceWithFilePlaceholder(this, 'images/dok-3.jpeg')" />
-                <span class="ig-card-tag">Serah Terima</span>
-              </div>
-              <div class="ig-card-body">
-                <p class="ig-card-caption">Serah Terima &amp; Pengecekan Unit Mesin Penggilingan Padi</p>
-                <div class="ig-card-meta"><span>Dokumentasi Lapangan</span><span class="ig-card-link">Foto / Video</span></div>
-              </div>
-            </div>
-            <div class="ig-card">
-              <div class="ig-card-media">
-                <img src="images/aftersales-2.jpg" alt="Pemasangan Mesin di Lokasi" onerror="replaceWithFilePlaceholder(this, 'images/aftersales-2.jpg')" />
-                <span class="ig-card-tag">Pemasangan</span>
-              </div>
-              <div class="ig-card-body">
-                <p class="ig-card-caption">Instalasi &amp; Uji Coba Mesin di Lokasi Pelanggan</p>
-                <div class="ig-card-meta"><span>Tim Teknisi</span><span class="ig-card-link">Foto / Video</span></div>
-              </div>
-            </div>
-            <div class="ig-card">
-              <div class="ig-card-media">
-                <img src="images/aftersales-3.jpg" alt="Pengiriman Ekspedisi" onerror="replaceWithFilePlaceholder(this, 'images/aftersales-3.jpg')" />
-                <span class="ig-card-tag">Pengiriman</span>
-              </div>
-              <div class="ig-card-body">
-                <p class="ig-card-caption">Pengemasan Peti Kayu &amp; Pengiriman Aman ke Seluruh Daerah</p>
-                <div class="ig-card-meta"><span>Logistik &amp; Ekspedisi</span><span class="ig-card-link">Foto / Video</span></div>
-              </div>
-            </div>
+          <div class="aftersales-marquee" aria-label="Galeri After Sales Service">
+            <div id="aftersales-track" class="aftersales-track"></div>
           </div>
         </div>
       </div>
@@ -3258,6 +3260,40 @@
       document.querySelectorAll(".ig-card").forEach(c => { c.href = c.dataset.social === "tiktok" ? CONFIG.tiktokUrl : CONFIG.instagramUrl; });
     }
 
+    function renderAfterSalesGallery() {
+      const track = document.getElementById("aftersales-track");
+      if (!track) return;
+
+      const items = [
+        { tag: "1. Running Test", image: "images/aftersales-1a.jpg", caption: "Running Test dan Pengecekan Produk #1", meta: "Dokumentasi Lapangan" },
+        { tag: "1. Running Test", image: "images/aftersales-1b.jpg", caption: "Running Test dan Pengecekan Produk #2", meta: "Dokumentasi Lapangan" },
+        { tag: "2. Maintanance", image: "images/aftersales-2a.jpg", caption: "Maintanance Customer #1", meta: "Tim Teknisi" },
+        { tag: "2. Maintanance", image: "images/aftersales-2b.jpg", caption: "Maintanance Customer #2", meta: "Tim Teknisi" },
+        { tag: "3. Serah Terima", image: "images/dok-3.jpeg", caption: "Serah Terima Produk #1", meta: "Dokumentasi Lapangan" },
+        { tag: "3. Serah Terima", image: "images/aftersales-3b.jpg", caption: "Serah Terima Produk #2", meta: "Dokumentasi Lapangan" },
+        { tag: "4. Pengiriman", image: "images/aftersales-4a.jpg", caption: "Pengiriman Seluruh Indonesia #1", meta: "Logistik & Ekspedisi" },
+        { tag: "4. Pengiriman", image: "images/aftersales-4b.jpg", caption: "Pengiriman Seluruh Indonesia #2", meta: "Logistik & Ekspedisi" }
+      ];
+
+      const cardsHTML = items.map(item => `
+        <div class="aftersales-slide">
+          <div class="ig-card">
+            <div class="ig-card-media">
+              <img src="${item.image}" alt="${item.caption}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${item.image}')" />
+              <span class="ig-card-tag">${item.tag}</span>
+            </div>
+            <div class="ig-card-body">
+              <p class="ig-card-caption">${item.caption}</p>
+              <div class="ig-card-meta"><span>${item.meta}</span><span class="ig-card-link">Foto / Video</span></div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // Duplikasi agar transisi dari galeri terakhir ke galeri pertama menyambung mulus tanpa gap
+      track.innerHTML = cardsHTML + cardsHTML;
+    }
+
     function renderPartlistDocs() {
       if (!Array.isArray(CONFIG.partlistDocs)) return;
       const query = (document.getElementById("partlist-search")?.value || "").toLowerCase().trim();
@@ -3326,6 +3362,7 @@
       initLinks();
       initHeroSlideshow();
       renderFeaturedCarousel();
+      renderAfterSalesGallery();
       renderReviews();
       renderCatalog();
       document.getElementById("carousel-prev")?.addEventListener("click", () => moveCarousel(carouselIdx - 1));
