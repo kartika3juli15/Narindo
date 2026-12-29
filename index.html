@@ -3460,13 +3460,13 @@
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
 
-      // Daftar 3 foto galeri detail (utama, kirim, lahan)
+      // Daftar 3 foto galeri detail (utama, detail, lahan)
       const extMatch = p.image.match(/(\.[^./]+)$/);
       const ext = extMatch ? extMatch[1] : ".jpg";
       const basePath = p.image.replace(/(\.[^./]+)$/, "");
       const galleryItems = [
         { label: "Foto Utama", src: p.image },
-        { label: "Pengiriman", src: `${basePath}-kirim${ext}` },
+        { label: "Detail", src: `${basePath}-detail${ext}` },
         { label: "Lahan", src: `${basePath}-lahan${ext}` }
       ];
 
