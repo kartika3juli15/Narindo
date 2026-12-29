@@ -1400,19 +1400,18 @@
           </div>
           <div class="cf-info-top">
             <div class="cf-meta-row">
-              <span id="cf-title" class="cf-title">SEPARATOR DOUBLE KUPU KUPU</span>
+              <span id="cf-title" class="cf-title">DRYER VERTICAL DIRECT LSU</span>
             </div>
           </div>
-          <div class="cf-carousel" aria-label="Galeri 11 Produk Unggulan">
+          <div class="cf-carousel" aria-label="Galeri 18 Produk Unggulan">
             <button type="button" id="carousel-prev" class="cf-nav-btn prev" aria-label="Sebelumnya">&lsaquo;</button>
             <div id="featured-stage" class="cf-stage"></div>
             <button type="button" id="carousel-next" class="cf-nav-btn next" aria-label="Selanjutnya">&rsaquo;</button>
           </div>
           <div class="cf-info">
             <div class="cf-meta-row">
-              <span id="cf-counter" class="cf-counter">01 / 11</span>
+              <span id="cf-counter" class="cf-counter">01 / 18</span>
             </div>
-            <div id="cf-capacity" class="cf-capacity"></div>
             <div class="cf-progress"><div id="cf-progress-bar" class="cf-progress-bar"></div></div>
           </div>
         </div>
@@ -2990,17 +2989,26 @@
     }
 
     const FEATURED_SHOWCASE = [
-      { name: "SEPARATOR DOUBLE KUPU KUPU", capacity: "", image: "images/separator-double-kupu-kupu.jpg" },
-      { name: "SCREEN KB BOHLER STAINLESS STEEL 304", capacity: "", image: "images/screen-kb-bohler-stainless-steel-304.png" },
-      { name: "RUBBER ROLL AGR XL", capacity: "", image: "images/rubber-roll-agr-xl.jpg" },
-      { name: "POLES BATU CFM SINGLE", capacity: "", image: "images/poles-batu-cfm-single.jpg" },
-      { name: "KB40 AGR SATAKE", capacity: "", image: "images/kb40-agr-satake.jpg" },
-      { name: "KB40 SATAKE THAILAND", capacity: "", image: "images/kb40-satake-thailand.jpg" },
-      { name: "HU10MPC", capacity: "", image: "images/hu10mpc.jpg" },
-      { name: "HU10PP", capacity: "", image: "images/hu10pp.jpg" },
-      { name: "BHA10PAN", capacity: "", image: "images/bha10pan.jpg" },
-      { name: "CROWN CAH5000", capacity: "", image: "images/crown-cah5000.jpg" },
-      { name: "DRYER", capacity: "", image: "images/dryer.jpg" }
+      // AGRO ABADI TEKNIK (11 Produk)
+      { name: "DRYER VERTICAL DIRECT LSU", capacity: "10 TON, 20 TON, 30 TON (SILO DRYER - TUNGKU - BLOWER - ELEVATOR - DINAMO - PANEL LISTRIK INVERTER)", image: "images/dryer.jpg" },
+      { name: "HU10PP", capacity: "3.5 - 5 TON/JAM", image: "images/hu10pp.jpg" },
+      { name: "HU10MPC", capacity: "3 - 3.5 TON/JAM", image: "images/hu10mpc.jpg" },
+      { name: "RUBBER ROLL", capacity: "80 TON - 200 TON", image: "images/rubber-roll-agr-xl.jpg" },
+      { name: "BHA10PAN", capacity: "3 - 5 TON/JAM", image: "images/bha10pan.jpg" },
+      { name: "BLOWER CO", capacity: "3.5 - 5 TON/JAM", image: "images/blower-co.jpg" },
+      { name: "SEPARATOR 12 SAP", capacity: "3.5 - 4 TON/JAM", image: "images/separator-double-kupu-kupu.jpg" },
+      { name: "POLES BATU CFM 18 & CFM 25", capacity: "18 (2 - 3 TON/JAM) & 25 (3 - 4 TON/JAM)", image: "images/poles-batu-cfm-single.jpg" },
+      { name: "POLES BATU MNMS-18 & MNMS-25 DOUBLE", capacity: "18 (2.5 - 3 TON/JAM) & 25 (3 - 5 TON/JAM)", image: "images/poles-batu-mnms-double.jpg" },
+      { name: "ROTARY SHIFTER MMJP 125X4", capacity: "3 - 5 TON/JAM", image: "images/rotary-shifter-mmjp-125x4.jpg" },
+      { name: "KB40 AGR SATAKE", capacity: "2.5 - 3.5 TON/JAM", image: "images/kb40-agr-satake.jpg" },
+      // NAREPLAST (7 Produk)
+      { name: "MULSA HITAM PERAK", capacity: "LEBAR 40/50/60/70/80/90/100 (TERTUTUP)", image: "images/mulsa-hitam-perak.jpg" },
+      { name: "PE COR NATURAL", capacity: "LEBAR 200 - 500 CM, TEBAL 40 - 100 MIC", image: "images/pe-cor-natural.jpg" },
+      { name: "PE COR NATURAL UV", capacity: "LEBAR 200 - 500 CM, TEBAL 40 - 100 MIC, UV 6% - 14%", image: "images/pe-cor-natural-uv.jpg" },
+      { name: "HD GEOMEMBRAN", capacity: "LEBAR 500 - 800 CM, TEBAL 250 - 500 MIC", image: "images/hd-geomembran.jpg" },
+      { name: "PE PUTIH METALIZE", capacity: "LEBAR 50/60/70/80/90/100/110/120 (TERBUKA)", image: "images/pe-putih-metalize.jpg" },
+      { name: "PE HITAM METALIZE", capacity: "LEBAR 50/60/70/80/90/100/110/120 (TERBUKA)", image: "images/pe-hitam-metalize.jpg" },
+      { name: "GRENJENG", capacity: "LEBAR 50/60/70/80/90/100/110/120 (TERBUKA)", image: "images/grenjeng.jpg" }
     ];
 
     let carouselIdx = 0, carouselTimer = null, carouselRealCount = FEATURED_SHOWCASE.length;
@@ -3014,7 +3022,7 @@
         <div class="cf-card" data-index="${i}" onclick="moveCarousel(${i})">
           <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${item.image}')" />
           <div class="cf-card-banner">
-            <span class="cf-banner-cap">Kapasitas: ${item.capacity || '-'}</span>
+            <span class="cf-banner-cap">Spesifikasi: ${item.capacity || '-'}</span>
           </div>
         </div>
       `).join("");
