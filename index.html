@@ -296,12 +296,12 @@
     .cf-carousel {
       position: relative;
       width: 100%;
-      padding: 18px 0 8px;
+      padding: 4px 0 8px;
       overflow: hidden;
     }
     .cf-stage {
       position: relative;
-      height: 360px;
+      height: 336px;
       width: 100%;
       display: flex;
       align-items: center;
@@ -443,7 +443,7 @@
       text-align: center;
     }
     .cf-info-top {
-      margin-bottom: 10px;
+      margin-bottom: 0;
       display: flex;
       justify-content: center;
       text-align: center;
@@ -459,8 +459,8 @@
       font-weight: 800;
       letter-spacing: 0.03em;
     }
-    .cf-counter { color: #E06D44; }
-    .cf-title { color: var(--teal-deep); text-transform: uppercase; }
+    .cf-counter { color: var(--green-agri); }
+    .cf-title { color: var(--teal-deep); text-transform: uppercase; font-size: 1.25rem; line-height: 1.25; }
     .cf-capacity {
       font-size: 0.88rem;
       font-weight: 600;
@@ -470,7 +470,7 @@
       width: 100%;
       max-width: 380px;
       height: 5px;
-      background-color: #E2E8E5;
+      background-color: var(--border-light);
       border-radius: 999px;
       overflow: hidden;
       margin-top: 6px;
@@ -478,17 +478,18 @@
     .cf-progress-bar {
       height: 100%;
       width: 7.69%;
-      background: linear-gradient(90deg, #E06D44 0%, #F0936E 100%);
+      background: linear-gradient(90deg, var(--green-agri) 0%, var(--teal-deep) 100%);
       border-radius: 999px;
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @media (max-width: 680px) {
-      .cf-stage { height: 260px; }
+      .cf-stage { height: 240px; }
       .cf-card { width: 300px; height: 220px; }
       .cf-nav-btn { width: 38px; height: 38px; font-size: 1.4rem; }
       .cf-nav-btn.prev { left: 4px; }
       .cf-nav-btn.next { right: 4px; }
       .cf-meta-row { font-size: 0.86rem; }
+      .cf-title { font-size: 1.05rem; }
       .cf-capacity { font-size: 0.8rem; }
     }
 
@@ -3491,11 +3492,10 @@
           <div class="ig-card">
             <div class="ig-card-media">
               <img src="${item.image}" alt="${item.caption}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${item.image}')" />
-              <span class="ig-card-tag">${item.tag}</span>
             </div>
             <div class="ig-card-body">
               <p class="ig-card-caption">${item.caption}</p>
-              <div class="ig-card-meta"><span>${item.meta}</span><span class="ig-card-link">Foto / Video</span></div>
+              <div class="ig-card-meta"><span>${item.meta}</span></div>
             </div>
           </div>
         </div>
