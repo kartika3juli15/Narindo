@@ -1004,7 +1004,7 @@
     }
     .gallery-main { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background-color: #EEF5F4; border: 1px solid var(--border-light); margin-bottom: 14px; }
     .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
-    .gallery-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .gallery-thumb-btn {
       display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px;
       border-radius: var(--radius); border: 1.5px solid var(--border-light); background-color: var(--bg-mist);
@@ -3459,15 +3459,15 @@
     function openProductDetail(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-
-      // Daftar 3 foto galeri detail (utama, detail, lahan)
+      // Daftar 4 foto galeri detail (utama, detail, lahan, kirim)
       const extMatch = p.image.match(/(\.[^./]+)$/);
       const ext = extMatch ? extMatch[1] : ".jpg";
       const basePath = p.image.replace(/(\.[^./]+)$/, "");
       const galleryItems = [
         { label: "Foto Utama", src: p.image },
         { label: "Detail", src: `${basePath}-detail${ext}` },
-        { label: "Lahan", src: `${basePath}-lahan${ext}` }
+        { label: "Lahan", src: `${basePath}-lahan${ext}` },
+        { label: "Kirim", src: `${basePath}-kirim${ext}` }
       ];
 
       const thumbsHTML = galleryItems.map((item, idx) => `
