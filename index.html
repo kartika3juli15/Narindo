@@ -292,6 +292,206 @@
     .carousel-dot { width: 10px; height: 7px; border-radius: var(--radius); background-color: var(--sage-border); transition: var(--transition); }
     .carousel-dot.active { width: 26px; background-color: var(--green-agri); }
 
+    /* Coverflow 3D Produk Unggulan (13 Item) */
+    .cf-carousel {
+      position: relative;
+      width: 100%;
+      padding: 18px 0 8px;
+      overflow: hidden;
+    }
+    .cf-stage {
+      position: relative;
+      height: 360px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+    .cf-card {
+      position: absolute;
+      width: 460px;
+      max-width: 82vw;
+      height: 320px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #FFFFFF;
+      border: 2px solid var(--border-light);
+      box-shadow: 0 18px 40px rgba(16, 58, 87, 0.18);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease, box-shadow 0.55s ease, border-color 0.55s ease;
+      will-change: transform, opacity;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cf-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .cf-card-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-top: 1px solid rgba(16, 58, 87, 0.10);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      color: var(--teal-deep);
+      font-size: 0.78rem;
+      line-height: 1.25;
+    }
+    .cf-banner-cap {
+      font-weight: 700;
+      color: var(--teal-deep);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cf-card.is-center {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      z-index: 10;
+      pointer-events: auto;
+      border-color: var(--teal-deep);
+      box-shadow: 0 24px 56px rgba(16, 58, 87, 0.28);
+      filter: none;
+    }
+    .cf-card.is-left-1 {
+      opacity: 0.92;
+      transform: translateX(-44%) scale(0.84);
+      z-index: 8;
+      pointer-events: auto;
+      filter: brightness(0.95);
+    }
+    .cf-card.is-right-1 {
+      opacity: 0.92;
+      transform: translateX(44%) scale(0.84);
+      z-index: 8;
+      pointer-events: auto;
+      filter: brightness(0.95);
+    }
+    .cf-card.is-left-2 {
+      opacity: 0.72;
+      transform: translateX(-76%) scale(0.70);
+      z-index: 6;
+      pointer-events: auto;
+      filter: brightness(0.88);
+    }
+    .cf-card.is-right-2 {
+      opacity: 0.72;
+      transform: translateX(76%) scale(0.70);
+      z-index: 6;
+      pointer-events: auto;
+      filter: brightness(0.88);
+    }
+    .cf-card.is-left-3 {
+      opacity: 0.45;
+      transform: translateX(-100%) scale(0.56);
+      z-index: 4;
+      pointer-events: auto;
+      filter: brightness(0.82);
+    }
+    .cf-card.is-right-3 {
+      opacity: 0.45;
+      transform: translateX(100%) scale(0.56);
+      z-index: 4;
+      pointer-events: auto;
+      filter: brightness(0.82);
+    }
+    .cf-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 25;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 2px solid var(--teal-deep);
+      color: var(--teal-deep);
+      font-size: 1.7rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(16, 58, 87, 0.22);
+      transition: var(--transition);
+    }
+    .cf-nav-btn:hover {
+      background-color: var(--teal-deep);
+      color: #FFFFFF;
+      transform: translateY(-50%) scale(1.06);
+    }
+    .cf-nav-btn.prev { left: 16px; }
+    .cf-nav-btn.next { right: 16px; }
+    .cf-info {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .cf-info-top {
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+    }
+    .cf-meta-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .cf-counter { color: #E06D44; }
+    .cf-title { color: var(--teal-deep); text-transform: uppercase; }
+    .cf-capacity {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .cf-progress {
+      width: 100%;
+      max-width: 380px;
+      height: 5px;
+      background-color: #E2E8E5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .cf-progress-bar {
+      height: 100%;
+      width: 7.69%;
+      background: linear-gradient(90deg, #E06D44 0%, #F0936E 100%);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (max-width: 680px) {
+      .cf-stage { height: 260px; }
+      .cf-card { width: 300px; height: 220px; }
+      .cf-nav-btn { width: 38px; height: 38px; font-size: 1.4rem; }
+      .cf-nav-btn.prev { left: 4px; }
+      .cf-nav-btn.next { right: 4px; }
+      .cf-meta-row { font-size: 0.86rem; }
+      .cf-capacity { font-size: 0.8rem; }
+    }
+
     /* Products */
     .product-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
     .product-card {
@@ -1112,16 +1312,24 @@
               <h2 class="section-title">Produk Unggulan Kami</h2>
               <p class="section-desc">Pilihan unit mesin pertanian, rubber roll, dan sparepart penggilingan padi terlaris.</p>
             </div>
-            <button class="btn btn-outline-teal" onclick="openCatalogDefault()">Lihat Semua Katalog &rarr;</button>
           </div>
-          <div class="carousel-wrapper">
-            <button type="button" id="carousel-prev" class="carousel-arrow-btn prev" aria-label="Sebelumnya">&lsaquo;</button>
-            <div class="carousel-viewport">
-              <div id="featured-track" class="carousel-track"></div>
+          <div class="cf-info-top">
+            <div class="cf-meta-row">
+              <span id="cf-title" class="cf-title">SEPARATOR DOUBLE KUPU KUPU</span>
             </div>
-            <button type="button" id="carousel-next" class="carousel-arrow-btn next" aria-label="Selanjutnya">&rsaquo;</button>
           </div>
-          <div class="carousel-nav-row"><div id="carousel-dots" class="carousel-dots"></div></div>
+          <div class="cf-carousel" aria-label="Galeri 11 Produk Unggulan">
+            <button type="button" id="carousel-prev" class="cf-nav-btn prev" aria-label="Sebelumnya">&lsaquo;</button>
+            <div id="featured-stage" class="cf-stage"></div>
+            <button type="button" id="carousel-next" class="cf-nav-btn next" aria-label="Selanjutnya">&rsaquo;</button>
+          </div>
+          <div class="cf-info">
+            <div class="cf-meta-row">
+              <span id="cf-counter" class="cf-counter">01 / 11</span>
+            </div>
+            <div id="cf-capacity" class="cf-capacity"></div>
+            <div class="cf-progress"><div id="cf-progress-bar" class="cf-progress-bar"></div></div>
+          </div>
         </div>
       </div>
 
@@ -1458,9 +1666,8 @@
         <div>
           <h4 class="footer-title">JAM OPERASIONAL &amp; LOKASI</h4>
           <ul class="footer-hours">
-            <li><span>Senin – Jumat</span><span>08.00 – 17.00 WIB</span></li>
-            <li><span>Sabtu</span><span>08.00 – 14.00 WIB</span></li>
-            <li><span>Minggu / Hari Libur</span><span>Tutup</span></li>
+            <li><span>Senin – Jumat</span><span>08.00 – 16.00 WIB</span></li>
+            <li><span>Sabtu – Minggu / Hari Libur</span><span>Tutup</span></li>
           </ul>
           <iframe class="footer-map" title="Lokasi Kantor CV Narendra Indonesia - Kota Gresik" loading="lazy" src="https://www.google.com/maps?q=Kota+Gresik,Jawa+Timur&output=embed"></iframe>
         </div>
@@ -2720,79 +2927,83 @@
         </article>`;
     }
 
-    let carouselIdx = 0, carouselTimer = null, carouselRealCount = 0;
+    const FEATURED_SHOWCASE = [
+      { name: "SEPARATOR DOUBLE KUPU KUPU", capacity: "", image: "images/separator-double-kupu-kupu.jpg" },
+      { name: "SCREEN KB BOHLER STAINLESS STEEL 304", capacity: "", image: "images/screen-kb-bohler-stainless-steel-304.png" },
+      { name: "RUBBER ROLL AGR XL", capacity: "", image: "images/rubber-roll-agr-xl.jpg" },
+      { name: "POLES BATU CFM SINGLE", capacity: "", image: "images/poles-batu-cfm-single.jpg" },
+      { name: "KB40 AGR SATAKE", capacity: "", image: "images/kb40-agr-satake.jpg" },
+      { name: "KB40 SATAKE THAILAND", capacity: "", image: "images/kb40-satake-thailand.jpg" },
+      { name: "HU10MPC", capacity: "", image: "images/hu10mpc.jpg" },
+      { name: "HU10PP", capacity: "", image: "images/hu10pp.jpg" },
+      { name: "BHA10PAN", capacity: "", image: "images/bha10pan.jpg" },
+      { name: "CROWN CAH5000", capacity: "", image: "images/crown-cah5000.jpg" },
+      { name: "DRYER", capacity: "", image: "images/dryer.jpg" }
+    ];
+
+    let carouselIdx = 0, carouselTimer = null, carouselRealCount = FEATURED_SHOWCASE.length;
     function renderFeaturedCarousel() {
-      const track = document.getElementById("featured-track");
-      if (!track) return;
-      // Filter galeri geser hanya untuk kategori Unit Komersial, Rubber Roll, dan Sparepart
-      const unitAndSparepartKeys = [
-        "unit-komersial",
-        "rubber-roll",
-        "sparepart-kb40",
-        "sparepart-pk-hu",
-        "sparepart-arm1000",
-        "sparepart-hc600",
-        "sparepart-sb10d"
-      ];
-      const featured = PRODUCTS.filter(p => p.featured && unitAndSparepartKeys.includes(p.categoryKey));
-      carouselRealCount = featured.length;
+      const stage = document.getElementById("featured-stage");
+      if (!stage) return;
+      carouselRealCount = FEATURED_SHOWCASE.length;
       if (carouselRealCount === 0) return;
 
-      // Gandakan slide agar setelah produk terakhir langsung menyambung ke produk pertama tanpa gap
-      const loopedItems = [...featured, ...featured];
-      track.innerHTML = loopedItems.map(p => `<div class="carousel-slide">${createProductCardHTML(p)}</div>`).join("");
-
-      const dots = document.getElementById("carousel-dots");
-      if (dots) {
-        dots.innerHTML = featured.map((_, i) => `<button class="carousel-dot ${i === 0 ? 'active' : ''}" onclick="moveCarousel(${i})"></button>`).join("");
-      }
-
-      // Reset posisi diam-diam setelah transisi mencapai kloning pertama
-      track.addEventListener("transitionend", () => {
-        if (carouselIdx >= carouselRealCount) {
-          carouselIdx = carouselIdx % carouselRealCount;
-          track.style.transition = "none";
-          const slide = track.querySelector(".carousel-slide");
-          if (slide) {
-            const step = slide.getBoundingClientRect().width + 18;
-            track.style.transform = `translateX(-${carouselIdx * step}px)`;
-          }
-          // Paksa reflow lalu aktifkan kembali transisi
-          void track.offsetWidth;
-          track.style.transition = "";
-        }
-      });
+      stage.innerHTML = FEATURED_SHOWCASE.map((item, i) => `
+        <div class="cf-card" data-index="${i}" onclick="moveCarousel(${i})">
+          <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${item.image}')" />
+          <div class="cf-card-banner">
+            <span class="cf-banner-cap">Kapasitas: ${item.capacity || '-'}</span>
+          </div>
+        </div>
+      `).join("");
 
       carouselIdx = 0;
-      track.style.transform = "translateX(0px)";
+      updateCoverflowUI();
       startCarouselAuto();
     }
+
+    function updateCoverflowUI() {
+      const total = carouselRealCount;
+      const cards = document.querySelectorAll("#featured-stage .cf-card");
+      cards.forEach((card, i) => {
+        card.className = "cf-card";
+        let diff = i - carouselIdx;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+
+        if (diff === 0) card.classList.add("is-center");
+        else if (diff === -1) card.classList.add("is-left-1");
+        else if (diff === 1) card.classList.add("is-right-1");
+        else if (diff === -2) card.classList.add("is-left-2");
+        else if (diff === 2) card.classList.add("is-right-2");
+        else if (diff === -3) card.classList.add("is-left-3");
+        else if (diff === 3) card.classList.add("is-right-3");
+      });
+
+      const activeItem = FEATURED_SHOWCASE[carouselIdx];
+      const numStr = String(carouselIdx + 1).padStart(2, "0");
+      const totalStr = String(total).padStart(2, "0");
+      const counterEl = document.getElementById("cf-counter");
+      const titleEl = document.getElementById("cf-title");
+      const capEl = document.getElementById("cf-capacity");
+      const barEl = document.getElementById("cf-progress-bar");
+
+      if (counterEl) counterEl.textContent = `${numStr} / ${totalStr}`;
+      if (titleEl && activeItem) titleEl.textContent = activeItem.name;
+      if (capEl && activeItem) capEl.textContent = activeItem.capacity;
+      if (barEl) barEl.style.width = `${((carouselIdx + 1) / total) * 100}%`;
+    }
+
     function moveCarousel(idx) {
-      const track = document.getElementById("featured-track");
-      const slide = track?.querySelector(".carousel-slide");
-      if (!track || !slide || carouselRealCount === 0) return;
-      const step = slide.getBoundingClientRect().width + 18;
-
-      if (idx < 0) {
-        // Lompat instan ke set kloning lalu geser mulus mundur
-        track.style.transition = "none";
-        carouselIdx = carouselRealCount;
-        track.style.transform = `translateX(-${carouselIdx * step}px)`;
-        void track.offsetWidth;
-        track.style.transition = "";
-        carouselIdx = carouselRealCount - 1;
-      } else {
-        carouselIdx = idx;
-      }
-
-      track.style.transform = `translateX(-${carouselIdx * step}px)`;
-      const activeDotIdx = ((carouselIdx % carouselRealCount) + carouselRealCount) % carouselRealCount;
-      document.querySelectorAll(".carousel-dot").forEach((d, i) => d.classList.toggle("active", i === activeDotIdx));
+      if (carouselRealCount === 0) return;
+      carouselIdx = ((idx % carouselRealCount) + carouselRealCount) % carouselRealCount;
+      updateCoverflowUI();
       startCarouselAuto();
     }
+
     function startCarouselAuto() {
       if (carouselTimer) clearInterval(carouselTimer);
-      carouselTimer = setInterval(() => moveCarousel(carouselIdx + 1), 3500);
+      carouselTimer = setInterval(() => moveCarousel(carouselIdx + 1), 4000);
     }
 
     function renderReviews() {
