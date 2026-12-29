@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Narendra Indonesia (Narindo)</title>
+  <link rel="icon" type="image/jpeg" href="images/logo-cv.jpeg" />
+  <link rel="apple-touch-icon" href="images/logo-cv.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -496,9 +498,9 @@
     /* Products */
     .product-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
     .product-card {
-      background-color: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius);
+      background-color: var(--white); border: 1px solid var(--border-light); border-radius: 12px;
       overflow: hidden; display: flex; flex-direction: column; height: 100%;
-      transition: var(--transition); box-shadow: var(--shadow-sm);
+      transition: var(--transition); box-shadow: var(--shadow-sm); cursor: pointer;
     }
     .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(16, 58, 87, 0.16); border-color: var(--teal-deep); }
     .product-thumb { position: relative; aspect-ratio: 1 / 1; background-color: #EEF5F4; overflow: hidden; }
@@ -630,7 +632,7 @@
     }
     .page-header-strip h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 8px; }
     .page-header-strip p { font-size: 0.96rem; color: rgba(255, 255, 255, 0.92); max-width: 680px; }
-    .catalog-layout { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
     .catalog-sidebar { position: sticky; top: 100px; max-height: calc(100vh - 120px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     .sidebar-cat-header {
       display: flex; align-items: center; gap: 10px; font-family: 'Montserrat', sans-serif;
@@ -910,6 +912,88 @@
       }
     }
 
+    /* Modal Detail Produk (Pop-up) */
+    .product-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 58, 87, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 2300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .product-modal-overlay.open {
+      display: flex;
+    }
+    .product-modal {
+      position: relative;
+      background: var(--white);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 980px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(16, 58, 87, 0.30);
+      border: 1px solid var(--border-light);
+      padding: 28px;
+      animation: fadeIn 0.2s ease;
+    }
+    .product-modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-light);
+      background: var(--white);
+      color: var(--teal-deep);
+      font-size: 1.4rem;
+      line-height: 1;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(16, 58, 87, 0.12);
+      transition: var(--transition);
+    }
+    .product-modal-close:hover {
+      background: var(--teal-deep);
+      color: var(--white);
+      border-color: var(--teal-deep);
+    }
+    .product-modal .detail-layout {
+      border: none;
+      padding: 0;
+      box-shadow: none;
+      background: transparent;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .product-modal .detail-layout > div:first-child {
+      display: flex;
+      flex-direction: column;
+    }
+    .product-modal .gallery-main {
+      flex: 1;
+      aspect-ratio: auto;
+      min-height: 220px;
+    }
+    .product-modal .spec-table {
+      margin-bottom: 0;
+    }
+    @media (max-width: 680px) {
+      .product-modal {
+        padding: 18px;
+        border-radius: 12px;
+        max-height: 92vh;
+      }
+    }
+
     /* Detail */
     .detail-page-wrap { padding: 118px 0 68px; }
     .breadcrumb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
@@ -920,7 +1004,7 @@
     }
     .gallery-main { aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background-color: #EEF5F4; border: 1px solid var(--border-light); margin-bottom: 14px; }
     .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
-    .gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .gallery-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .gallery-thumb-btn {
       display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px;
       border-radius: var(--radius); border: 1.5px solid var(--border-light); background-color: var(--bg-mist);
@@ -1262,7 +1346,7 @@
             </div>
           </div>
           <div class="category-grid">
-            <div class="category-card mesin" onclick="openCatalogWithFilter('unit-komersial')">
+            <div class="category-card mesin" onclick="openCatalogWithFilter('agro-abadi')">
               <div>
                 <div class="category-card-head">
                   <div class="category-logo-box"><img src="images/logo-agro.jpeg" alt="Logo Agro Abadi Teknik" onerror="replaceWithFilePlaceholder(this, 'images/logo-agro.jpeg', 'logo')" /></div>
@@ -1361,7 +1445,7 @@
         <div class="container">
           <!-- 3 Kartu Navigasi Cepat di Bagian Atas Katalog -->
           <div class="catalog-quick-grid" aria-label="Menu Cepat Katalog">
-            <button type="button" class="catalog-quick-card is-agro" onclick="setCategoryFilter('unit-komersial')">
+            <button type="button" class="catalog-quick-card is-agro" onclick="setCategoryFilter('agro-abadi')">
               <div class="catalog-quick-info">
                 <h3>Agro Abadi Teknik</h3>
                 <p>Mesin penggilingan padi, sparepart &amp; spesifikasi lengkap</p>
@@ -1391,42 +1475,16 @@
 
           <!-- Tampilan Sekat Produk (Default) -->
           <div id="catalog-products-view" class="catalog-layout">
-            <aside class="catalog-sidebar" aria-label="Kategori Produk">
-              <div class="sidebar-cat-header"><span>Kategori</span></div>
-              <div class="sidebar-cat-list">
-                <button type="button" class="sidebar-cat-btn active" data-cat="semua" onclick="setCategoryFilter('semua')">Semua Produk</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="plastik-pertanian" onclick="setCategoryFilter('plastik-pertanian')">PLASTIK PERTANIAN</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="rubber-roll" onclick="setCategoryFilter('rubber-roll')">RUBBER ROLL GILING GABAH</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-arm1000" onclick="setCategoryFilter('sparepart-arm1000')">SPAREPART ARM1000</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-hc600" onclick="setCategoryFilter('sparepart-hc600')">SPAREPART HC600</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-kb40" onclick="setCategoryFilter('sparepart-kb40')">SPAREPART KB40 SATAKE AGR</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-pk-hu" onclick="setCategoryFilter('sparepart-pk-hu')">SPAREPART PK HU</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="sparepart-sb10d" onclick="setCategoryFilter('sparepart-sb10d')">SPAREPART SB10D</button>
-                <button type="button" class="sidebar-cat-btn" data-cat="unit-komersial" onclick="setCategoryFilter('unit-komersial')">UNIT KOMERSIAL</button>
-              </div>
-              <span id="catalog-count" class="catalog-count">Menampilkan produk</span>
-            </aside>
-
             <div class="catalog-main">
               <div class="catalog-topbar">
-                <div class="catalog-sort-group">
-                  <span class="sort-label">Urutkan</span>
-                  <select id="catalog-price-sort" class="sort-select" onchange="setPriceSort(this.value)">
-                    <option value="">Harga</option>
-                    <option value="harga-asc">Harga: Rendah ke Tinggi</option>
-                    <option value="harga-desc">Harga: Tinggi ke Rendah</option>
-                  </select>
+                <div class="search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="catalog-search" placeholder="Cari produk, sparepart..." oninput="handleCatalogSearch()" />
                 </div>
-                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                  <div class="search-box">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input type="text" id="catalog-search" placeholder="Cari produk, sparepart..." oninput="handleCatalogSearch()" />
-                  </div>
-                  <button type="button" class="btn-pdf-export" onclick="exportCatalogPDF()" title="Cetak atau simpan daftar produk sebagai PDF">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download PDF
-                  </button>
-                </div>
+                <button type="button" class="btn-pdf-export" onclick="exportCatalogPDF()" title="Cetak atau simpan daftar produk sebagai PDF">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Download PDF
+                </button>
               </div>
               <div id="catalog-grid" class="product-grid-5"></div>
               <div id="catalog-pagination" class="catalog-pagination"></div>
@@ -1695,6 +1753,14 @@
         <button type="button" class="partlist-modal-close" onclick="closePartlistModal()" aria-label="Tutup">&times;</button>
       </div>
       <div id="partlist-modal-list" class="partlist-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PRODUK (POP-UP) -->
+  <div id="product-detail-modal" class="product-modal-overlay" onclick="handleProductModalOverlayClick(event)" aria-hidden="true">
+    <div class="product-modal" role="dialog" aria-modal="true" aria-label="Detail Produk">
+      <button type="button" class="product-modal-close" onclick="closeProductDetailModal()" aria-label="Tutup Detail Produk">&times;</button>
+      <div id="product-modal-content" class="detail-layout"></div>
     </div>
   </div>
 
@@ -2911,7 +2977,7 @@
 
     function createProductCardHTML(p) {
       return `
-        <article class="product-card">
+        <article class="product-card" onclick="openProductDetail('${p.id}')">
           <div class="product-thumb">
             <span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span>
             <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="replaceWithFilePlaceholder(this, '${p.image}')" />
@@ -2919,11 +2985,6 @@
           <div class="product-body">
             <h3 class="product-title">${p.name}</h3>
             <p class="product-spec-short">${p.shortSpec}</p>
-            <div class="product-price">${p.price}</div>
-            <div class="product-actions">
-              <button class="btn btn-outline-teal" onclick="openProductDetail('${p.id}')">Detail</button>
-              <a href="${buildWaLink(p.name, p.categoryLabel)}" target="_blank" rel="noopener" class="btn btn-primary">Pesan</a>
-            </div>
           </div>
         </article>`;
     }
@@ -3186,7 +3247,8 @@
 
       const query = (document.getElementById("catalog-search")?.value || "").toLowerCase().trim();
       const filtered = PRODUCTS.filter(p => {
-        const matchCat = currentFilter === "semua" || p.categoryKey === currentFilter;
+        const matchCat = currentFilter === "semua" ||
+          (currentFilter === "agro-abadi" ? p.categoryKey !== "plastik-pertanian" : p.categoryKey === currentFilter);
         const matchSearch = !query ||
           p.name.toLowerCase().includes(query) ||
           p.categoryLabel.toLowerCase().includes(query) ||
@@ -3229,9 +3291,8 @@
 
             <div class="pdf-two-col">
               <div>
-                <div class="pdf-col-pill">Deskripsi &amp; Harga</div>
+                <div class="pdf-col-pill">Deskripsi</div>
                 <div class="pdf-col-box">
-                  <div class="pdf-product-price">${p.price}</div>
                   <p class="pdf-product-desc">${p.description}</p>
                 </div>
               </div>
@@ -3279,7 +3340,8 @@
 
       const query = (document.getElementById("catalog-search")?.value || "").toLowerCase().trim();
       const filtered = PRODUCTS.filter(p => {
-        const matchCat = currentFilter === "semua" || p.categoryKey === currentFilter;
+        const matchCat = currentFilter === "semua" ||
+          (currentFilter === "agro-abadi" ? p.categoryKey !== "plastik-pertanian" : p.categoryKey === currentFilter);
         const matchSearch = !query ||
           p.name.toLowerCase().includes(query) ||
           p.categoryLabel.toLowerCase().includes(query) ||
@@ -3295,12 +3357,12 @@
       const grid = document.getElementById("catalog-grid");
       const countEl = document.getElementById("catalog-count");
       const bottomPager = document.getElementById("catalog-pagination");
-      if (!grid || !countEl) return;
+      if (!grid) return;
 
       const totalPages = Math.max(1, Math.ceil(sorted.length / ITEMS_PER_PAGE));
       if (currentCatalogPage > totalPages) currentCatalogPage = totalPages;
       if (currentCatalogPage < 1) currentCatalogPage = 1;
-      countEl.textContent = `Menampilkan ${sorted.length} produk`;
+      if (countEl) countEl.textContent = `Menampilkan ${sorted.length} produk`;
 
       if (sorted.length === 0) {
         grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; background:#fff; border:1px dashed var(--sage-border);">Produk tidak ditemukan.</div>`;
@@ -3389,18 +3451,15 @@
     function openProductDetail(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      document.getElementById("bc-category").textContent = p.categoryLabel;
-      document.getElementById("bc-name").textContent = p.name;
 
-      // Daftar 4 foto galeri detail (utama, kirim, lahan, packing)
+      // Daftar 3 foto galeri detail (utama, kirim, lahan)
       const extMatch = p.image.match(/(\.[^./]+)$/);
       const ext = extMatch ? extMatch[1] : ".jpg";
       const basePath = p.image.replace(/(\.[^./]+)$/, "");
       const galleryItems = [
         { label: "Foto Utama", src: p.image },
         { label: "Pengiriman", src: `${basePath}-kirim${ext}` },
-        { label: "Lahan", src: `${basePath}-lahan${ext}` },
-        { label: "Packing / Info", src: `${basePath}-packing${ext}` }
+        { label: "Lahan", src: `${basePath}-lahan${ext}` }
       ];
 
       const thumbsHTML = galleryItems.map((item, idx) => `
@@ -3412,38 +3471,49 @@
       `).join("");
 
       const specRows = Object.entries(p.specs || {}).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
-      document.getElementById("detail-content").innerHTML = `
-        <div>
-          <div class="gallery-main" id="detail-gallery-main">
-            <img src="${p.image}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${p.image}')" />
-          </div>
-          <div class="gallery-thumbs">${thumbsHTML}</div>
-        </div>
-        <div>
-          <div class="detail-badges"><span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span></div>
-          <h1 class="detail-title">${p.name}</h1>
-          <div class="detail-price">${p.price}</div>
-          <p class="detail-desc">${p.description}</p>
-          <table class="spec-table"><tbody>${specRows}</tbody></table>
-          <div class="detail-cta-stack">
-            <a href="${buildWaLink(p.name, p.categoryLabel)}" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%; padding:14px;">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.64a11.9 11.9 0 0 0 5.78 1.48h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.49-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98.99-3.63-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.85-9.9 9.85zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
-              <span>Pesan via WhatsApp</span>
-            </a>
-            <div class="detail-cta-market">
-              <a href="${p.shopeeUrl || CONFIG.shopeeStoreUrl}" target="_blank" rel="noopener" class="btn btn-shopee">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                <span>Beli di Shopee</span>
-              </a>
-              <a href="${CONFIG.tiktokStoreUrl}" target="_blank" rel="noopener" class="btn btn-tiktok">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.99a6.34 6.34 0 0 0-.96-.08A6.33 6.33 0 0 0 3 15.24 6.33 6.33 0 0 0 9.33 21.6a6.33 6.33 0 0 0 6.33-6.33V8.76a8.26 8.26 0 0 0 4.78 1.52V6.83a4.85 4.85 0 0 1-.85-.14z"/></svg>
-                <span>Beli di TikTok Shop</span>
-              </a>
+      const contentEl = document.getElementById("product-modal-content");
+      if (contentEl) {
+        contentEl.innerHTML = `
+          <div>
+            <div class="gallery-main" id="detail-gallery-main">
+              <img src="${p.image}" alt="${p.name}" onerror="replaceWithFilePlaceholder(this, '${p.image}')" />
             </div>
+            <div class="gallery-thumbs">${thumbsHTML}</div>
           </div>
-        </div>`;
-      navigateTo("detail");
+          <div>
+            <div class="detail-badges"><span class="badge-cat ${p.badgeClass}">${p.categoryLabel}</span></div>
+            <h2 class="detail-title">${p.name}</h2>
+            <p class="detail-desc">${p.description}</p>
+            <table class="spec-table"><tbody>${specRows}</tbody></table>
+          </div>`;
+      }
+
+      const modal = document.getElementById("product-detail-modal");
+      if (modal) {
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
     }
+
+    function closeProductDetailModal() {
+      const modal = document.getElementById("product-detail-modal");
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    function handleProductModalOverlayClick(e) {
+      if (e.target && e.target.id === "product-detail-modal") closeProductDetailModal();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProductDetailModal();
+        closePartlistModal();
+      }
+    });
 
     function switchDetailImage(src, altText, btnEl) {
       const mainBox = document.getElementById("detail-gallery-main");
