@@ -38,28 +38,28 @@
 
   <style>
     :root {
-      --teal-deep: #103A57;
-      --footer-dark: #103A57;
-      --green-agri: #366B2B;
-      --green-forest: #24481D;
-      --green-meadow: #307B8E;
-      --aqua-tambak: #307B8E;
-      --sage-soft: #CEE5D6;
-      --sage-border: rgba(169, 211, 197, 0.85);
-      --wheat-warm: #E0B87E;
-      --lime-accent: #A9D3C5;
+      --teal-deep: #53622F;
+      --footer-dark: #D86826;
+      --green-agri: #819C3B;
+      --green-forest: #53622F;
+      --green-meadow: #6E8731;
+      --aqua-tambak: #D86826;
+      --sage-soft: #DCD8BE;
+      --sage-border: rgba(83, 98, 47, 0.25);
+      --wheat-warm: #D86826;
+      --lime-accent: #DCD8BE;
       --white: #FFFFFF;
-      --bg-mist: #F4F9F6;
-      --text-main: #103A57;
-      --text-muted: #4A6A74;
-      --border-light: #D4E6DC;
+      --bg-mist: #F7F6EE;
+      --text-main: #3A4420;
+      --text-muted: #5F684A;
+      --border-light: #DFDCC8;
       --wa-color: #25D366;
       --ig-color: #E1306C;
       --shopee-color: #EE4D2D;
       --tiktok-color: #111111;
       --radius: 2px;
-      --shadow-sm: 0 2px 10px rgba(16, 58, 87, 0.06);
-      --shadow-md: 0 8px 24px rgba(16, 58, 87, 0.10);
+      --shadow-sm: 0 2px 10px rgba(83, 98, 47, 0.08);
+      --shadow-md: 0 8px 24px rgba(83, 98, 47, 0.14);
       --transition: all 0.25s ease;
     }
 
@@ -183,10 +183,25 @@
     /* Hero */
     .hero-banner {
       position: relative; min-height: 580px; display: flex; align-items: center;
-      padding: 140px 0 88px; background-color: #103A57;
+      padding: 140px 0 88px; background-color: #53622F;
       background-image:
-        linear-gradient(135deg, #CEE5D6 0%, #366B2B 52%, #103A57 100%);
+        linear-gradient(135deg, #DCD8BE 0%, #819C3B 52%, #53622F 100%);
       background-size: cover; background-position: center; overflow: hidden;
+    }
+    .hero-slides {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-slide {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      opacity: 0; transition: opacity 1.2s ease-in-out;
+    }
+    .hero-slide.active {
+      opacity: 1;
+    }
+    .hero-banner::after {
+      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.42) 28%, rgba(83, 98, 47, 0.35) 65%, rgba(83, 98, 47, 0.72) 100%);
     }
     .hero-slides {
       position: absolute; inset: 0; z-index: 0;
@@ -242,8 +257,16 @@
     }
     .category-card:hover { transform: translateY(-4px); }
     .category-card.mesin {
-      background-color: #366B2B;
-      background-image: linear-gradient(135deg, rgba(54, 107, 43, 0.52) 0%, rgba(16, 58, 87, 0.42) 100%), url('images/kategori-mesin.jpg');
+      background-color: #53622F;
+      background-image: linear-gradient(135deg, rgba(129, 156, 59, 0.56) 0%, rgba(83, 98, 47, 0.62) 100%), url('images/kategori-mesin.jpg');
+    }
+    .category-card.plastik {
+      background-color: #D86826;
+      background-image: linear-gradient(135deg, rgba(216, 104, 38, 0.56) 0%, rgba(83, 98, 47, 0.55) 100%), url('images/kategori-plastik.jpg');
+    }
+    .category-card.workshop {
+      background-color: #819C3B;
+      background-image: linear-gradient(135deg, rgba(216, 104, 38, 0.45) 0%, rgba(83, 98, 47, 0.60) 100%), url('images/kategori-workshop.jpg');
     }
     .category-card.plastik {
       background-color: #103A57;
@@ -461,7 +484,7 @@
       font-weight: 800;
       letter-spacing: 0.03em;
     }
-    .cf-counter { color: var(--green-agri); }
+    .cf-counter { color: var(--wheat-warm); }
     .cf-title { color: var(--teal-deep); text-transform: uppercase; font-size: 1.25rem; line-height: 1.25; }
     .cf-capacity {
       font-size: 0.88rem;
@@ -480,7 +503,7 @@
     .cf-progress-bar {
       height: 100%;
       width: 7.69%;
-      background: linear-gradient(90deg, var(--green-agri) 0%, var(--teal-deep) 100%);
+      background: linear-gradient(90deg, var(--wheat-warm) 0%, var(--teal-deep) 100%);
       border-radius: 999px;
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -621,8 +644,14 @@
 
     /* Catalog & Headers */
     .page-header-strip {
-      background-color: #103A57; background-size: cover; background-position: center;
+      background-color: #53622F; background-size: cover; background-position: center;
       color: var(--white); padding: 132px 0 50px;
+    }
+    .page-header-strip.header-katalog {
+      background-image: linear-gradient(135deg, rgba(83, 98, 47, 0.68) 0%, rgba(216, 104, 38, 0.45) 100%), url('images/banner-katalog.jpg');
+    }
+    .page-header-strip.header-tentang {
+      background-image: linear-gradient(135deg, rgba(83, 98, 47, 0.68) 0%, rgba(129, 156, 59, 0.50) 100%), url('images/banner-tentang.jpg');
     }
     .page-header-strip.header-katalog {
       background-image: linear-gradient(135deg, rgba(16, 58, 87, 0.55) 0%, rgba(48, 123, 142, 0.42) 100%), url('images/banner-katalog.jpg');
@@ -653,7 +682,7 @@
     .catalog-count { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); padding-top: 12px; border-top: 1px solid var(--border-light); }
     .catalog-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     .catalog-topbar {
-      background-color: #EDF2EF; border: 1px solid var(--border-light); border-radius: 4px;
+      background-color: #EFECE0; border: 1px solid var(--border-light); border-radius: 4px;
       padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .catalog-sort-group { display: flex; align-items: center; gap: 8px; }
