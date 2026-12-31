@@ -3688,5 +3688,29 @@
       document.getElementById("carousel-next")?.addEventListener("click", () => moveCarousel(carouselIdx + 1));
     });
   </script>
+<script>
+  // Foto dokumentasi berganti otomatis. Tambah / ubah nama file di daftar ini.
+  (function () {
+    var sets = [
+      ["images/dok-2.jpg", "images/aftersales-4a.png", "images/aftersales-4b.png"],
+      ["images/dok-4.jpg", "images/aftersales-1a.jpg", "images/aftersales-1b.jpg"]
+    ];
+    document.querySelectorAll(".doc-grid .doc-media img").forEach(function (img, i) {
+      var list = sets[i], pos = 0;
+      if (!list) return;
+      img.style.transition = "opacity 0.5s";
+      setInterval(function () {
+        var next = (pos + 1) % list.length, pre = new Image();
+        pre.onload = function () {
+          img.style.opacity = 0;
+          setTimeout(function () { img.src = pre.src; img.style.opacity = 1; }, 500);
+          pos = next;
+        };
+        pre.onerror = function () { pos = next; }; // file tidak ada: dilewati
+        pre.src = list[next];
+      }, 3500);
+    });
+  })();
+</script>
 </body>
 </html>
