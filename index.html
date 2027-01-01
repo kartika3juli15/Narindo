@@ -1583,13 +1583,11 @@
                   <div class="doc-media">
                     <img src="images/dok-2.jpg" alt="Pengiriman Unit Mesin Pertanian" onerror="replaceWithFilePlaceholder(this, 'images/dok-2.jpg')" />
                   </div>
-                  <div class="doc-caption">Pengiriman Unit Mesin Pertanian</div>
                 </a>
                 <a href="#" target="_blank" rel="noopener" class="doc-card ig-card" data-social="tiktok">
                   <div class="doc-media">
                     <img src="images/dok-4.jpg" alt="Uji Coba & Aktivitas Lapangan" onerror="replaceWithFilePlaceholder(this, 'images/dok-4.jpg')" />
                   </div>
-                  <div class="doc-caption">Uji Coba &amp; Aktivitas Lapangan</div>
                 </a>
               </div>
             </div>
@@ -3698,17 +3696,27 @@
     document.querySelectorAll(".doc-grid .doc-media img").forEach(function (img, i) {
       var list = sets[i], pos = 0;
       if (!list) return;
-      img.style.transition = "opacity 0.5s";
+      var box = img.parentNode;
+      box.style.position = "relative";
       setInterval(function () {
         var next = (pos + 1) % list.length, pre = new Image();
         pre.onload = function () {
-          img.style.opacity = 0;
-          setTimeout(function () { img.src = pre.src; img.style.opacity = 1; }, 500);
+          var top = img.cloneNode();
+          top.removeAttribute("onerror");
+          top.src = pre.src;
+          top.style.cssText = "position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.4s ease-in-out;";
+          box.appendChild(top);
+          void top.offsetWidth;
+          top.style.opacity = 1;
+          setTimeout(function () {
+            img.src = pre.src;
+            (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () { top.remove(); });
+          }, 1500);
           pos = next;
         };
         pre.onerror = function () { pos = next; }; // file tidak ada: dilewati
         pre.src = list[next];
-      }, 3500);
+      }, 4500);
     });
   })();
 </script>
