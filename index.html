@@ -163,8 +163,9 @@
       flex-direction: column; gap: 6px;
     }
     .mobile-nav.open { display: flex; }
-    .mobile-nav .nav-link { padding: 10px 12px; border-radius: var(--radius); }
+    .mobile-nav .nav-link { padding: 10px 12px; border-radius: 12px; }
     .mobile-nav .nav-link.active { background-color: var(--sage-soft); }
+    .mobile-nav .nav-link:hover { background-color: var(--sage-soft); }
     .mobile-nav .nav-link::after { display: none; }
 
     /* Pages */
@@ -1060,6 +1061,12 @@
     }
     .about-card p { font-size: 0.94rem; margin-bottom: 14px; line-height: 1.7; }
     .doc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .about-grid { align-items: stretch; }
+    .about-grid > .about-card { display: flex; flex-direction: column; }
+    .about-grid .doc-grid { flex: 1; }
+    .about-grid .doc-card { display: flex; flex-direction: column; }
+    .about-grid .doc-media { flex: 1; position: relative; }
+    .about-grid .doc-media > img { position: absolute; inset: 0; }
     .doc-card { background-color: var(--white); border: 1px solid var(--border-light); border-radius: var(--radius); overflow: hidden; }
     .doc-media { aspect-ratio: 4 / 3; overflow: hidden; background-color: #EAEFF8; }
     .doc-media img { width: 100%; height: 100%; object-fit: cover; }
